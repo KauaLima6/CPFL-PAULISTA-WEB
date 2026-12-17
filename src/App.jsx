@@ -1,0 +1,658 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import AuthScreen from './components/AuthScreen';
+import Header from './components/Header';
+import RelayModal from './components/RelayModal';
+import ViewModal from './components/ViewModal';
+import {
+  apiRequest,
+  normalizeRelay,
+  serializeRelayPayload,
+} from './services/api';
+import {
+  DEFAULT_OBRAS,
+  STATUS_OPTIONS,
+  createPlaceholderRelayImage,
+  detectBrandBadge,
+  exportRelaysToExcel,
+  getStatusClass,
+  resizeImageFile,
+  resizeMultipleImageFiles,
+} from './utils/helpers';
+
+export default function App() {
+  const [session, setSession] = useState(null);
+  const [relays, setRelays] = useState([]);
+  const [loadingRelays, setLoadingRelays] = useState(false);
+
+  const [search, setSearch] = useState('');
+  const [obraFilter, setObraFilter] = useState('');
+  const [statusFilter, setStatusFilter] = useState('');
+
+  const [relayModalOpen, setRelayModalOpen] = useState(false);
+  const [editingRelay, setEditingRelay] = useState(null);
+  const [capturedInitialPhoto, setCapturedInitialPhoto] = useState('');
+  const [viewingRelay, setViewingRelay] = useState(null);
+
+  const [toastMsg, setToastMsg] = useState('');
+  const toastTimer = useRef(null);
+
+  const newRelayCameraRef = useRef(null);
+  const addPhotosInputRef = useRef(null);
+  const relayTargetForPhotoRef = useRef(null);
+
+  const canEdit = session?.mode === 'user' && Boolean(session?.token);
+  const isDemo = session?.mode === 'demo';
+
+  const showToast = useCallback((msg) => {
+    setToastMsg(msg);
+    clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToastMsg(''), 3200);
+  }, []);
+
+  const loadRelays = useCallback(async () => {
+    setLoadingRelays(true);
+    try {
+      const data = await apiRequest('/relays', {}, session?.token);
+      setRelays(data.map(normalizeRelay));
+    } catch (error) {
+      showToast('❌ Não foi possível carregar os relés: ' + error.message);
+    } finally {
+      setLoadingRelays(false);
+    }
+  }, [session?.token, showToast]);
+
+  useEffect(() => {
+    if (session) {
+      loadRelays();
+    }
+  }, [session, loadRelays]);
+
+  function handleDemoLogin() {
+    setSession({
+      mode: 'demo',
+      user: {
+        name: 'Visitante — Modo Demonstração',
+        mat: 'DEMO',
+        base: 'Acesso para visualização',
+        email: '',
+      },
+    });
+    showToast('Modo demonstração: somente visualização.');
+  }
+
+  function handleLogout() {
+    setSession(null);
+    setRelays([]);
+    setSearch('');
+    setObraFilter('');
+    setStatusFilter('');
+    setRelayModalOpen(false);
+    setEditingRelay(null);
+    setCapturedInitialPhoto('');
+    setViewingRelay(null);
+  }
+
+  const allObras = useMemo(() => {
+    const fromRelays = relays
+      .map((r) => (r.subestacao || '').trim().toUpperCase())
+      .filter(Boolean);
+    return Array.from(new Set([...DEFAULT_OBRAS, ...fromRelays])).sort();
+  }, [relays]);
+
+  const allStatuses = useMemo(() => {
+    const fromRelays = relays
+      .map((r) => (r.status || '').trim())
+      .filter(Boolean);
+    return Array.from(new Set([...STATUS_OPTIONS, ...fromRelays]));
+  }, [relays]);
+
+  const kpis = useMemo(() => {
+    const uniqueObras = new Set(
+      relays.map((r) => (r.subestacao || '').toUpperCase()).filter(Boolean)
+    );
+    const emOperacao = relays.filter((r) =>
+      (r.status || '').toLowerCase().includes('operação')
+    ).length;
+    const emEstoque = relays.filter((r) =>
+      (r.status || '').toLowerCase().includes('estoque')
+    ).length;
+
+    return {
+      total: relays.length,
+      operacao: emOperacao,
+      subestacoes: uniqueObras.size,
+      estoque: emEstoque,
+    };
+  }, [relays]);
+
+  const filteredRelays = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return relays.filter((r) => {
+      const matchSearch =
+        !q ||
+        r.subestacao.toLowerCase().includes(q) ||
+        r.status.toLowerCase().includes(q) ||
+        r.bay.toLowerCase().includes(q) ||
+        r.numOp.toLowerCase().includes(q) ||
+        r.equipamento.toLowerCase().includes(q) ||
+        r.marca.toLowerCase().includes(q) ||
+        r.tipo.toLowerCase().includes(q) ||
+        r.modelo.toLowerCase().includes(q) ||
+        r.numSerie.toLowerCase().includes(q) ||
+        r.observacao.toLowerCase().includes(q);
+
+      const matchObra =
+        !obraFilter || r.subestacao.toUpperCase() === obraFilter;
+
+      const matchStatus =
+        !statusFilter || r.status.toLowerCase() === statusFilter.toLowerCase();
+
+      return matchSearch && matchObra && matchStatus;
+    });
+  }, [relays, search, obraFilter, statusFilter]);
+
+  function triggerNewRelayCamera() {
+    if (!canEdit) {
+      showToast('🔒 Apenas técnicos podem cadastrar equipamentos.');
+      return;
+    }
+    if (newRelayCameraRef.current) {
+      newRelayCameraRef.current.value = '';
+      newRelayCameraRef.current.click();
+    }
+  }
+
+  async function handleInitialPlaquetaCaptured(e) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      showToast('Selecione um arquivo de imagem válido.');
+      return;
+    }
+
+    try {
+      const compressedPhoto = await resizeImageFile(file, 850);
+      setEditingRelay(null);
+      setCapturedInitialPhoto(compressedPhoto);
+      setRelayModalOpen(true);
+    } catch (err) {
+      showToast('❌ ' + err.message);
+    } finally {
+      e.target.value = '';
+    }
+  }
+
+  function triggerAddMorePhotos(relay) {
+    if (!canEdit) {
+      showToast('🔒 Apenas técnicos podem adicionar fotos.');
+      return;
+    }
+    relayTargetForPhotoRef.current = relay;
+    if (addPhotosInputRef.current) {
+      addPhotosInputRef.current.value = '';
+      addPhotosInputRef.current.click();
+    }
+  }
+
+  async function handleMorePhotosCaptured(e) {
+    const targetRelay = relayTargetForPhotoRef.current;
+    const files = e.target.files;
+    if (!targetRelay || !files || files.length === 0) return;
+
+    try {
+      const novasFotos = await resizeMultipleImageFiles(files);
+      if (novasFotos.length === 0) return;
+
+      const updatedForm = {
+        ...targetRelay,
+        fotos: [...(targetRelay.fotos || []), ...novasFotos],
+      };
+
+      const payload = serializeRelayPayload(updatedForm);
+      await apiRequest(
+        `/relays/${targetRelay.id}`,
+        { method: 'PUT', body: JSON.stringify(payload) },
+        session.token
+      );
+
+      showToast(
+        `✅ ${novasFotos.length} foto(s) adicionada(s) em ${targetRelay.subestacao}!`
+      );
+      await loadRelays();
+      setViewingRelay(null);
+    } catch (error) {
+      showToast('❌ Erro ao adicionar fotos: ' + error.message);
+    } finally {
+      relayTargetForPhotoRef.current = null;
+      e.target.value = '';
+    }
+  }
+
+  async function handleRemoveSinglePhoto(targetRelay, photoIndex) {
+    if (!canEdit) return;
+
+    try {
+      const updatedFotos = (targetRelay.fotos || []).filter(
+        (_, idx) => idx !== photoIndex
+      );
+      const updatedForm = {
+        ...targetRelay,
+        fotos: updatedFotos,
+      };
+
+      const payload = serializeRelayPayload(updatedForm);
+      await apiRequest(
+        `/relays/${targetRelay.id}`,
+        { method: 'PUT', body: JSON.stringify(payload) },
+        session.token
+      );
+
+      showToast('🗑️ Foto removida do equipamento.');
+      await loadRelays();
+      setViewingRelay((prev) =>
+        prev ? { ...prev, fotos: updatedFotos } : null
+      );
+    } catch (error) {
+      showToast('❌ Erro ao remover foto: ' + error.message);
+    }
+  }
+
+  function openEditRelayModal(relay) {
+    if (!canEdit) {
+      showToast('🔒 Apenas técnicos podem editar equipamentos.');
+      return;
+    }
+    setViewingRelay(null);
+    setCapturedInitialPhoto('');
+    setEditingRelay(relay);
+    setRelayModalOpen(true);
+  }
+
+  async function handleSaveRelay(formData, id) {
+    try {
+      const payload = serializeRelayPayload(formData);
+
+      if (id) {
+        await apiRequest(
+          `/relays/${id}`,
+          { method: 'PUT', body: JSON.stringify(payload) },
+          session.token
+        );
+        showToast('✅ Equipamento atualizado com sucesso!');
+      } else {
+        await apiRequest(
+          '/relays',
+          { method: 'POST', body: JSON.stringify(payload) },
+          session.token
+        );
+        showToast(`✅ Cadastrado em ${formData.subestacao}!`);
+      }
+
+      setRelayModalOpen(false);
+      setEditingRelay(null);
+      setCapturedInitialPhoto('');
+      await loadRelays();
+    } catch (error) {
+      showToast('❌ ' + error.message);
+    }
+  }
+
+  async function handleDeleteRelay(relay) {
+    if (!canEdit) {
+      showToast('🔒 Modo demonstração: exclusão bloqueada.');
+      return;
+    }
+
+    if (
+      !window.confirm(
+        `Deseja realmente excluir este equipamento de ${relay.subestacao}?`
+      )
+    ) {
+      return;
+    }
+
+    try {
+      await apiRequest(`/relays/${relay.id}`, { method: 'DELETE' }, session.token);
+      setViewingRelay(null);
+      await loadRelays();
+      showToast('🗑️ Equipamento removido.');
+    } catch (error) {
+      showToast('❌ ' + error.message);
+    }
+  }
+
+  function handleExportExcel() {
+    if (filteredRelays.length === 0) {
+      showToast('Nenhum equipamento para exportar.');
+      return;
+    }
+    exportRelaysToExcel(filteredRelays);
+    showToast('📊 Planilha Excel gerada com sucesso!');
+  }
+
+  return (
+    <div className="app-root">
+      <div className="cpfl-spectrum-bar" />
+
+      <input
+        ref={newRelayCameraRef}
+        type="file"
+        accept="image/*"
+        capture="environment"
+        onChange={handleInitialPlaquetaCaptured}
+        style={{ display: 'none' }}
+      />
+      <input
+        ref={addPhotosInputRef}
+        type="file"
+        accept="image/*"
+        capture="environment"
+        multiple
+        onChange={handleMorePhotosCaptured}
+        style={{ display: 'none' }}
+      />
+
+      {!session ? (
+        <AuthScreen
+          onLoginSuccess={setSession}
+          onDemoLogin={handleDemoLogin}
+          showToast={showToast}
+        />
+      ) : (
+        <>
+          <Header
+            session={session}
+            canEdit={canEdit}
+            onExportExcel={handleExportExcel}
+            onNewRelay={triggerNewRelayCamera}
+            onLogout={handleLogout}
+          />
+
+          <section className="hero-banner">
+            <img
+              src="/img/Gemini_Generated_Image_4f042434d94eb2d4.jpeg"
+              alt="CPFL Paulista - Energia que conecta você a um futuro melhor"
+              className="hero-banner-bg"
+            />
+          </section>
+
+          {isDemo && (
+            <div className="readonly-banner">
+              👁️ Modo Demonstração ativo — visualização liberada, cadastro e edição bloqueados.
+            </div>
+          )}
+
+          <main className="main-container">
+            <section className="kpi-grid">
+              <div className="kpi-card">
+                <div className="kpi-icon-circle cyan">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3">
+                    <path d="M3 12h4l3-7 4 14 3-7h4" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </div>
+                <div className="kpi-info">
+                  <div className="kpi-label">TOTAL DE RELÉS</div>
+                  <div className="kpi-value">{kpis.total}</div>
+                </div>
+              </div>
+
+              <div className="kpi-card">
+                <div className="kpi-icon-circle green">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
+                  </svg>
+                </div>
+                <div className="kpi-info">
+                  <div className="kpi-label">EM OPERAÇÃO</div>
+                  <div className="kpi-value">{kpis.operacao}</div>
+                </div>
+              </div>
+
+              <div className="kpi-card">
+                <div className="kpi-icon-circle orange">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </div>
+                <div className="kpi-info">
+                  <div className="kpi-label">SUBESTAÇÕES</div>
+                  <div className="kpi-value">{kpis.subestacoes}</div>
+                </div>
+              </div>
+
+              <div className="kpi-card">
+                <div className="kpi-icon-circle purple">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </div>
+                <div className="kpi-info">
+                  <div className="kpi-label">EM ESTOQUE</div>
+                  <div className="kpi-value">{kpis.estoque}</div>
+                </div>
+              </div>
+            </section>
+
+            <section className="filters-bar">
+              <div className="search-input-wrapper">
+                <svg className="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="M21 21l-4.35-4.35" strokeLinecap="round" />
+                </svg>
+                <input
+                  type="text"
+                  className="form-control search-input"
+                  placeholder="Buscar por Subestação, Situação, Bay, Nº Op., Equipamento, Marca, Modelo ou Nº Série..."
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                />
+              </div>
+
+              <select
+                className="form-control filter-select"
+                value={obraFilter}
+                onChange={(e) => setObraFilter(e.target.value)}
+              >
+                <option value="">Todas as Subestações</option>
+                {allObras.map((obra) => (
+                  <option key={obra} value={obra}>
+                    {obra}
+                  </option>
+                ))}
+              </select>
+
+              <select
+                className="form-control filter-select"
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value)}
+              >
+                <option value="">Todas as Situações</option>
+                {allStatuses.map((st) => (
+                  <option key={st} value={st}>
+                    {st}
+                  </option>
+                ))}
+              </select>
+            </section>
+
+            <section className="relays-grid">
+              {loadingRelays ? (
+                <div className="empty-state">
+                  <h3>Carregando equipamentos...</h3>
+                </div>
+              ) : filteredRelays.length === 0 ? (
+                <div className="empty-state">
+                  <h3>Nenhum equipamento encontrado</h3>
+                  <p>Clique em "+ Novo Relé" para fotografar a plaqueta e cadastrar.</p>
+                </div>
+              ) : (
+                filteredRelays.map((r) => {
+                  const mainPhoto =
+                    r.fotos?.[0] ||
+                    createPlaceholderRelayImage(
+                      r.numOp || r.equipamento,
+                      r.subestacao
+                    );
+                  const brand = detectBrandBadge(r.marca, r.modelo);
+                  const totalPhotos = r.fotos?.length || 0;
+
+                  return (
+                    <article key={r.id} className="relay-card">
+                      <div className="relay-card-top">
+                        <span className="obra-badge">
+                          <span className="obra-dot" />
+                          {r.subestacao || 'SUBESTAÇÃO NÃO INFORMADA'}
+                        </span>
+                        <span className={`status-pill ${getStatusClass(r.status)}`}>
+                          {r.status || 'Em Estoque'}
+                        </span>
+                      </div>
+
+                      <div className="relay-media-row">
+                        <div
+                          className="relay-photo-box"
+                          onClick={() => setViewingRelay(r)}
+                        >
+                          <img
+                            src={mainPhoto}
+                            alt={`Foto ${r.subestacao}`}
+                            loading="lazy"
+                          />
+                          <span className="zoom-hint">
+                            {totalPhotos > 1
+                              ? `Ver ${totalPhotos} fotos`
+                              : 'Ampliar'}
+                          </span>
+                        </div>
+
+                        {canEdit && (
+                          <div className="photo-side-actions">
+                            <button
+                              type="button"
+                              className="btn-side btn-edit-side"
+                              onClick={() => openEditRelayModal(r)}
+                            >
+                              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                                <path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" strokeLinecap="round" strokeLinejoin="round" />
+                              </svg>
+                              <span>Editar</span>
+                            </button>
+
+                            <button
+                              type="button"
+                              className="btn-side btn-addphoto-side"
+                              onClick={() => triggerAddMorePhotos(r)}
+                            >
+                              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
+                                <path d="M12 5v14M5 12h14" strokeLinecap="round" />
+                              </svg>
+                              <span>Fotos</span>
+                            </button>
+
+                            <button
+                              type="button"
+                              className="btn-side btn-delete-side"
+                              onClick={() => handleDeleteRelay(r)}
+                            >
+                              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                                <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z" strokeLinecap="round" strokeLinejoin="round" />
+                              </svg>
+                              <span>Excluir</span>
+                            </button>
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="relay-body">
+                        <div className="relay-tag-row">
+                          <span className="relay-tag">
+                            {r.numOp || r.equipamento || 'Equipamento'}
+                          </span>
+                          {brand && (
+                            <span className={`brand-mark brand-${brand.type}`}>
+                              {brand.label}
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="relay-specs">
+                          <div className="spec-item">
+                            <span>BAY</span>
+                            <strong>{r.bay || '—'}</strong>
+                          </div>
+                          <div className="spec-item">
+                            <span>EQUIPAMENTO</span>
+                            <strong>{r.equipamento || '—'}</strong>
+                          </div>
+                          <div className="spec-item">
+                            <span>TIPO / MODELO</span>
+                            <strong>
+                              {[r.tipo, r.modelo].filter(Boolean).join(' • ') || '—'}
+                            </strong>
+                          </div>
+                          <div className="spec-item">
+                            <span>Nº SÉRIE</span>
+                            <strong>{r.numSerie || '—'}</strong>
+                          </div>
+                        </div>
+
+                        {r.observacao && (
+                          <p className="relay-notes">{r.observacao}</p>
+                        )}
+
+                        <div className="relay-footer">
+                          <span className="footer-meta">
+                            👤 {r.createdBy || 'Equipe CPFL'}
+                          </span>
+                          <span className="footer-meta">
+                            🕒 {r.updatedAt}
+                          </span>
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })
+              )}
+            </section>
+          </main>
+
+          <footer className="app-footer">
+  <img
+    src="./img/footer.png"
+    alt="CPFL Paulista | Grupo CPFL Energia"
+    className="footer-banner-img"
+  />
+</footer>
+
+          <RelayModal
+            isOpen={relayModalOpen}
+            relay={editingRelay}
+            initialPhoto={capturedInitialPhoto}
+            obras={allObras}
+            onClose={() => {
+              setRelayModalOpen(false);
+              setEditingRelay(null);
+              setCapturedInitialPhoto('');
+            }}
+            onSave={handleSaveRelay}
+            showToast={showToast}
+          />
+
+          <ViewModal
+            relay={viewingRelay}
+            canEdit={canEdit}
+            onClose={() => setViewingRelay(null)}
+            onEdit={openEditRelayModal}
+            onDelete={handleDeleteRelay}
+            onAddMorePhotos={triggerAddMorePhotos}
+            onRemovePhoto={handleRemoveSinglePhoto}
+          />
+        </>
+      )}
+
+      {toastMsg && <div className="toast">{toastMsg}</div>}
+    </div>
+  );
+}
