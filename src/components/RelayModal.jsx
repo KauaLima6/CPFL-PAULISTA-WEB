@@ -52,12 +52,22 @@ export default function RelayModal({
     try {
       const dados = await lerDadosDaPlaca(imagem, setOcrProgresso);
 
+      const encontrouDados = READABLE_FIELDS.some((campo) =>
+        Boolean(String(dados?.[campo] || '').trim())
+      );
+
+      if (!encontrouDados) {
+        showToast('❌ Falha ao ler foto.');
+        return;
+      }
+
       setForm((prev) => {
         const next = { ...prev };
 
         READABLE_FIELDS.forEach((campo) => {
-          if (dados?.[campo] && !prev[campo]) {
-            next[campo] = dados[campo];
+          const valor = String(dados?.[campo] || '').trim();
+          if (valor && !prev[campo]) {
+            next[campo] = valor;
           }
         });
 
@@ -65,7 +75,7 @@ export default function RelayModal({
       });
     } catch (err) {
       console.error('Erro ao ler a placa:', err);
-      showToast('❌ ' + (err?.message || 'Erro ao ler os dados da foto.'));
+      showToast('❌ ' + (err?.message || 'Falha ao ler foto.'));
     } finally {
       setLendoPlaca(false);
       setOcrProgresso(0);
