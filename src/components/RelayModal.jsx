@@ -505,7 +505,7 @@ export default function RelayModal({
           <div className="ocr-spinner-wrapper">
             <div className="ocr-spinner-ring" />
             <div className="ocr-logo-circle">
-              <img src="/pwa-192x192.png" alt="CPFL Paulista" />
+              <img src="./public/img/background-removed.png" alt="CPFL Paulista" />
             </div>
           </div>
           <p className="ocr-loading-text">
