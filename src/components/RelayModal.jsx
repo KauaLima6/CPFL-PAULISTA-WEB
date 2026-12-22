@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { STATUS_OPTIONS, resizeMultipleImageFiles } from '../utils/helpers';
+import { lerDadosDaPlaca } from '../utils/lerPlaca';
 
 const EMPTY_FORM = {
   subestacao: '',
@@ -26,10 +27,61 @@ export default function RelayModal({
 }) {
   const [form, setForm] = useState(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
+  const [lendoPlaca, setLendoPlaca] = useState(false);
+  const [ocrProgresso, setOcrProgresso] = useState(0);
   const subestacaoInputRef = useRef(null);
+  const initialPhotoReadRef = useRef(null);
+
+  async function analisarPlaca(imagem) {
+    if (!imagem || lendoPlaca) return;
+
+    setLendoPlaca(true);
+    setOcrProgresso(0);
+
+    try {
+      const dados = await lerDadosDaPlaca(imagem, setOcrProgresso);
+      const preenchidos = [];
+
+      setForm((prev) => {
+        const next = { ...prev };
+
+        if (dados.numeroSerie && !prev.numSerie) {
+          next.numSerie = dados.numeroSerie;
+          preenchidos.push('Nº série');
+        }
+        if (dados.modelo && !prev.modelo) {
+          next.modelo = dados.modelo;
+          preenchidos.push('Modelo');
+        }
+        if (dados.fabricante && !prev.marca) {
+          next.marca = dados.fabricante;
+          preenchidos.push('Marca');
+        }
+
+        return next;
+      });
+
+      if (preenchidos.length > 0) {
+        showToast(`✅ Preenchido automaticamente: ${preenchidos.join(', ')}.`);
+      } else {
+        showToast(
+          'Nenhum campo reconhecido na foto. Confira se a placa está nítida e de perto.'
+        );
+      }
+    } catch (err) {
+      console.error('Erro ao ler a placa:', err);
+      showToast('❌ Erro ao ler os dados da foto.');
+    } finally {
+      setLendoPlaca(false);
+      setOcrProgresso(0);
+    }
+  }
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) {
+      initialPhotoReadRef.current = null;
+      return;
+    }
 
     if (relay) {
       setForm({
@@ -50,6 +102,12 @@ export default function RelayModal({
         ...EMPTY_FORM,
         fotos: initialPhoto ? [initialPhoto] : [],
       });
+
+      if (initialPhoto && initialPhotoReadRef.current !== initialPhoto) {
+        initialPhotoReadRef.current = initialPhoto;
+        analisarPlaca(initialPhoto);
+      }
+
       setTimeout(() => {
         subestacaoInputRef.current?.focus();
       }, 100);
@@ -62,16 +120,24 @@ export default function RelayModal({
     const files = e.target.files;
     if (!files || files.length === 0) return;
 
+    const firstFile = files[0];
+
     try {
       const novasFotos = await resizeMultipleImageFiles(files);
       if (novasFotos.length === 0) {
         showToast('Selecione apenas arquivos de imagem.');
         return;
       }
+
       setForm((prev) => ({
         ...prev,
         fotos: [...prev.fotos, ...novasFotos],
       }));
+
+      // Lê a imagem original (sem redução) para maior precisão no OCR
+      if (firstFile && firstFile.type.startsWith('image/')) {
+        analisarPlaca(firstFile);
+      }
     } catch (err) {
       showToast('❌ ' + err.message);
     } finally {
@@ -314,7 +380,10 @@ export default function RelayModal({
               <label>Fotos ({form.fotos.length})</label>
               <div className="photo-upload-box">
                 <div className="photo-upload-actions">
-                  <label htmlFor="modal-add-photos" className="btn-add-photo-label">
+                  <label
+                    htmlFor="modal-add-photos"
+                    className="btn-add-photo-label"
+                  >
                     + Adicionar Mais Fotos
                   </label>
 
@@ -328,6 +397,19 @@ export default function RelayModal({
                     </button>
                   )}
                 </div>
+
+                {lendoPlaca && (
+                  <p
+                    style={{
+                      fontSize: 13,
+                      color: '#0b5ed7',
+                      margin: '8px 0 4px',
+                      fontWeight: 500,
+                    }}
+                  >
+                    Lendo dados da placa... {ocrProgresso}%
+                  </p>
+                )}
 
                 <input
                   type="file"
@@ -348,6 +430,15 @@ export default function RelayModal({
                         <div className="photo-thumb-item">
                           <img src={src} alt={`Foto ${idx + 1}`} />
                         </div>
+                        <button
+                          type="button"
+                          className="btn-remove-photo-text"
+                          style={{ color: '#0b5ed7', marginBottom: 4 }}
+                          disabled={lendoPlaca}
+                          onClick={() => analisarPlaca(src)}
+                        >
+                          {lendoPlaca ? 'Lendo...' : 'Ler placa'}
+                        </button>
                         <button
                           type="button"
                           className="btn-remove-photo-text"
