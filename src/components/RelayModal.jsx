@@ -16,16 +16,16 @@ const EMPTY_FORM = {
   fotos: [],
 };
 
-const FIELD_LABELS = {
-  subestacao: 'Subestação',
-  bay: 'Bay',
-  numOp: 'Nº Op.',
-  equipamento: 'Equipamento',
-  marca: 'Marca',
-  tipo: 'Tipo',
-  modelo: 'Modelo',
-  numSerie: 'Nº série',
-};
+const READABLE_FIELDS = [
+  'subestacao',
+  'bay',
+  'numOp',
+  'equipamento',
+  'marca',
+  'tipo',
+  'modelo',
+  'numSerie',
+];
 
 export default function RelayModal({
   isOpen,
@@ -51,31 +51,21 @@ export default function RelayModal({
 
     try {
       const dados = await lerDadosDaPlaca(imagem, setOcrProgresso);
-      const preenchidos = [];
 
       setForm((prev) => {
         const next = { ...prev };
 
-        Object.keys(FIELD_LABELS).forEach((campo) => {
-          if (dados[campo] && !prev[campo]) {
+        READABLE_FIELDS.forEach((campo) => {
+          if (dados?.[campo] && !prev[campo]) {
             next[campo] = dados[campo];
-            preenchidos.push(FIELD_LABELS[campo]);
           }
         });
 
         return next;
       });
-
-      if (preenchidos.length > 0) {
-        showToast(`✅ Preenchido: ${preenchidos.join(', ')}.`);
-      } else {
-        showToast(
-          'Nenhum campo reconhecido. Preencha manualmente ou tente foto mais próxima.'
-        );
-      }
     } catch (err) {
       console.error('Erro ao ler a placa:', err);
-      showToast('❌ Erro ao ler os dados da foto.');
+      showToast('❌ ' + (err?.message || 'Erro ao ler os dados da foto.'));
     } finally {
       setLendoPlaca(false);
       setOcrProgresso(0);
@@ -505,7 +495,7 @@ export default function RelayModal({
           <div className="ocr-spinner-wrapper">
             <div className="ocr-spinner-ring" />
             <div className="ocr-logo-circle">
-             <img src="./img/background-removed.png" alt="" />
+              <img src="/img/background-removed.png" alt="CPFL Paulista" />
             </div>
           </div>
           <p className="ocr-loading-text">
