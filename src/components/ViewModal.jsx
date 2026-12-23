@@ -71,7 +71,6 @@ export default function ViewModal({
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       <div className="modal-box rm-modal-box">
-        {/* CABEÇALHO */}
         <div className="modal-header rm-modal-header">
           <div className="rm-header-left">
             <div className="rm-header-icon">
@@ -107,9 +106,7 @@ export default function ViewModal({
           </button>
         </div>
 
-        {/* CORPO */}
         <div className="modal-body rm-modal-body">
-          {/* CARROSSEL DE FOTOS */}
           <div className="rm-gallery-card">
             <div className="rm-stage">
               <img
@@ -158,7 +155,6 @@ export default function ViewModal({
               )}
             </div>
 
-            {/* MINIATURAS + REMOVER / ADICIONAR */}
             <div className="rm-thumbs-bar">
               <div className="rm-thumbs-list">
                 {fotos.map((src, idx) => (
@@ -211,7 +207,6 @@ export default function ViewModal({
             </div>
           </div>
 
-          {/* BOLINHAS */}
           {totalFotos > 1 && (
             <div className="rm-dots">
               {fotos.map((_, idx) => (
@@ -226,7 +221,6 @@ export default function ViewModal({
             </div>
           )}
 
-          {/* INFORMAÇÕES DA FICHA */}
           <div className="rm-info-card">
             <div className="rm-info-header">
               <div className="rm-info-title-group">
@@ -239,7 +233,6 @@ export default function ViewModal({
             </div>
 
             <div className="vm-fields-grid">
-              {/* COLUNA ESQUERDA */}
               <div className="vm-col">
                 <div className="vm-field-row">
                   <InfoIcon>
@@ -322,7 +315,6 @@ export default function ViewModal({
                 </div>
               </div>
 
-              {/* COLUNA DIREITA */}
               <div className="vm-col vm-col-divider">
                 <div className="vm-field-row vm-status-row">
                   <InfoIcon>
@@ -459,7 +451,6 @@ export default function ViewModal({
           </div>
         </div>
 
-        {/* RODAPÉ */}
         <div className="modal-footer rm-modal-footer">
           <div className="rm-footer-left">
             <span className="rm-footer-count">
