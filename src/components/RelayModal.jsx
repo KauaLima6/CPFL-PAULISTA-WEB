@@ -210,6 +210,7 @@ export default function RelayModal({
 
           <form onSubmit={handleSubmit}>
             <div className="modal-body">
+              {/* 1. SUBESTAÇÃO (Único obrigatório) */}
               <div className="form-group">
                 <label htmlFor="relay-subestacao">Subestação *</label>
                 <input
@@ -247,6 +248,7 @@ export default function RelayModal({
                 </div>
               </div>
 
+              {/* SITUAÇÃO / ESTOQUE */}
               <div className="form-group">
                 <label htmlFor="relay-status">Situação / Status</label>
                 <input
@@ -280,6 +282,7 @@ export default function RelayModal({
                 </div>
               </div>
 
+              {/* BAY e Nº OP. */}
               <div className="form-grid-2">
                 <div className="form-group">
                   <label htmlFor="relay-bay">Bay</label>
@@ -310,6 +313,7 @@ export default function RelayModal({
                 </div>
               </div>
 
+              {/* EQUIPAMENTO e MARCA */}
               <div className="form-grid-2">
                 <div className="form-group">
                   <label htmlFor="relay-equipamento">Equipamento</label>
@@ -342,6 +346,7 @@ export default function RelayModal({
                 </div>
               </div>
 
+              {/* TIPO e MODELO */}
               <div className="form-grid-2">
                 <div className="form-group">
                   <label htmlFor="relay-tipo">Tipo</label>
@@ -372,6 +377,7 @@ export default function RelayModal({
                 </div>
               </div>
 
+              {/* Nº SÉRIE */}
               <div className="form-group">
                 <label htmlFor="relay-numserie">Nº série</label>
                 <input
@@ -387,6 +393,7 @@ export default function RelayModal({
                 />
               </div>
 
+              {/* OBSERVAÇÃO */}
               <div className="form-group">
                 <label htmlFor="relay-observacao">Observação</label>
                 <textarea
@@ -402,6 +409,7 @@ export default function RelayModal({
                 />
               </div>
 
+              {/* FOTOS */}
               <div className="form-group" style={{ marginBottom: 0 }}>
                 <label>Fotos ({form.fotos.length})</label>
                 <div className="photo-upload-box">
@@ -491,6 +499,7 @@ export default function RelayModal({
         </div>
       </div>
 
+      {/* OVERLAY DE CARREGAMENTO ENQUANTO LÊ A PLACA */}
       {lendoPlaca && (
         <div className="ocr-loading-overlay">
           <div className="ocr-spinner-wrapper">
