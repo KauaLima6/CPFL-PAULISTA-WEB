@@ -556,7 +556,7 @@ export default function ViewModal({
                   >
                     <path d="M12 5v14M5 12h14" strokeLinecap="round" />
                   </svg>
-                  <span>+ Fotos</span>
+                  <span>Fotos</span>
                 </button>
               )}
 
