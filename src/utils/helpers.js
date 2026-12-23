@@ -17,6 +17,16 @@ export const STATUS_OPTIONS = [
   'Reserva / Sobressalente',
 ];
 
+export const BRAND_LOGOS = {
+  abb: 'https://commons.wikimedia.org/wiki/Special:FilePath/ABB_logo.svg',
+  siemens:
+    'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Siemens-logo.svg/3840px-Siemens-logo.svg.png',
+  ge: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/General_Electric_logo.svg/250px-General_Electric_logo.svg.png',
+  schneider:
+    'https://commons.wikimedia.org/wiki/Special:FilePath/Schneider_Electric_2007.svg',
+  sel: '', // Cole aqui o link da logo da SEL (ou ex: '/img/sel-logo.png')
+};
+
 export function getStatusClass(status = '') {
   const s = status.toLowerCase();
   if (s.includes('operação') || s.includes('operacao')) return 'status-op';
@@ -27,14 +37,32 @@ export function getStatusClass(status = '') {
 
 export function detectBrandBadge(marca = '', modelo = '') {
   const text = `${marca} ${modelo}`.toUpperCase();
-  if (text.includes('ABB')) return { type: 'abb', label: 'ABB' };
-  if (text.includes('SEL')) return { type: 'sel', label: 'SEL' };
-  if (text.includes('SIEMENS') || text.includes('SIPROTEC')) return { type: 'siemens', label: 'SIEMENS' };
-  if (text.includes('GE') || text.includes('MULTILIN')) return { type: 'ge', label: 'GE' };
-  if (text.includes('SCHNEIDER') || text.includes('SEPAM') || text.includes('MICOM')) {
-    return { type: 'schneider', label: 'Schneider' };
+  if (text.includes('ABB')) {
+    return { type: 'abb', label: 'ABB', logo: BRAND_LOGOS.abb };
   }
-  if (marca.trim()) return { type: 'generic', label: marca.trim().toUpperCase() };
+  if (text.includes('SEL')) {
+    return { type: 'sel', label: 'SEL', logo: BRAND_LOGOS.sel };
+  }
+  if (text.includes('SIEMENS') || text.includes('SIPROTEC')) {
+    return { type: 'siemens', label: 'SIEMENS', logo: BRAND_LOGOS.siemens };
+  }
+  if (/\bGE\b/.test(text) || text.includes('MULTILIN')) {
+    return { type: 'ge', label: 'GE', logo: BRAND_LOGOS.ge };
+  }
+  if (
+    text.includes('SCHNEIDER') ||
+    text.includes('SEPAM') ||
+    text.includes('MICOM')
+  ) {
+    return {
+      type: 'schneider',
+      label: 'Schneider',
+      logo: BRAND_LOGOS.schneider,
+    };
+  }
+  if (marca.trim()) {
+    return { type: 'generic', label: marca.trim().toUpperCase(), logo: '' };
+  }
   return null;
 }
 
