@@ -570,22 +570,11 @@ export default function App() {
                           <span className="relay-tag">
                             {r.numOp || r.equipamento || 'Equipamento'}
                           </span>
-                          {brand &&
-                            (brand.logo ? (
-                              <img
-                                src={brand.logo}
-                                alt={brand.label}
-                                style={{
-                                  height: 18,
-                                  maxWidth: 80,
-                                  objectFit: 'contain',
-                                }}
-                              />
-                            ) : (
-                              <span className={`brand-mark brand-${brand.type}`}>
-                                {brand.label}
-                              </span>
-                            ))}
+                          {brand && (
+                            <span className={`brand-mark brand-${brand.type}`}>
+                              {brand.label}
+                            </span>
+                          )}
                         </div>
 
                         <div className="relay-specs">
@@ -630,12 +619,12 @@ export default function App() {
           </main>
 
           <footer className="app-footer">
-            <img
-              src="./img/footer.png"
-              alt="CPFL Paulista | Grupo CPFL Energia"
-              className="footer-banner-img"
-            />
-          </footer>
+  <img
+    src="./img/footer.png"
+    alt="CPFL Paulista | Grupo CPFL Energia"
+    className="footer-banner-img"
+  />
+</footer>
 
           <RelayModal
             isOpen={relayModalOpen}
