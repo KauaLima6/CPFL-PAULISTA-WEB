@@ -801,6 +801,34 @@ body {
   font-weight: 700;
 }
 
+.brand-logo-img {
+  height: 22px;
+  max-width: 96px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+.brand-logo-ge {
+  height: 30px;
+  max-width: 30px;
+}
+
+.brand-logo-siemens {
+  height: 22px;
+  max-width: 105px;
+}
+
+.brand-logo-abb {
+  height: 20px;
+}
+
+.brand-logo-schneider {
+  height: 24px;
+  max-width: 110px;
+}
+
 .relay-specs {
   display: grid;
   grid-template-columns: 1fr 1fr;
