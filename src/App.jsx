@@ -575,35 +575,10 @@ export default function App() {
                               <img
                                 src={brand.logo}
                                 alt={brand.label}
-                                style={{
-                                  height: 18,
-                                  maxWidth: 80,
-                                  objectFit: 'contain',
-                                }}
+                                className={`brand-logo-img brand-logo-${brand.type}`}
                               />
                             ) : (
-                              <span
-                                className={`brand-mark brand-${brand.type}`}
-                                style={
-                                  brand.type === 'ge'
-                                    ? {
-                                        color: '#16a34a',
-                                        border: 'none',
-                                        background: 'transparent',
-                                        padding: 0,
-                                        fontWeight: 800,
-                                      }
-                                    : brand.type === 'siemens'
-                                    ? {
-                                        color: '#009999',
-                                        border: 'none',
-                                        background: 'transparent',
-                                        padding: 0,
-                                        fontWeight: 800,
-                                      }
-                                    : undefined
-                                }
-                              >
+                              <span className={`brand-mark brand-${brand.type}`}>
                                 {brand.label}
                               </span>
                             ))}
