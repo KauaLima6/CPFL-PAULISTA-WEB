@@ -582,7 +582,28 @@ export default function App() {
                                 }}
                               />
                             ) : (
-                              <span className={`brand-mark brand-${brand.type}`}>
+                              <span
+                                className={`brand-mark brand-${brand.type}`}
+                                style={
+                                  brand.type === 'ge'
+                                    ? {
+                                        color: '#16a34a',
+                                        border: 'none',
+                                        background: 'transparent',
+                                        padding: 0,
+                                        fontWeight: 800,
+                                      }
+                                    : brand.type === 'siemens'
+                                    ? {
+                                        color: '#009999',
+                                        border: 'none',
+                                        background: 'transparent',
+                                        padding: 0,
+                                        fontWeight: 800,
+                                      }
+                                    : undefined
+                                }
+                              >
                                 {brand.label}
                               </span>
                             ))}
