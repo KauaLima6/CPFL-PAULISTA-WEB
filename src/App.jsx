@@ -571,15 +571,53 @@ export default function App() {
                             {r.numOp || r.equipamento || 'Equipamento'}
                           </span>
                           {brand &&
-                            (brand.logo ? (
+                            (brand.logo &&
+                            brand.type !== 'siemens' &&
+                            brand.type !== 'ge' ? (
                               <img
                                 src={brand.logo}
                                 alt={brand.label}
                                 className={`brand-logo-img brand-logo-${brand.type}`}
                               />
                             ) : (
-                              <span className={`brand-mark brand-${brand.type}`}>
-                                {brand.label}
+                              <span
+                                className={`brand-mark brand-${brand.type}`}
+                                style={
+                                  brand.type === 'siemens'
+                                    ? {
+                                        color: '#008B8B',
+                                        fontFamily:
+                                          "'Segoe UI', Arial, Helvetica, sans-serif",
+                                        fontSize: '1.05rem',
+                                        fontWeight: 900,
+                                        letterSpacing: '-0.02em',
+                                        textTransform: 'uppercase',
+                                        border: 'none',
+                                        background: 'transparent',
+                                        padding: 0,
+                                        lineHeight: 1,
+                                      }
+                                    : brand.type === 'ge'
+                                    ? {
+                                        color: '#000000',
+                                        fontFamily:
+                                          "'Segoe UI', Arial, Helvetica, sans-serif",
+                                        fontSize: '1rem',
+                                        fontWeight: 800,
+                                        fontStyle: 'italic',
+                                        letterSpacing: '-0.03em',
+                                        border: 'none',
+                                        borderRadius: 0,
+                                        background: 'transparent',
+                                        padding: 0,
+                                        lineHeight: 1,
+                                      }
+                                    : undefined
+                                }
+                              >
+                                {brand.type === 'ge'
+                                  ? 'General Electric'
+                                  : brand.label}
                               </span>
                             ))}
                         </div>

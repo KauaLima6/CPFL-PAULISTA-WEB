@@ -19,8 +19,8 @@ export const STATUS_OPTIONS = [
 
 export const BRAND_LOGOS = {
   abb: 'https://commons.wikimedia.org/wiki/Special:FilePath/ABB_logo.svg',
-  siemens: './img/siemens.png',
-  ge: './img/general.png',
+  siemens: '',
+  ge: '',
   schneider: 'https://commons.wikimedia.org/wiki/Special:FilePath/Schneider_Electric_2007.svg',
   sel: '', // Cole aqui o link da logo da SEL (ou ex: '/img/sel-logo.png')
 };
