@@ -271,7 +271,34 @@ export default function App() {
 
   async function handleSaveRelay(formData, id) {
     try {
-      const payload = serializeRelayPayload(formData);
+      const agora = new Date().toLocaleString('pt-BR', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+
+      const nomeUsuario =
+        session?.user?.name ||
+        session?.user?.nome ||
+        session?.user?.email ||
+        'Equipe CPFL';
+
+      const dadosComAutor = {
+        ...formData,
+        updatedAt: agora,
+        ...(id
+          ? {
+              editedBy: nomeUsuario,
+              editedAt: agora,
+            }
+          : {
+              createdBy: nomeUsuario,
+            }),
+      };
+
+      const payload = serializeRelayPayload(dadosComAutor);
 
       if (id) {
         await apiRequest(
@@ -652,7 +679,14 @@ export default function App() {
                             👤 {r.createdBy || 'Equipe CPFL'}
                           </span>
                           <span className="footer-meta">
-                            🕒 {r.updatedAt}
+                            {r.editedBy || r.editedAt ? (
+                              <>
+                                ✏️ Editado por {r.editedBy || 'Equipe CPFL'}
+                                {r.editedAt ? ` • ${r.editedAt}` : ''}
+                              </>
+                            ) : (
+                              <>🕒 {r.updatedAt}</>
+                            )}
                           </span>
                         </div>
                       </div>
