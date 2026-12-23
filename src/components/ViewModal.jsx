@@ -85,6 +85,7 @@ export default function ViewModal({
         onClick={(e) => e.target === e.currentTarget && onClose()}
       >
         <div className="modal-box rm-modal-box">
+          {/* CABEÇALHO */}
           <div className="modal-header rm-modal-header">
             <div className="rm-header-left">
               <div className="rm-header-icon">
@@ -120,7 +121,9 @@ export default function ViewModal({
             </button>
           </div>
 
+          {/* CORPO */}
           <div className="modal-body rm-modal-body">
+            {/* GALERIA / CARROSSEL DE FOTOS */}
             <div className="rm-gallery-card">
               <div className="rm-stage-wrapper">
                 <div className="rm-stage">
@@ -182,6 +185,7 @@ export default function ViewModal({
                 )}
               </div>
 
+              {/* MINIATURAS + AÇÕES */}
               <div className="rm-thumbs-bar">
                 <div className="rm-thumbs-list">
                   {fotos.map((src, idx) => (
@@ -246,6 +250,7 @@ export default function ViewModal({
               </div>
             </div>
 
+            {/* BOLINHAS */}
             {totalFotos > 1 && (
               <div className="rm-dots">
                 {fotos.map((_, idx) => (
@@ -260,6 +265,7 @@ export default function ViewModal({
               </div>
             )}
 
+            {/* INFORMAÇÕES DA FICHA */}
             <div className="rm-info-card">
               <div className="rm-info-header">
                 <div className="rm-info-title-group">
@@ -272,6 +278,7 @@ export default function ViewModal({
               </div>
 
               <div className="vm-fields-grid">
+                {/* COLUNA ESQUERDA */}
                 <div className="vm-col">
                   <div className="vm-field-row">
                     <InfoIcon>
@@ -354,6 +361,7 @@ export default function ViewModal({
                   </div>
                 </div>
 
+                {/* COLUNA DIREITA */}
                 <div className="vm-col vm-col-divider">
                   <div className="vm-field-row vm-status-row">
                     <InfoIcon>
@@ -483,6 +491,7 @@ export default function ViewModal({
                 </div>
               )}
 
+              {/* RODAPÉ DE AUTORIA / ÚLTIMA EDIÇÃO */}
               <div className="relay-footer" style={{ marginTop: 12 }}>
                 <span>👤 {relay.createdBy || 'Equipe CPFL'}</span>
                 <span>
@@ -500,6 +509,7 @@ export default function ViewModal({
             </div>
           </div>
 
+          {/* RODAPÉ COM BOTÕES */}
           <div className="modal-footer rm-modal-footer">
             <div className="rm-footer-left">
               <span className="rm-footer-count">
@@ -527,6 +537,26 @@ export default function ViewModal({
                     <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z" />
                   </svg>
                   <span>Excluir a Ficha</span>
+                </button>
+              )}
+
+              {canEdit && (
+                <button
+                  type="button"
+                  className="vm-btn-add-photo"
+                  onClick={() => onAddMorePhotos(relay)}
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                  >
+                    <path d="M12 5v14M5 12h14" strokeLinecap="round" />
+                  </svg>
+                  <span>+ Fotos</span>
                 </button>
               )}
 
@@ -562,6 +592,7 @@ export default function ViewModal({
         </div>
       </div>
 
+      {/* LIGHTBOX (FOTO COMPLETA EM TELA CHEIA) */}
       {lightboxOpen && (
         <div
           className="rm-lightbox-backdrop"
