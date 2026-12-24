@@ -29,6 +29,11 @@ export default function ViewModal({
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
   useEffect(() => {
+    setSelectedIdx(0);
+    setLightboxOpen(false);
+  }, [relay]);
+
+  useEffect(() => {
     if (!relay) return;
     function onKeyDown(e) {
       if (e.key === 'Escape') {
@@ -179,92 +184,6 @@ export default function ViewModal({
                 >
                   🔍 Ampliar
                 </button>
-
-                {totalFotos > 1 && (
-                  <>
-                    <button
-                      type="button"
-                      className="rm-nav-btn rm-nav-prev"
-                      onClick={handlePrev}
-                      aria-label="Foto anterior"
-                      title="Foto anterior"
-                      style={{
-                        position: 'absolute',
-                        top: '50%',
-                        bottom: 'auto',
-                        left: '12px',
-                        transform: 'translateY(-50%)',
-                        zIndex: 10,
-                        width: '38px',
-                        height: '38px',
-                        borderRadius: '50%',
-                        border: '1px solid rgba(255, 255, 255, 0.35)',
-                        background: 'rgba(15, 23, 42, 0.72)',
-                        color: '#FFFFFF',
-                        cursor: 'pointer',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        padding: 0,
-                        boxShadow: '0 4px 12px rgba(0, 0, 0, 0.3)',
-                      }}
-                    >
-                      <svg
-                        width="20"
-                        height="20"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <polyline points="15 18 9 12 15 6" />
-                      </svg>
-                    </button>
-
-                    <button
-                      type="button"
-                      className="rm-nav-btn rm-nav-next"
-                      onClick={handleNext}
-                      aria-label="Próxima foto"
-                      title="Próxima foto"
-                      style={{
-                        position: 'absolute',
-                        top: '50%',
-                        bottom: 'auto',
-                        right: '16px',
-                        transform: 'translateY(-50%)',
-                        zIndex: 10,
-                        width: '38px',
-                        height: '38px',
-                        borderRadius: '50%',
-                        border: '1px solid rgba(255, 255, 255, 0.35)',
-                        background: 'rgba(15, 23, 42, 0.72)',
-                        color: '#FFFFFF',
-                        cursor: 'pointer',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        padding: 0,
-                        boxShadow: '0 4px 12px rgba(0, 0, 0, 0.3)',
-                      }}
-                    >
-                      <svg
-                        width="20"
-                        height="20"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <polyline points="9 18 15 12 9 6" />
-                      </svg>
-                    </button>
-                  </>
-                )}
               </div>
 
               {/* MINIATURAS + AÇÕES */}
@@ -329,50 +248,20 @@ export default function ViewModal({
               </div>
             </div>
 
-            {/* BARRA LOGO ABAIXO DAS FOTOS: BOLINHAS + EXCLUIR À DIREITA */}
-            <div className="rm-below-photo-bar">
-              <div className="rm-below-spacer" />
-
-              {totalFotos > 1 ? (
-                <div className="rm-dots">
-                  {fotos.map((_, idx) => (
-                    <button
-                      key={idx}
-                      type="button"
-                      className={`rm-dot ${idx === safeIdx ? 'active' : ''}`}
-                      onClick={() => setSelectedIdx(idx)}
-                      aria-label={`Ir para foto ${idx + 1}`}
-                    />
-                  ))}
-                </div>
-              ) : (
-                <div className="rm-below-spacer" />
-              )}
-
-              <div className="rm-below-right">
-                {canEdit && hasRealPhotos && (
+            {/* BOLINHAS */}
+            {totalFotos > 1 && (
+              <div className="rm-dots">
+                {fotos.map((_, idx) => (
                   <button
+                    key={idx}
                     type="button"
-                    className="rm-btn-delete-photo"
-                    onClick={() => handleDeletePhoto(safeIdx)}
-                  >
-                    <svg
-                      width="13"
-                      height="13"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.2"
-                    >
-                      <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z" />
-                    </svg>
-                    <span>
-                      Excluir foto {safeIdx + 1} de {totalFotos}
-                    </span>
-                  </button>
-                )}
+                    className={`rm-dot ${idx === safeIdx ? 'active' : ''}`}
+                    onClick={() => setSelectedIdx(idx)}
+                    aria-label={`Ir para foto ${idx + 1}`}
+                  />
+                ))}
               </div>
-            </div>
+            )}
 
             {/* INFORMAÇÕES DA FICHA */}
             <div className="rm-info-card">
@@ -646,26 +535,6 @@ export default function ViewModal({
                     <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z" />
                   </svg>
                   <span>Excluir a Ficha</span>
-                </button>
-              )}
-
-              {canEdit && (
-                <button
-                  type="button"
-                  className="vm-btn-add-photo"
-                  onClick={() => onAddMorePhotos(relay)}
-                >
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.4"
-                  >
-                    <path d="M12 5v14M5 12h14" strokeLinecap="round" />
-                  </svg>
-                  <span>Fotos</span>
                 </button>
               )}
 
