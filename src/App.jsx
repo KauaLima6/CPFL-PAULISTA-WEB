@@ -3,6 +3,8 @@ import AuthScreen from './components/AuthScreen';
 import Header from './components/Header';
 import RelayModal from './components/RelayModal';
 import ViewModal from './components/ViewModal';
+import footer from './components/footer';
+
 import {
   apiRequest,
   normalizeRelay,
@@ -697,13 +699,7 @@ export default function App() {
             </section>
           </main>
 
-          <footer className="app-footer">
-            <img
-              src="./img/footer.png"
-              alt="CPFL Paulista | Grupo CPFL Energia"
-              className="footer-banner-img"
-            />
-          </footer>
+          <footer />
 
           <RelayModal
             isOpen={relayModalOpen}
