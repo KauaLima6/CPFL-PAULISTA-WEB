@@ -2,7 +2,7 @@ export default function Footer() {
   const anoAtual = new Date().getFullYear();
 
   return (
-    <footer className="cpfl-footer" style={{ background: '#002D72', color: '#FFFFFF', padding: '24px' }}>
+    <footer className="cpfl-footer">
       {/* Linha fina degradê no padrão da barra do topo */}
       <div className="cpfl-footer-accent" />
 
