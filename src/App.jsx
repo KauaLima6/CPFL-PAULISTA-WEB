@@ -699,7 +699,7 @@ export default function App() {
             </section>
           </main>
 
-          <footer />
+          <Footer />
 
           <RelayModal
             isOpen={relayModalOpen}
