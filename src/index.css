@@ -5846,3 +5846,58 @@ body {
   font-weight: 900;
   font-size: 0.92rem;
 }
+
+/* ================= ONDA DINÂMICA POR MARCA NO CARD ================= */
+
+.relay-bottom-strip {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: linear-gradient(90deg, #DFECFB 0%, #EBF3FD 100%) !important;
+  border-top: 1px solid #C8DCF5;
+}
+
+.relay-bottom-left,
+.relay-bottom-brand {
+  position: relative;
+  z-index: 2;
+}
+
+.relay-bottom-wave {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 155px;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Cores da onda de acordo com a marca */
+.relay-bottom-strip.wave-default .relay-bottom-wave,
+.relay-bottom-strip.wave-sel .relay-bottom-wave {
+  fill: #0077E6; /* Azul SEL / padrão */
+}
+
+.relay-bottom-strip.wave-abb .relay-bottom-wave {
+  fill: rgba(255, 0, 15, 0.22); /* Vermelho ABB suave para não sumir a logo */
+}
+
+.relay-bottom-strip.wave-schneider .relay-bottom-wave {
+  fill: rgba(61, 205, 88, 0.30); /* Verde Schneider */
+}
+
+.relay-bottom-strip.wave-siemens .relay-bottom-wave {
+  fill: rgba(0, 139, 139, 0.26); /* Verde-petróleo Siemens */
+}
+
+.relay-bottom-strip.wave-ge .relay-bottom-wave {
+  fill: rgba(15, 23, 42, 0.16); /* Cinza/preto suave GE */
+}
+.relay-bottom-strip.wave-ge .relay-bottom-wave {
+  fill: #310031; 
+}

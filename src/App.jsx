@@ -906,9 +906,18 @@ export default function App() {
       </div>
     )}
   </div>
+{/* Barra inferior azul-clara */}
+  <div className={`relay-bottom-strip wave-${brand?.type || "default"}`}>
+    {/* Onda decorativa dinâmica conforme a cor da marca */}
+    <svg
+      className="relay-bottom-wave"
+      viewBox="0 0 180 64"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path d="M0,64 C48,60 88,42 124,20 C145,7 164,1 180,0 L180,64 Z" />
+    </svg>
 
-  {/* Barra inferior azul-clara */}
-  <div className="relay-bottom-strip">
     <div className="relay-bottom-left">
       <span className="bottom-numop">{r.numOp || "—"}</span>
       <span className="bottom-sep" />
@@ -947,7 +956,7 @@ export default function App() {
                   }
                 : brand.type === "ge"
                   ? {
-                      color: "#000000",
+                      color: "#310031",
                       fontFamily: "'Segoe UI', Arial, Helvetica, sans-serif",
                       fontSize: "0.95rem",
                       fontWeight: 800,
