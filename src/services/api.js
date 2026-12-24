@@ -77,10 +77,16 @@ export function normalizeRelay(r) {
     observacao: meta.observacao ?? '',
     fotos,
     createdBy: r.createdBy || r.created_by || '',
+    editedBy: meta.editedBy || '',
+    editedAt: meta.editedAt || '',
     updatedAt: r.updatedAt
       ? r.updatedAt
       : r.updated_at
-        ? new Date(r.updated_at).toLocaleString('pt-BR')
+        ? new Date(r.updated_at).toLocaleString('pt-BR', {
+            timeZone: 'America/Sao_Paulo',
+            dateStyle: 'short',
+            timeStyle: 'short',
+          })
         : '',
   };
 }
@@ -107,6 +113,8 @@ export function serializeRelayPayload(form) {
     modelo,
     numSerie,
     observacao,
+    editedBy: form.editedBy || '',
+    editedAt: form.editedAt || '',
   };
 
   const combinedModel = [marca, modelo].filter(Boolean).join(' ') || 'A DEFINIR';
