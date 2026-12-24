@@ -3,7 +3,7 @@ export default function Footer() {
     <footer className="cpfl-footer-dark">
       <div className="cpfl-footer-left">
         <img
-          src="/img/logo-cpfl.png"
+          src="/img/background-removed.png"
           alt="CPFL Paulista"
           className="footer-logo-img"
         />
