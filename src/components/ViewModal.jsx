@@ -27,17 +27,21 @@ export default function ViewModal({
 }) {
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [confirmDeleteIdx, setConfirmDeleteIdx] = useState(null);
 
   useEffect(() => {
     setSelectedIdx(0);
     setLightboxOpen(false);
+    setConfirmDeleteIdx(null);
   }, [relay]);
 
   useEffect(() => {
     if (!relay) return;
     function onKeyDown(e) {
       if (e.key === 'Escape') {
-        if (lightboxOpen) {
+        if (confirmDeleteIdx !== null) {
+          setConfirmDeleteIdx(null);
+        } else if (lightboxOpen) {
           setLightboxOpen(false);
         } else {
           onClose();
@@ -46,7 +50,7 @@ export default function ViewModal({
     }
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [relay, lightboxOpen, onClose]);
+  }, [relay, confirmDeleteIdx, lightboxOpen, onClose]);
 
   if (!relay) return null;
 
@@ -85,9 +89,12 @@ export default function ViewModal({
   }
 
   function handleDeletePhoto(idx) {
-    if (!window.confirm(`Deseja realmente excluir a foto ${idx + 1}?`)) {
-      return;
-    }
+    setConfirmDeleteIdx(idx);
+  }
+
+  function confirmDeletePhoto() {
+    if (confirmDeleteIdx === null) return;
+    const idx = confirmDeleteIdx;
     onRemovePhoto(relay, idx);
     setSelectedIdx((prev) => {
       if (totalFotos <= 1) return 0;
@@ -95,6 +102,7 @@ export default function ViewModal({
       if (idx === prev) return Math.max(0, prev - 1);
       return prev;
     });
+    setConfirmDeleteIdx(null);
   }
 
   return (
@@ -216,7 +224,6 @@ export default function ViewModal({
 
                 {canEdit && (
                   <div className="rm-photo-actions">
-
                     {hasRealPhotos && (
                       <button
                         type="button"
@@ -638,6 +645,61 @@ export default function ViewModal({
 
           <div className="rm-lightbox-counter">
             {safeIdx + 1} de {totalFotos}
+          </div>
+        </div>
+      )}
+
+      {/* MODAL DE CONFIRMAÇÃO ESTILIZADO */}
+      {confirmDeleteIdx !== null && (
+        <div
+          className="rm-confirm-backdrop"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setConfirmDeleteIdx(null);
+          }}
+        >
+          <div className="rm-confirm-box" role="alertdialog" aria-modal="true">
+            <div className="rm-confirm-icon">
+              <svg
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M3 6h18" />
+                <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                <line x1="10" y1="11" x2="10" y2="17" />
+                <line x1="14" y1="11" x2="14" y2="17" />
+              </svg>
+            </div>
+
+            <h4 className="rm-confirm-title">Excluir foto?</h4>
+            <p className="rm-confirm-text">
+              Deseja realmente excluir a{' '}
+              <strong>foto {confirmDeleteIdx + 1}</strong>? Essa ação não pode
+              ser desfeita.
+            </p>
+
+            <div className="rm-confirm-actions">
+              <button
+                type="button"
+                className="rm-confirm-btn-cancel"
+                onClick={() => setConfirmDeleteIdx(null)}
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                className="rm-confirm-btn-danger"
+                onClick={confirmDeletePhoto}
+              >
+                Excluir foto
+              </button>
+            </div>
           </div>
         </div>
       )}
