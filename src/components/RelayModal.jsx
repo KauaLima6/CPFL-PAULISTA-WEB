@@ -367,12 +367,7 @@ export default function RelayModal({
 
   return (
     <>
-      <div
-        className="modal-backdrop"
-        onClick={(e) => {
-          if (e.target === e.currentTarget && !lendoPlaca) onClose();
-        }}
-      >
+    <div className="modal-backdrop">
         <div className="modal-box cm-modal-box">
           {/* CABEÇALHO */}
           <div className="cm-modal-header">
