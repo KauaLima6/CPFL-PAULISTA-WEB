@@ -4,6 +4,7 @@ import Header from './components/Header';
 import RelayModal from './components/RelayModal';
 import ViewModal from './components/ViewModal';
 import Footer from './components/Footer';
+import ConfirmModal from './components/ConfirmModal';
 
 import {
   apiRequest,
@@ -36,6 +37,7 @@ export default function App() {
   const [editingRelay, setEditingRelay] = useState(null);
   const [capturedInitialPhoto, setCapturedInitialPhoto] = useState('');
   const [viewingRelay, setViewingRelay] = useState(null);
+  const [relayParaExcluir, setRelayParaExcluir] = useState(null);
 
   const [toastMsg, setToastMsg] = useState('');
   const toastTimer = useRef(null);
@@ -94,6 +96,7 @@ export default function App() {
     setEditingRelay(null);
     setCapturedInitialPhoto('');
     setViewingRelay(null);
+    setRelayParaExcluir(null);
   }
 
   const allObras = useMemo(() => {
@@ -325,19 +328,18 @@ export default function App() {
     }
   }
 
-  async function handleDeleteRelay(relay) {
+  function handleDeleteRelay(relay) {
     if (!canEdit) {
       showToast('🔒 Modo demonstração: exclusão bloqueada.');
       return;
     }
+    setRelayParaExcluir(relay);
+  }
 
-    if (
-      !window.confirm(
-        `Deseja realmente excluir este equipamento de ${relay.subestacao}?`
-      )
-    ) {
-      return;
-    }
+  async function confirmarExclusao() {
+    if (!relayParaExcluir) return;
+    const relay = relayParaExcluir;
+    setRelayParaExcluir(null);
 
     try {
       await apiRequest(`/relays/${relay.id}`, { method: 'DELETE' }, session.token);
@@ -723,6 +725,16 @@ export default function App() {
             onDelete={handleDeleteRelay}
             onAddMorePhotos={triggerAddMorePhotos}
             onRemovePhoto={handleRemoveSinglePhoto}
+          />
+
+          <ConfirmModal
+            aberto={Boolean(relayParaExcluir)}
+            titulo="Excluir equipamento?"
+            mensagem={`Deseja realmente excluir este equipamento de ${relayParaExcluir?.subestacao || ''}?`}
+            textoConfirmar="Sim, excluir"
+            textoCancelar="Cancelar"
+            onCancelar={() => setRelayParaExcluir(null)}
+            onConfirmar={confirmarExclusao}
           />
         </>
       )}

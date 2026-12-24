@@ -4,7 +4,7 @@ import { lerDadosDaPlaca } from '../utils/lerPlaca';
 
 const EMPTY_FORM = {
   subestacao: '',
-  status: 'Em Estoque',
+  status: '',
   bay: '',
   numOp: '',
   equipamento: '',
@@ -512,7 +512,7 @@ export default function RelayModal({
                     type="text"
                     id="relay-status"
                     className="form-control"
-                    placeholder="Selecione ou digite o status..."
+                    placeholder="Selecione ou digite a situação (Ex: Em estoque)"
                     autoComplete="off"
                     value={form.status}
                     onFocus={() => setOpenDropdown('status')}
