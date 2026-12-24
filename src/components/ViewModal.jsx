@@ -183,16 +183,40 @@ export default function ViewModal({
                       className="rm-nav-btn rm-nav-prev"
                       onClick={handlePrev}
                       aria-label="Foto anterior"
+                      title="Foto anterior"
                     >
-                      ‹
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <polyline points="15 18 9 12 15 6" />
+                      </svg>
                     </button>
                     <button
                       type="button"
                       className="rm-nav-btn rm-nav-next"
                       onClick={handleNext}
                       aria-label="Próxima foto"
+                      title="Próxima foto"
                     >
-                      ›
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <polyline points="9 18 15 12 9 6" />
+                      </svg>
                     </button>
                   </>
                 )}
@@ -655,8 +679,20 @@ export default function ViewModal({
               className="rm-lightbox-nav rm-lightbox-prev"
               onClick={handlePrev}
               aria-label="Foto anterior"
+              title="Foto anterior"
             >
-              ‹
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
             </button>
           )}
 
@@ -672,8 +708,20 @@ export default function ViewModal({
               className="rm-lightbox-nav rm-lightbox-next"
               onClick={handleNext}
               aria-label="Próxima foto"
+              title="Próxima foto"
             >
-              ›
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
             </button>
           )}
 
