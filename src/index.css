@@ -1704,6 +1704,7 @@ body {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
+  border-radius: 10px ;
 }
 
 .vm-btn-delete {
