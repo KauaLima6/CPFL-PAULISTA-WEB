@@ -1704,12 +1704,11 @@ body {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  border-radius: 10px ;
 }
 
 .vm-btn-delete {
   padding: 10px 14px;
-  border-radius: 8px;
+  border-radius: 999px;
   border: 1px solid #FECACA;
   background: #FEF2F2;
   color: #DC2626;
@@ -1741,6 +1740,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 6px;
+  border-radius: 999px;
 }
 
 /* Lightbox (foto completa em tela cheia) */
