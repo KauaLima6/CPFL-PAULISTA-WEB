@@ -5,6 +5,7 @@ import RelayModal from './components/RelayModal';
 import ViewModal from './components/ViewModal';
 import Footer from './components/Footer';
 import ConfirmModal from './components/ConfirmModal';
+import ReportsView from './components/ReportsView';
 
 import {
   apiRequest,
@@ -28,6 +29,8 @@ export default function App() {
   const [session, setSession] = useState(null);
   const [relays, setRelays] = useState([]);
   const [loadingRelays, setLoadingRelays] = useState(false);
+
+  const [activeNav, setActiveNav] = useState('inicio'); // 'inicio' | 'relatorios' | 'configuracoes'
 
   const [search, setSearch] = useState('');
   const [obraFilter, setObraFilter] = useState('');
@@ -89,6 +92,7 @@ export default function App() {
   function handleLogout() {
     setSession(null);
     setRelays([]);
+    setActiveNav('inicio');
     setSearch('');
     setObraFilter('');
     setStatusFilter('');
@@ -362,8 +366,6 @@ export default function App() {
 
   return (
     <div className="app-root">
-      <div className="cpfl-spectrum-bar" />
-
       <input
         ref={newRelayCameraRef}
         type="file"
@@ -389,319 +391,385 @@ export default function App() {
           showToast={showToast}
         />
       ) : (
-        <>
-          <Header
-            session={session}
-            canEdit={canEdit}
-            onExportExcel={handleExportExcel}
-            onNewRelay={triggerNewRelayCamera}
-            onLogout={handleLogout}
-          />
-
-          <section className="hero-banner">
-            <img
-              src="/img/Gemini_Generated_Image_4f042434d94eb2d4.jpeg"
-              alt="CPFL Paulista - Energia que conecta você a um futuro melhor"
-              className="hero-banner-bg"
-            />
-          </section>
-
-          {isDemo && (
-            <div className="readonly-banner">
-              👁️ Modo Demonstração ativo — visualização liberada, cadastro e edição bloqueados.
+        <div className="app-shell">
+          {/* Sidebar esquerda */}
+          <aside className="app-sidebar">
+            <div className="sidebar-brand">
+              <span className="sidebar-logo-text">CPFL</span>
+              <span className="sidebar-logo-sub">PAULISTA</span>
             </div>
-          )}
 
-          <main className="main-container">
-            <section className="kpi-grid">
-              <div className="kpi-card">
-                <div className="kpi-icon-circle cyan">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3">
-                    <path d="M3 12h4l3-7 4 14 3-7h4" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </div>
-                <div className="kpi-info">
-                  <div className="kpi-label">TOTAL DE RELÉS</div>
-                  <div className="kpi-value">{kpis.total}</div>
-                </div>
-              </div>
-
-              <div className="kpi-card">
-                <div className="kpi-icon-circle green">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
-                  </svg>
-                </div>
-                <div className="kpi-info">
-                  <div className="kpi-label">EM OPERAÇÃO</div>
-                  <div className="kpi-value">{kpis.operacao}</div>
-                </div>
-              </div>
-
-              <div className="kpi-card">
-                <div className="kpi-icon-circle orange">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </div>
-                <div className="kpi-info">
-                  <div className="kpi-label">SUBESTAÇÕES</div>
-                  <div className="kpi-value">{kpis.subestacoes}</div>
-                </div>
-              </div>
-
-              <div className="kpi-card">
-                <div className="kpi-icon-circle purple">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" strokeLinecap="round" strokeLinejoin="round" />
-                    <path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </div>
-                <div className="kpi-info">
-                  <div className="kpi-label">EM ESTOQUE</div>
-                  <div className="kpi-value">{kpis.estoque}</div>
-                </div>
-              </div>
-            </section>
-
-            <section className="filters-bar">
-              <div className="search-input-wrapper">
-                <svg className="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                  <circle cx="11" cy="11" r="8" />
-                  <path d="M21 21l-4.35-4.35" strokeLinecap="round" />
+            <nav className="sidebar-nav">
+              <button
+                type="button"
+                className={`sidebar-item ${activeNav === 'inicio' ? 'active' : ''}`}
+                onClick={() => setActiveNav('inicio')}
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 3 3 10.5h2.5V20h5v-5.5h3V20h5v-9.5H21L12 3Z" />
                 </svg>
-                <input
-                  type="text"
-                  className="form-control search-input"
-                  placeholder="Buscar por Subestação, Situação, Bay, Nº Op., Equipamento, Marca, Modelo ou Nº Série..."
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                />
+                <span>Início</span>
+              </button>
+
+              <button
+                type="button"
+                className={`sidebar-item ${activeNav === 'relatorios' ? 'active' : ''}`}
+                onClick={() => setActiveNav('relatorios')}
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M4 19h4V9H4v10Zm6 0h4V5h-4v14Zm6 0h4v-7h-4v7Z" />
+                </svg>
+                <span>Relatórios</span>
+              </button>
+
+              <button
+                type="button"
+                className={`sidebar-item ${activeNav === 'configuracoes' ? 'active' : ''}`}
+                onClick={() => setActiveNav('configuracoes')}
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1">
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+                </svg>
+                <span>Configurações</span>
+              </button>
+            </nav>
+          </aside>
+
+          {/* Área principal à direita */}
+          <div className="app-content-area">
+            <Header
+              session={session}
+              canEdit={canEdit}
+              onExportExcel={handleExportExcel}
+              onNewRelay={triggerNewRelayCamera}
+              onLogout={handleLogout}
+            />
+
+            {isDemo && (
+              <div className="readonly-banner">
+                👁️ Modo Demonstração ativo — visualização liberada, cadastro e edição bloqueados.
               </div>
+            )}
 
-              <select
-                className="form-control filter-select"
-                value={obraFilter}
-                onChange={(e) => setObraFilter(e.target.value)}
-              >
-                <option value="">Todas as Subestações</option>
-                {allObras.map((obra) => (
-                  <option key={obra} value={obra}>
-                    {obra}
-                  </option>
-                ))}
-              </select>
+            {activeNav === 'inicio' && (
+              <>
+                <section className="hero-banner">
+                  <img
+                    src="/img/Gemini_Generated_Image_4f042434d94eb2d4.jpeg"
+                    alt="CPFL Paulista - Energia que conecta você a um futuro melhor"
+                    className="hero-banner-bg"
+                  />
+                </section>
 
-              <select
-                className="form-control filter-select"
-                value={statusFilter}
-                onChange={(e) => setStatusFilter(e.target.value)}
-              >
-                <option value="">Todas as Situações</option>
-                {allStatuses.map((st) => (
-                  <option key={st} value={st}>
-                    {st}
-                  </option>
-                ))}
-              </select>
-            </section>
-
-            <section className="relays-grid">
-              {loadingRelays ? (
-                <div className="empty-state">
-                  <h3>Carregando equipamentos...</h3>
-                </div>
-              ) : filteredRelays.length === 0 ? (
-                <div className="empty-state">
-                  <h3>Nenhum equipamento encontrado</h3>
-                  <p>Clique em "+ Novo Relé" para fotografar a plaqueta e cadastrar.</p>
-                </div>
-              ) : (
-                filteredRelays.map((r) => {
-                  const mainPhoto =
-                    r.fotos?.[0] ||
-                    createPlaceholderRelayImage(
-                      r.numOp || r.equipamento,
-                      r.subestacao
-                    );
-                  const brand = detectBrandBadge(r.marca, r.modelo);
-                  const totalPhotos = r.fotos?.length || 0;
-
-                  return (
-                    <article key={r.id} className="relay-card">
-                      <div className="relay-card-top">
-                        <span className="obra-badge">
-                          <span className="obra-dot" />
-                          {r.subestacao || 'SUBESTAÇÃO NÃO INFORMADA'}
-                        </span>
-                        <span className={`status-pill ${getStatusClass(r.status)}`}>
-                          {r.status || 'Em Estoque'}
-                        </span>
+                <main className="main-container">
+                  <section className="kpi-grid">
+                    <div className="kpi-card">
+                      <div className="kpi-icon-circle cyan">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3">
+                          <path d="M3 12h4l3-7 4 14 3-7h4" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
                       </div>
-
-                      <div className="relay-media-row">
-                        <div
-                          className="relay-photo-box"
-                          onClick={() => setViewingRelay(r)}
-                        >
-                          <img
-                            src={mainPhoto}
-                            alt={`Foto ${r.subestacao}`}
-                            loading="lazy"
-                          />
-                          <span className="zoom-hint">
-                            {totalPhotos > 1
-                              ? `Ver ${totalPhotos} fotos`
-                              : 'Ampliar'}
-                          </span>
-                        </div>
-
-                        {canEdit && (
-                          <div className="photo-side-actions">
-                            <button
-                              type="button"
-                              className="btn-side btn-edit-side"
-                              onClick={() => openEditRelayModal(r)}
-                            >
-                              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                                <path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" strokeLinecap="round" strokeLinejoin="round" />
-                              </svg>
-                              <span>Editar</span>
-                            </button>
-
-                            <button
-                              type="button"
-                              className="btn-side btn-addphoto-side"
-                              onClick={() => triggerAddMorePhotos(r)}
-                            >
-                              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
-                                <path d="M12 5v14M5 12h14" strokeLinecap="round" />
-                              </svg>
-                              <span>Fotos</span>
-                            </button>
-
-                            <button
-                              type="button"
-                              className="btn-side btn-delete-side"
-                              onClick={() => handleDeleteRelay(r)}
-                            >
-                              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                                <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z" strokeLinecap="round" strokeLinejoin="round" />
-                              </svg>
-                              <span>Excluir</span>
-                            </button>
-                          </div>
-                        )}
+                      <div className="kpi-info">
+                        <div className="kpi-label">TOTAL DE RELÉS</div>
+                        <div className="kpi-value">{kpis.total}</div>
                       </div>
+                    </div>
 
-                      <div className="relay-body">
-                        <div className="relay-tag-row">
-                          <span className="relay-tag">
-                            {r.numOp || r.equipamento || 'Equipamento'}
-                          </span>
-                          {brand &&
-                            (brand.logo &&
-                            brand.type !== 'siemens' &&
-                            brand.type !== 'ge' ? (
-                              <img
-                                src={brand.logo}
-                                alt={brand.label}
-                                className={`brand-logo-img brand-logo-${brand.type}`}
-                              />
-                            ) : (
-                              <span
-                                className={`brand-mark brand-${brand.type}`}
-                                style={
-                                  brand.type === 'siemens'
-                                    ? {
-                                        color: '#008B8B',
-                                        fontFamily:
-                                          "'Segoe UI', Arial, Helvetica, sans-serif",
-                                        fontSize: '1.05rem',
-                                        fontWeight: 900,
-                                        letterSpacing: '-0.02em',
-                                        textTransform: 'uppercase',
-                                        border: 'none',
-                                        background: 'transparent',
-                                        padding: 0,
-                                        lineHeight: 1,
-                                      }
-                                    : brand.type === 'ge'
-                                    ? {
-                                        color: '#000000',
-                                        fontFamily:
-                                          "'Segoe UI', Arial, Helvetica, sans-serif",
-                                        fontSize: '1rem',
-                                        fontWeight: 800,
-                                        fontStyle: 'italic',
-                                        letterSpacing: '-0.03em',
-                                        border: 'none',
-                                        borderRadius: 0,
-                                        background: 'transparent',
-                                        padding: 0,
-                                        lineHeight: 1,
-                                      }
-                                    : undefined
-                                }
-                              >
-                                {brand.type === 'ge'
-                                  ? 'General Electric'
-                                  : brand.label}
+                    <div className="kpi-card">
+                      <div className="kpi-icon-circle green">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
+                        </svg>
+                      </div>
+                      <div className="kpi-info">
+                        <div className="kpi-label">EM OPERAÇÃO</div>
+                        <div className="kpi-value">{kpis.operacao}</div>
+                      </div>
+                    </div>
+
+                    <div className="kpi-card">
+                      <div className="kpi-icon-circle orange">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      </div>
+                      <div className="kpi-info">
+                        <div className="kpi-label">SUBESTAÇÕES</div>
+                        <div className="kpi-value">{kpis.subestacoes}</div>
+                      </div>
+                    </div>
+
+                    <div className="kpi-card">
+                      <div className="kpi-icon-circle purple">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" strokeLinecap="round" strokeLinejoin="round" />
+                          <path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      </div>
+                      <div className="kpi-info">
+                        <div className="kpi-label">EM ESTOQUE</div>
+                        <div className="kpi-value">{kpis.estoque}</div>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section className="filters-bar">
+                    <div className="search-input-wrapper">
+                      <svg className="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="M21 21l-4.35-4.35" strokeLinecap="round" />
+                      </svg>
+                      <input
+                        type="text"
+                        className="form-control search-input"
+                        placeholder="Buscar por Subestação, Situação, Bay, Nº Op., Equipamento, Marca, Modelo ou Nº Série..."
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                      />
+                    </div>
+
+                    <select
+                      className="form-control filter-select"
+                      value={obraFilter}
+                      onChange={(e) => setObraFilter(e.target.value)}
+                    >
+                      <option value="">Todas as Subestações</option>
+                      {allObras.map((obra) => (
+                        <option key={obra} value={obra}>
+                          {obra}
+                        </option>
+                      ))}
+                    </select>
+
+                    <select
+                      className="form-control filter-select"
+                      value={statusFilter}
+                      onChange={(e) => setStatusFilter(e.target.value)}
+                    >
+                      <option value="">Todas as Situações</option>
+                      {allStatuses.map((st) => (
+                        <option key={st} value={st}>
+                          {st}
+                        </option>
+                      ))}
+                    </select>
+                  </section>
+
+                  <section className="relays-grid">
+                    {loadingRelays ? (
+                      <div className="empty-state">
+                        <h3>Carregando equipamentos...</h3>
+                      </div>
+                    ) : filteredRelays.length === 0 ? (
+                      <div className="empty-state">
+                        <h3>Nenhum equipamento encontrado</h3>
+                        <p>Clique em "+ Novo Relé" para fotografar a plaqueta e cadastrar.</p>
+                      </div>
+                    ) : (
+                      filteredRelays.map((r) => {
+                        const mainPhoto =
+                          r.fotos?.[0] ||
+                          createPlaceholderRelayImage(
+                            r.numOp || r.equipamento,
+                            r.subestacao
+                          );
+                        const brand = detectBrandBadge(r.marca, r.modelo);
+                        const totalPhotos = r.fotos?.length || 0;
+
+                        return (
+                          <article key={r.id} className="relay-card">
+                            <div className="relay-card-top">
+                              <span className="obra-badge">
+                                <span className="obra-dot" />
+                                {r.subestacao || 'SUBESTAÇÃO NÃO INFORMADA'}
                               </span>
-                            ))}
-                        </div>
+                              <span className={`status-pill ${getStatusClass(r.status)}`}>
+                                {r.status || 'Em Estoque'}
+                              </span>
+                            </div>
 
-                        <div className="relay-specs">
-                          <div className="spec-item">
-                            <span>BAY</span>
-                            <strong>{r.bay || '—'}</strong>
-                          </div>
-                          <div className="spec-item">
-                            <span>EQUIPAMENTO</span>
-                            <strong>{r.equipamento || '—'}</strong>
-                          </div>
-                          <div className="spec-item">
-                            <span>TIPO / MODELO</span>
-                            <strong>
-                              {[r.tipo, r.modelo].filter(Boolean).join(' • ') || '—'}
-                            </strong>
-                          </div>
-                          <div className="spec-item">
-                            <span>Nº SÉRIE</span>
-                            <strong>{r.numSerie || '—'}</strong>
-                          </div>
-                        </div>
+                            <div className="relay-media-row">
+                              <div
+                                className="relay-photo-box"
+                                onClick={() => setViewingRelay(r)}
+                              >
+                                <img
+                                  src={mainPhoto}
+                                  alt={`Foto ${r.subestacao}`}
+                                  loading="lazy"
+                                />
+                                <span className="zoom-hint">
+                                  {totalPhotos > 1
+                                    ? `Ver ${totalPhotos} fotos`
+                                    : 'Ampliar'}
+                                </span>
+                              </div>
 
-                        {r.observacao && (
-                          <p className="relay-notes">{r.observacao}</p>
-                        )}
+                              {canEdit && (
+                                <div className="photo-side-actions">
+                                  <button
+                                    type="button"
+                                    className="btn-side btn-edit-side"
+                                    onClick={() => openEditRelayModal(r)}
+                                  >
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                                      <path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" strokeLinecap="round" strokeLinejoin="round" />
+                                    </svg>
+                                    <span>Editar</span>
+                                  </button>
 
-                        <div className="relay-footer">
-                          <span className="footer-meta">
-                            👤 {r.createdBy || 'Equipe CPFL'}
-                          </span>
-                          <span className="footer-meta">
-                            {r.editedBy || r.editedAt ? (
-                              <>
-                                ✏️ Editado por {r.editedBy || 'Equipe CPFL'}
-                                {r.editedAt
-                                  ? ` • ${formatarDataBrasilia(r.editedAt)}`
-                                  : ''}
-                              </>
-                            ) : (
-                              <>🕒 {formatarDataBrasilia(r.updatedAt)}</>
-                            )}
-                          </span>
-                        </div>
-                      </div>
-                    </article>
-                  );
-                })
-              )}
-            </section>
-          </main>
+                                  <button
+                                    type="button"
+                                    className="btn-side btn-addphoto-side"
+                                    onClick={() => triggerAddMorePhotos(r)}
+                                  >
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
+                                      <path d="M12 5v14M5 12h14" strokeLinecap="round" />
+                                    </svg>
+                                    <span>Fotos</span>
+                                  </button>
 
-          <Footer />
+                                  <button
+                                    type="button"
+                                    className="btn-side btn-delete-side"
+                                    onClick={() => handleDeleteRelay(r)}
+                                  >
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                                      <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z" strokeLinecap="round" strokeLinejoin="round" />
+                                    </svg>
+                                    <span>Excluir</span>
+                                  </button>
+                                </div>
+                              )}
+                            </div>
+
+                            <div className="relay-body">
+                              <div className="relay-tag-row">
+                                <span className="relay-tag">
+                                  {r.numOp || r.equipamento || 'Equipamento'}
+                                </span>
+                                {brand &&
+                                  (brand.logo &&
+                                  brand.type !== 'siemens' &&
+                                  brand.type !== 'ge' ? (
+                                    <img
+                                      src={brand.logo}
+                                      alt={brand.label}
+                                      className={`brand-logo-img brand-logo-${brand.type}`}
+                                    />
+                                  ) : (
+                                    <span
+                                      className={`brand-mark brand-${brand.type}`}
+                                      style={
+                                        brand.type === 'siemens'
+                                          ? {
+                                              color: '#008B8B',
+                                              fontFamily:
+                                                "'Segoe UI', Arial, Helvetica, sans-serif",
+                                              fontSize: '1.05rem',
+                                              fontWeight: 900,
+                                              letterSpacing: '-0.02em',
+                                              textTransform: 'uppercase',
+                                              border: 'none',
+                                              background: 'transparent',
+                                              padding: 0,
+                                              lineHeight: 1,
+                                            }
+                                          : brand.type === 'ge'
+                                          ? {
+                                              color: '#000000',
+                                              fontFamily:
+                                                "'Segoe UI', Arial, Helvetica, sans-serif",
+                                              fontSize: '1rem',
+                                              fontWeight: 800,
+                                              fontStyle: 'italic',
+                                              letterSpacing: '-0.03em',
+                                              border: 'none',
+                                              borderRadius: 0,
+                                              background: 'transparent',
+                                              padding: 0,
+                                              lineHeight: 1,
+                                            }
+                                          : undefined
+                                      }
+                                    >
+                                      {brand.type === 'ge'
+                                        ? 'General Electric'
+                                        : brand.label}
+                                    </span>
+                                  ))}
+                              </div>
+
+                              <div className="relay-specs">
+                                <div className="spec-item">
+                                  <span>BAY</span>
+                                  <strong>{r.bay || '—'}</strong>
+                                </div>
+                                <div className="spec-item">
+                                  <span>EQUIPAMENTO</span>
+                                  <strong>{r.equipamento || '—'}</strong>
+                                </div>
+                                <div className="spec-item">
+                                  <span>TIPO / MODELO</span>
+                                  <strong>
+                                    {[r.tipo, r.modelo].filter(Boolean).join(' • ') || '—'}
+                                  </strong>
+                                </div>
+                                <div className="spec-item">
+                                  <span>Nº SÉRIE</span>
+                                  <strong>{r.numSerie || '—'}</strong>
+                                </div>
+                              </div>
+
+                              {r.observacao && (
+                                <p className="relay-notes">{r.observacao}</p>
+                              )}
+
+                              <div className="relay-footer">
+                                <span className="footer-meta">
+                                  👤 {r.createdBy || 'Equipe CPFL'}
+                                </span>
+                                <span className="footer-meta">
+                                  {r.editedBy || r.editedAt ? (
+                                    <>
+                                      ✏️ Editado por {r.editedBy || 'Equipe CPFL'}
+                                      {r.editedAt
+                                        ? ` • ${formatarDataBrasilia(r.editedAt)}`
+                                        : ''}
+                                    </>
+                                  ) : (
+                                    <>🕒 {formatarDataBrasilia(r.updatedAt)}</>
+                                  )}
+                                </span>
+                              </div>
+                            </div>
+                          </article>
+                        );
+                      })
+                    )}
+                  </section>
+                </main>
+              </>
+            )}
+
+            {activeNav === 'relatorios' && (
+              <main className="main-container">
+                <ReportsView relays={relays} allStatuses={allStatuses} />
+              </main>
+            )}
+
+            {activeNav === 'configuracoes' && (
+              <main className="main-container">
+                <div className="empty-state">
+                  <h3>Configurações</h3>
+                  <p>Em breve você poderá gerenciar preferências e usuários por aqui.</p>
+                </div>
+              </main>
+            )}
+
+            <Footer />
+          </div>
 
           <RelayModal
             isOpen={relayModalOpen}
@@ -736,7 +804,7 @@ export default function App() {
             onCancelar={() => setRelayParaExcluir(null)}
             onConfirmar={confirmarExclusao}
           />
-        </>
+        </div>
       )}
 
       {toastMsg && <div className="toast">{toastMsg}</div>}

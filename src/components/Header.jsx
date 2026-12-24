@@ -12,18 +12,10 @@ export default function Header({
       : `Olá, ${firstName || 'Técnico'}`;
 
   return (
-    <header className="app-header">
+    <header className="app-header app-header-dark">
       <div className="header-container">
         <div className="header-brand-group">
-          <div className="brand-area">
-            <img
-              src="/img/background-removed.png"
-              alt="CPFL Paulista"
-              className="header-logo"
-            />
-          </div>
-
-          <div className="system-title">
+          <div className="system-title system-title-dark">
             <svg
               className="shield-icon"
               viewBox="0 0 24 28"
@@ -39,8 +31,8 @@ export default function Header({
                   y2="28"
                   gradientUnits="userSpaceOnUse"
                 >
-                  <stop offset="0%" stopColor="#0088d1" />
-                  <stop offset="100%" stopColor="#005596" />
+                  <stop offset="0%" stopColor="#00A8E8" />
+                  <stop offset="100%" stopColor="#0055B8" />
                 </linearGradient>
               </defs>
               <path
@@ -60,7 +52,7 @@ export default function Header({
         </div>
 
         <div className="header-actions">
-          <span className="user-pill">
+          <span className="user-pill user-pill-dark">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z" />
             </svg>
@@ -83,7 +75,7 @@ export default function Header({
             <>
               <button
                 type="button"
-                className="btn-action btn-new-relay"
+                className="btn-action btn-new-relay-dark"
                 onClick={onNewRelay}
               >
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -94,7 +86,7 @@ export default function Header({
 
               <button
                 type="button"
-                className="btn-action btn-logout"
+                className="btn-action btn-logout-dark"
                 onClick={onLogout}
               >
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -106,7 +98,7 @@ export default function Header({
           ) : (
             <button
               type="button"
-              className="btn-action btn-new-relay"
+              className="btn-action btn-new-relay-dark"
               onClick={onLogout}
             >
               🔐 Fazer Login
