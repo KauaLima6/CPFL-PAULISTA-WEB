@@ -5493,3 +5493,113 @@ body {
   background: #06224f;
   color: #ffffff;
 }
+
+/* ================= LOGO SIDEBAR + FOOTER FULL-WIDTH ================= */
+
+.app-root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-shell {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 0 10px;
+}
+
+.sidebar-logo-img {
+  width: 138px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.cpfl-footer-dark {
+  position: relative;
+  z-index: 40;
+  width: 100%;
+  min-height: 62px;
+  padding: 12px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 102% 130%, #00A6FF 0%, #0077CC 24%, transparent 24.5%),
+    radial-gradient(ellipse at 98% 150%, #0047A0 0%, #00357A 36%, transparent 36.5%),
+    linear-gradient(90deg, #021636 0%, #04204D 65%, #032B66 100%) !important;
+  border-top: 1px solid rgba(56, 189, 248, 0.16) !important;
+}
+
+.cpfl-footer-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-logo-img {
+  height: 38px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.footer-divider {
+  width: 1px;
+  height: 34px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.footer-brand-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.25;
+}
+
+.footer-brand-info strong {
+  color: #FFFFFF;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.footer-brand-info span {
+  color: rgba(226, 232, 240, 0.78);
+  font-size: 0.8rem;
+}
+
+.cpfl-footer-safe-pill {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #FFFFFF;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .app-shell {
+    flex-direction: column;
+  }
+
+  .cpfl-footer-dark {
+    padding: 14px 18px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
