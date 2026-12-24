@@ -4828,6 +4828,40 @@ body {
   top: 0;
   height: 100vh;
 }
+/* ================= IMAGENS DE FUNDO (SIDEBAR / BODY / BANNER) ================= */
+
+.app-sidebar {
+  background-color: #03183A;
+  background-image: url('/img/esquerdo.jpeg');
+  background-size: cover;
+  background-position: bottom center;
+  background-repeat: no-repeat;
+}
+
+.app-content-area {
+  background-color: #041A3F;
+  background-image: url('/img/rua.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+.hero-banner {
+  width: 100%;
+  height: auto;
+  min-height: 140px;
+  max-height: 190px;
+  background: #041C43;
+}
+
+.hero-banner-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
 
 .sidebar-brand {
   display: flex;

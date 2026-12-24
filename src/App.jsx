@@ -456,7 +456,7 @@ export default function App() {
               <>
                 <section className="hero-banner">
                   <img
-                    src="/img/Gemini_Generated_Image_4f042434d94eb2d4.jpeg"
+                    src="/img/frase.jpeg"
                     alt="CPFL Paulista - Energia que conecta você a um futuro melhor"
                     className="hero-banner-bg"
                   />
