@@ -2146,13 +2146,109 @@ body {
   pointer-events: none;
 }
 
-.cm-input-chevron {
+/* Dropdown customizado de Subestação e Status */
+.cm-dropdown-container {
+  position: relative;
+}
+
+.cm-input-chevron-btn {
   position: absolute;
-  right: 14px;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
   color: #475569;
   display: flex;
   align-items: center;
-  pointer-events: none;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.15s ease;
+}
+
+.cm-input-chevron-btn:hover {
+  background: #EBF2FC;
+  color: var(--cpfl-blue);
+}
+
+.cm-input-chevron-btn.open {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.cm-dropdown-list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  list-style: none;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 12px;
+  padding: 6px;
+  max-height: 210px;
+  overflow-y: auto;
+  box-shadow: 0 14px 28px rgba(0, 45, 114, 0.14);
+}
+
+.cm-dropdown-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #0F294A;
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 9px 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.cm-dropdown-item:hover {
+  background: #EBF2FC;
+  color: var(--cpfl-blue);
+}
+
+.cm-dropdown-item.active {
+  background: var(--cpfl-blue);
+  color: #FFFFFF;
+}
+
+.cm-dropdown-empty {
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  color: #64748B;
+  text-align: center;
+}
+
+/* Barra de rolagem discreta dentro do corpo do modal */
+.cm-modal-body {
+  scrollbar-width: thin;
+  scrollbar-color: #94A3B8 transparent;
+}
+
+.cm-modal-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.cm-modal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.cm-modal-body::-webkit-scrollbar-thumb {
+  background: #94A3B8;
+  border-radius: 999px;
+}
+
+.cm-modal-body::-webkit-scrollbar-thumb:hover {
+  background: #64748B;
 }
 
 .cm-input-wrap .form-control {
@@ -2171,13 +2267,6 @@ body {
   box-shadow: 0 0 0 3px rgba(0, 82, 204, 0.12);
 }
 
-/* Chips de Subestação e Status */
-.cm-chips-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 10px;
-}
 
 .cm-chip {
   display: inline-flex;

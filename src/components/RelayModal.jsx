@@ -33,14 +33,14 @@ function StatusChipIcon({ status = '' }) {
   const s = status.toLowerCase();
   if (s.includes('estoque')) {
     return (
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
         <polyline points="20 6 9 17 4 12" />
       </svg>
     );
   }
   if (s.includes('operação') || s.includes('operacao')) {
     return (
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="12" cy="12" r="3" />
         <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
       </svg>
@@ -48,7 +48,7 @@ function StatusChipIcon({ status = '' }) {
   }
   if (s.includes('comissionamento')) {
     return (
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
         <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
         <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
       </svg>
@@ -56,13 +56,13 @@ function StatusChipIcon({ status = '' }) {
   }
   if (s.includes('manutenção') || s.includes('manutencao')) {
     return (
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
         <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
       </svg>
     );
   }
   return (
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
       <polyline points="17 1 21 5 17 9" />
       <path d="M3 11V9a4 4 0 0 1 4-4h14" />
       <polyline points="7 23 3 19 7 15" />
@@ -85,7 +85,11 @@ export default function RelayModal({
   const [lendoPlaca, setLendoPlaca] = useState(false);
   const [ocrProgresso, setOcrProgresso] = useState(0);
   const [selectedPhotoIdx, setSelectedPhotoIdx] = useState(0);
+  const [openDropdown, setOpenDropdown] = useState(null); // 'subestacao' | 'status' | null
+
   const subestacaoInputRef = useRef(null);
+  const subestacaoWrapRef = useRef(null);
+  const statusWrapRef = useRef(null);
   const initialPhotoReadRef = useRef(null);
   const ocrTimerRef = useRef(null);
 
@@ -94,6 +98,52 @@ export default function RelayModal({
       if (ocrTimerRef.current) clearInterval(ocrTimerRef.current);
     };
   }, []);
+
+  // Congela a rolagem da tela de fundo enquanto o modal estiver aberto
+  useEffect(() => {
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isOpen]);
+
+  // Fecha o modal com a tecla Esc (igual ao botão X)
+  useEffect(() => {
+    if (!isOpen) return;
+    function onKeyDown(e) {
+      if (e.key === 'Escape' && !lendoPlaca) {
+        setOpenDropdown(null);
+        onClose();
+      }
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, lendoPlaca, onClose]);
+
+  // Fecha as listas suspensas ao clicar fora delas
+  useEffect(() => {
+    if (!openDropdown) return;
+    function onClickOutside(e) {
+      if (
+        openDropdown === 'subestacao' &&
+        subestacaoWrapRef.current &&
+        !subestacaoWrapRef.current.contains(e.target)
+      ) {
+        setOpenDropdown(null);
+      }
+      if (
+        openDropdown === 'status' &&
+        statusWrapRef.current &&
+        !statusWrapRef.current.contains(e.target)
+      ) {
+        setOpenDropdown(null);
+      }
+    }
+    document.addEventListener('mousedown', onClickOutside);
+    return () => document.removeEventListener('mousedown', onClickOutside);
+  }, [openDropdown]);
 
   async function analisarPlaca(imagem) {
     if (!imagem || lendoPlaca) return;
@@ -105,7 +155,6 @@ export default function RelayModal({
 
     let progressoAtual = 0;
 
-    // Avança de forma rápida e contínua de 0% até 95% sem travar no 50%
     ocrTimerRef.current = setInterval(() => {
       progressoAtual = Math.min(95, progressoAtual + (progressoAtual < 60 ? 7 : 3));
       setOcrProgresso(progressoAtual);
@@ -167,10 +216,12 @@ export default function RelayModal({
   useEffect(() => {
     if (!isOpen) {
       initialPhotoReadRef.current = null;
+      setOpenDropdown(null);
       return;
     }
 
     setSelectedPhotoIdx(0);
+    setOpenDropdown(null);
 
     if (relay) {
       setForm({
@@ -207,6 +258,25 @@ export default function RelayModal({
 
   const safePhotoIdx =
     selectedPhotoIdx >= form.fotos.length ? 0 : selectedPhotoIdx;
+
+  // Filtra as opções enquanto o usuário digita; se coincidir exatamente com um item, mostra todas
+  const subestacaoQuery = form.subestacao.trim().toLowerCase();
+  const subestacaoExactMatch = obras.some(
+    (o) => o.trim().toLowerCase() === subestacaoQuery
+  );
+  const filteredObras =
+    !subestacaoQuery || subestacaoExactMatch
+      ? obras
+      : obras.filter((o) => o.toLowerCase().includes(subestacaoQuery));
+
+  const statusQuery = form.status.trim().toLowerCase();
+  const statusExactMatch = STATUS_OPTIONS.some(
+    (st) => st.trim().toLowerCase() === statusQuery
+  );
+  const filteredStatuses =
+    !statusQuery || statusExactMatch
+      ? STATUS_OPTIONS
+      : STATUS_OPTIONS.filter((st) => st.toLowerCase().includes(statusQuery));
 
   async function handleAddPhotos(e) {
     const files = e.target.files;
@@ -346,8 +416,8 @@ export default function RelayModal({
 
           <form onSubmit={handleSubmit}>
             <div className="cm-modal-body">
-              {/* 1. SUBESTAÇÃO */}
-              <div>
+              {/* 1. SUBESTAÇÃO (CAMPO COM LISTA SUSPENSA) */}
+              <div ref={subestacaoWrapRef} className="cm-dropdown-container">
                 <label htmlFor="relay-subestacao" className="cm-section-label">
                   Subestação *
                 </label>
@@ -363,54 +433,73 @@ export default function RelayModal({
                     ref={subestacaoInputRef}
                     type="text"
                     id="relay-subestacao"
-                    list="obras-datalist"
                     className="form-control"
-                    placeholder="Digite o nome da Subestação (Ex: SE VIRADOURO)"
+                    placeholder="Selecione ou digite a Subestação (Ex: SE VIRADOURO)"
+                    autoComplete="off"
                     value={form.subestacao}
-                    onChange={(e) =>
-                      setForm({ ...form, subestacao: e.target.value })
-                    }
+                    onFocus={() => setOpenDropdown('subestacao')}
+                    onClick={() => setOpenDropdown('subestacao')}
+                    onChange={(e) => {
+                      setForm({ ...form, subestacao: e.target.value });
+                      setOpenDropdown('subestacao');
+                    }}
                     disabled={lendoPlaca}
                     required
                   />
-                  <span className="cm-input-chevron">
+                  <button
+                    type="button"
+                    className={`cm-input-chevron-btn ${openDropdown === 'subestacao' ? 'open' : ''}`}
+                    tabIndex={-1}
+                    disabled={lendoPlaca}
+                    onClick={() =>
+                      setOpenDropdown((prev) =>
+                        prev === 'subestacao' ? null : 'subestacao'
+                      )
+                    }
+                    aria-label="Mostrar subestações"
+                  >
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                       <polyline points="6 9 12 15 18 9" />
                     </svg>
-                  </span>
+                  </button>
                 </div>
 
-                <datalist id="obras-datalist">
-                  {obras.map((obra) => (
-                    <option key={obra} value={obra} />
-                  ))}
-                </datalist>
-
-                <div className="cm-chips-row">
-                  {obras.slice(0, 6).map((obra) => {
-                    const isActive =
-                      form.subestacao.trim().toLowerCase() ===
-                      obra.trim().toLowerCase();
-                    return (
-                      <button
-                        key={obra}
-                        type="button"
-                        className={`cm-chip ${isActive ? 'active' : ''}`}
-                        disabled={lendoPlaca}
-                        onClick={() => setForm({ ...form, subestacao: obra })}
-                      >
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-                          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-                        </svg>
-                        <span>{obra}</span>
-                      </button>
-                    );
-                  })}
-                </div>
+                {openDropdown === 'subestacao' && !lendoPlaca && (
+                  <ul className="cm-dropdown-list" role="listbox">
+                    {filteredObras.length > 0 ? (
+                      filteredObras.map((obra) => {
+                        const isActive =
+                          form.subestacao.trim().toLowerCase() ===
+                          obra.trim().toLowerCase();
+                        return (
+                          <li key={obra}>
+                            <button
+                              type="button"
+                              className={`cm-dropdown-item ${isActive ? 'active' : ''}`}
+                              onClick={() => {
+                                setForm({ ...form, subestacao: obra });
+                                setOpenDropdown(null);
+                              }}
+                            >
+                              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                              </svg>
+                              <span>{obra}</span>
+                            </button>
+                          </li>
+                        );
+                      })
+                    ) : (
+                      <li className="cm-dropdown-empty">
+                        Nenhuma subestação encontrada — continue digitando para cadastrar nova.
+                      </li>
+                    )}
+                  </ul>
+                )}
               </div>
 
-              {/* 2. SITUAÇÃO / STATUS */}
-              <div>
+              {/* 2. SITUAÇÃO / STATUS (CAMPO COM LISTA SUSPENSA) */}
+              <div ref={statusWrapRef} className="cm-dropdown-container">
                 <label htmlFor="relay-status" className="cm-section-label">
                   Situação / Status
                 </label>
@@ -426,47 +515,66 @@ export default function RelayModal({
                   <input
                     type="text"
                     id="relay-status"
-                    list="status-datalist"
                     className="form-control"
-                    placeholder="Ex: Em Estoque, Em Operação, Em Manutenção..."
+                    placeholder="Selecione ou digite o status..."
+                    autoComplete="off"
                     value={form.status}
-                    onChange={(e) =>
-                      setForm({ ...form, status: e.target.value })
-                    }
+                    onFocus={() => setOpenDropdown('status')}
+                    onClick={() => setOpenDropdown('status')}
+                    onChange={(e) => {
+                      setForm({ ...form, status: e.target.value });
+                      setOpenDropdown('status');
+                    }}
                     disabled={lendoPlaca}
                   />
-                  <span className="cm-input-chevron">
+                  <button
+                    type="button"
+                    className={`cm-input-chevron-btn ${openDropdown === 'status' ? 'open' : ''}`}
+                    tabIndex={-1}
+                    disabled={lendoPlaca}
+                    onClick={() =>
+                      setOpenDropdown((prev) =>
+                        prev === 'status' ? null : 'status'
+                      )
+                    }
+                    aria-label="Mostrar opções de status"
+                  >
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                       <polyline points="6 9 12 15 18 9" />
                     </svg>
-                  </span>
+                  </button>
                 </div>
 
-                <datalist id="status-datalist">
-                  {STATUS_OPTIONS.map((st) => (
-                    <option key={st} value={st} />
-                  ))}
-                </datalist>
-
-                <div className="cm-chips-row">
-                  {STATUS_OPTIONS.map((st) => {
-                    const isActive =
-                      form.status.trim().toLowerCase() ===
-                      st.trim().toLowerCase();
-                    return (
-                      <button
-                        key={st}
-                        type="button"
-                        className={`cm-chip ${isActive ? 'active' : ''}`}
-                        disabled={lendoPlaca}
-                        onClick={() => setForm({ ...form, status: st })}
-                      >
-                        <StatusChipIcon status={st} />
-                        <span>{st}</span>
-                      </button>
-                    );
-                  })}
-                </div>
+                {openDropdown === 'status' && !lendoPlaca && (
+                  <ul className="cm-dropdown-list" role="listbox">
+                    {filteredStatuses.length > 0 ? (
+                      filteredStatuses.map((st) => {
+                        const isActive =
+                          form.status.trim().toLowerCase() ===
+                          st.trim().toLowerCase();
+                        return (
+                          <li key={st}>
+                            <button
+                              type="button"
+                              className={`cm-dropdown-item ${isActive ? 'active' : ''}`}
+                              onClick={() => {
+                                setForm({ ...form, status: st });
+                                setOpenDropdown(null);
+                              }}
+                            >
+                              <StatusChipIcon status={st} />
+                              <span>{st}</span>
+                            </button>
+                          </li>
+                        );
+                      })
+                    ) : (
+                      <li className="cm-dropdown-empty">
+                        Nenhum status encontrado — continue digitando para usar personalizado.
+                      </li>
+                    )}
+                  </ul>
+                )}
               </div>
 
               {/* 3. GRADE DE CAMPOS */}
