@@ -2221,3 +2221,51 @@ body {
   font-size: 0.82rem;
   font-weight: 700;
 }
+.rm-below-photo-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+}
+
+.rm-below-spacer {
+  min-width: 0;
+}
+
+.rm-below-right {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.rm-btn-delete-photo {
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1px solid #FECACA;
+  background: #FEF2F2;
+  color: #DC2626;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+.rm-btn-delete-photo:hover {
+  background: #DC2626;
+  color: #FFFFFF;
+  border-color: #DC2626;
+}
+
+@media (max-width: 640px) {
+  .rm-below-photo-bar {
+    grid-template-columns: 1fr auto;
+  }
+
+  .rm-below-spacer {
+    display: none;
+  }
+}

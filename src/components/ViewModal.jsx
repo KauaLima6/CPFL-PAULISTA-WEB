@@ -78,6 +78,19 @@ export default function ViewModal({
     setSelectedIdx((prev) => (prev === totalFotos - 1 ? 0 : prev + 1));
   }
 
+  function handleDeletePhoto(idx) {
+    if (!window.confirm(`Deseja realmente excluir a foto ${idx + 1}?`)) {
+      return;
+    }
+    onRemovePhoto(relay, idx);
+    setSelectedIdx((prev) => {
+      if (totalFotos <= 1) return 0;
+      if (idx < prev) return prev - 1;
+      if (idx === prev) return Math.max(0, prev - 1);
+      return prev;
+    });
+  }
+
   return (
     <>
       <div
@@ -227,10 +240,7 @@ export default function ViewModal({
                       <button
                         type="button"
                         className="rm-btn-remove-current"
-                        onClick={() => {
-                          onRemovePhoto(relay, safeIdx);
-                          setSelectedIdx(0);
-                        }}
+                        onClick={() => handleDeletePhoto(safeIdx)}
                       >
                         <svg
                           width="13"
@@ -250,20 +260,50 @@ export default function ViewModal({
               </div>
             </div>
 
-            {/* BOLINHAS */}
-            {totalFotos > 1 && (
-              <div className="rm-dots">
-                {fotos.map((_, idx) => (
+            {/* BARRA LOGO ABAIXO DAS FOTOS: BOLINHAS + EXCLUIR À DIREITA */}
+            <div className="rm-below-photo-bar">
+              <div className="rm-below-spacer" />
+
+              {totalFotos > 1 ? (
+                <div className="rm-dots">
+                  {fotos.map((_, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      className={`rm-dot ${idx === safeIdx ? 'active' : ''}`}
+                      onClick={() => setSelectedIdx(idx)}
+                      aria-label={`Ir para foto ${idx + 1}`}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <div className="rm-below-spacer" />
+              )}
+
+              <div className="rm-below-right">
+                {canEdit && hasRealPhotos && (
                   <button
-                    key={idx}
                     type="button"
-                    className={`rm-dot ${idx === safeIdx ? 'active' : ''}`}
-                    onClick={() => setSelectedIdx(idx)}
-                    aria-label={`Ir para foto ${idx + 1}`}
-                  />
-                ))}
+                    className="rm-btn-delete-photo"
+                    onClick={() => handleDeletePhoto(safeIdx)}
+                  >
+                    <svg
+                      width="13"
+                      height="13"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                    >
+                      <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z" />
+                    </svg>
+                    <span>
+                      Excluir foto {safeIdx + 1} de {totalFotos}
+                    </span>
+                  </button>
+                )}
               </div>
-            )}
+            </div>
 
             {/* INFORMAÇÕES DA FICHA */}
             <div className="rm-info-card">
