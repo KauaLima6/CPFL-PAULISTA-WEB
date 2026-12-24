@@ -4,6 +4,7 @@ import { apiRequest } from '../services/api';
 export default function AuthScreen({ onLoginSuccess, onDemoLogin, showToast }) {
   const [tab, setTab] = useState('login');
   const [loading, setLoading] = useState(false);
+  const [showPass, setShowPass] = useState(false);
 
   const [loginId, setLoginId] = useState('');
   const [loginPass, setLoginPass] = useState('');
@@ -18,6 +19,7 @@ export default function AuthScreen({ onLoginSuccess, onDemoLogin, showToast }) {
 
   function switchTab(nextTab) {
     setTab(nextTab);
+    setShowPass(false);
     setLoginId('');
     setLoginPass('');
     setRegForm({ name: '', mat: '', base: '', email: '', pass: '' });
@@ -79,79 +81,138 @@ export default function AuthScreen({ onLoginSuccess, onDemoLogin, showToast }) {
   }
 
   return (
-    <section className="auth-wrapper">
-      <div className="auth-card">
-        <div className="auth-header">
+    <section className="auth-page-bg">
+      <div className="auth-split-card">
+        {/* Lado esquerdo: imagem com logo e frases institucionais */}
+        <div className="auth-side-visual">
           <img
-            src="https://images.seeklogo.com/logo-png/22/1/cpfl-paulista-logo-png_seeklogo-225802.png"
-            alt="CPFL Paulista - Grupo CPFL Energia"
-            className="auth-logo"
+            src="/img/modal.jpg"
+            alt="CPFL Paulista - Juntos por uma energia mais segura e um futuro ainda melhor"
+            className="auth-side-img"
           />
-          <p className="auth-subtitle">Uma empresa do grupo CPFL Energia</p>
         </div>
 
-        <div className="auth-body">
-          <div className="divider-text">
-            <span>Acesso Técnico (Edição e Cadastro)</span>
-          </div>
+        {/* Lado direito: painel do formulário */}
+        <div className="auth-form-panel">
+          <div className="auth-brand-accent" />
 
-          <div className="auth-tabs">
+          <h1 className="auth-panel-title">Acesso Técnico</h1>
+          <p className="auth-panel-subtitle">
+            {tab === 'login'
+              ? 'Faça login para acessar o sistema'
+              : 'Preencha seus dados para liberar o acesso'}
+          </p>
+
+          <div className="auth-split-tabs">
             <button
               type="button"
-              className={`auth-tab ${tab === 'login' ? 'active' : ''}`}
+              className={`auth-split-tab ${tab === 'login' ? 'active' : ''}`}
               onClick={() => switchTab('login')}
             >
-              Entrar
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z" />
+              </svg>
+              <span>Entrar</span>
             </button>
+
             <button
               type="button"
-              className={`auth-tab ${tab === 'register' ? 'active' : ''}`}
+              className={`auth-split-tab ${tab === 'register' ? 'active' : ''}`}
               onClick={() => switchTab('register')}
             >
-              Cadastrar Técnico
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              <span>Cadastrar Técnico</span>
             </button>
           </div>
 
           {tab === 'login' ? (
-            <form onSubmit={handleLogin} autoComplete="off">
-              <div className="form-group">
+            <form onSubmit={handleLogin} autoComplete="off" className="auth-split-form">
+              <div className="auth-field">
                 <label htmlFor="login-id">Matrícula ou E-mail Corporativo</label>
-                <input
-                  type="text"
-                  id="login-id"
-                  className="form-control"
-                  placeholder="Ex: 104892 ou nome@cpfl.com.br"
-                  value={loginId}
-                  onChange={(e) => setLoginId(e.target.value)}
-                  autoComplete="off"
-                  required
-                />
+                <div className="auth-input-row">
+                  <span className="auth-input-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <rect x="3" y="5" width="18" height="14" rx="2" />
+                      <path d="m3 7 9 6 9-6" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                  <input
+                    type="text"
+                    id="login-id"
+                    className="form-control"
+                    placeholder="Digite seu usuário"
+                    value={loginId}
+                    onChange={(e) => setLoginId(e.target.value)}
+                    autoComplete="off"
+                    required
+                  />
+                </div>
               </div>
 
-              <div className="form-group">
+              <div className="form-group auth-field">
                 <label htmlFor="login-pass">Senha</label>
-                <input
-                  type="password"
-                  id="login-pass"
-                  className="form-control"
-                  placeholder="Digite sua senha"
-                  value={loginPass}
-                  onChange={(e) => setLoginPass(e.target.value)}
-                  autoComplete="new-password"
-                  required
-                />
+                <div className="auth-input-row">
+                  <span className="auth-input-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <rect x="5" y="11" width="14" height="10" rx="2" />
+                      <path d="M8 11V7a4 4 0 0 1 8 0v4" strokeLinecap="round" />
+                    </svg>
+                  </span>
+                  <div className="auth-password-wrap">
+                    <input
+                      type={showPass ? 'text' : 'password'}
+                      id="login-pass"
+                      className="form-control"
+                      placeholder="Digite sua senha"
+                      value={loginPass}
+                      onChange={(e) => setLoginPass(e.target.value)}
+                      autoComplete="new-password"
+                      required
+                    />
+                    <button
+                      type="button"
+                      className="auth-eye-btn"
+                      onClick={() => setShowPass((prev) => !prev)}
+                      aria-label={showPass ? 'Ocultar senha' : 'Mostrar senha'}
+                    >
+                      {showPass ? (
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                          <circle cx="12" cy="12" r="3" />
+                        </svg>
+                      ) : (
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A10.94 10.94 0 0 1 12 4c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" strokeLinecap="round" strokeLinejoin="round" />
+                          <path d="m1 1 22 22" strokeLinecap="round" />
+                        </svg>
+                      )}
+                    </button>
+                  </div>
+                </div>
               </div>
 
-              <button type="submit" className="btn-primary" disabled={loading}>
-                {loading ? 'Entrando...' : 'Acessar Sistema Operacional'}
+              <button type="submit" className="auth-submit-btn" disabled={loading}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <span>{loading ? 'Entrando...' : 'Acessar Sistema'}</span>
               </button>
 
-              <button type="button" className="btn-demo" onClick={onDemoLogin}>
-                ⚡ Acesso Rápido (Somente Visualização)
+              <div className="auth-or-divider">
+                <span>ou</span>
+              </div>
+
+              <button type="button" className="auth-demo-btn" onClick={onDemoLogin}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
+                </svg>
+                <span>Acesso Rápido (Somente Visualização)</span>
               </button>
             </form>
           ) : (
-            <form onSubmit={handleRegister}>
+            <form onSubmit={handleRegister} className="auth-split-form">
               <div className="form-group">
                 <label htmlFor="reg-name">Nome Completo</label>
                 <input
@@ -220,7 +281,7 @@ export default function AuthScreen({ onLoginSuccess, onDemoLogin, showToast }) {
                 />
               </div>
 
-              <button type="submit" className="btn-primary" disabled={loading}>
+              <button type="submit" className="auth-submit-btn" disabled={loading}>
                 {loading ? 'Criando conta...' : 'Criar Conta e Entrar'}
               </button>
             </form>
