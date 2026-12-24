@@ -2,11 +2,11 @@ export default function Footer() {
   const anoAtual = new Date().getFullYear();
 
   return (
-    <footer className="cpfl-footer">
+    <footer className="cpfl-footer" style={{ background: '#002D72', color: '#FFFFFF', padding: '24px' }}>
       {/* Linha fina degradê no padrão da barra do topo */}
       <div className="cpfl-footer-accent" />
 
-      <div className="cpfl-footer-inner">
+      <div className="cpfl-footer-inner"> 
         {/* Lado esquerdo: Marca + sistema */}
         <div className="cpfl-footer-brand">
           <div className="cpfl-footer-logo-mark" aria-hidden="true">
