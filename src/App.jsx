@@ -1,17 +1,17 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import AuthScreen from './components/AuthScreen';
-import Header from './components/Header';
-import RelayModal from './components/RelayModal';
-import ViewModal from './components/ViewModal';
-import Footer from './components/Footer';
-import ConfirmModal from './components/ConfirmModal';
-import ReportsView from './components/ReportsView';
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import AuthScreen from "./components/AuthScreen";
+import Header from "./components/Header";
+import RelayModal from "./components/RelayModal";
+import ViewModal from "./components/ViewModal";
+import Footer from "./components/Footer";
+import ConfirmModal from "./components/ConfirmModal";
+import ReportsView from "./components/ReportsView";
 
 import {
   apiRequest,
   normalizeRelay,
   serializeRelayPayload,
-} from './services/api';
+} from "./services/api";
 import {
   DEFAULT_OBRAS,
   STATUS_OPTIONS,
@@ -23,48 +23,48 @@ import {
   getStatusClass,
   resizeImageFile,
   resizeMultipleImageFiles,
-} from './utils/helpers';
+} from "./utils/helpers";
 
 export default function App() {
   const [session, setSession] = useState(null);
   const [relays, setRelays] = useState([]);
   const [loadingRelays, setLoadingRelays] = useState(false);
 
-  const [activeNav, setActiveNav] = useState('inicio'); // 'inicio' | 'relatorios' | 'configuracoes'
+  const [activeNav, setActiveNav] = useState("inicio"); // 'inicio' | 'relatorios' | 'configuracoes'
 
-  const [search, setSearch] = useState('');
-  const [obraFilter, setObraFilter] = useState('');
-  const [statusFilter, setStatusFilter] = useState('');
+  const [search, setSearch] = useState("");
+  const [obraFilter, setObraFilter] = useState("");
+  const [statusFilter, setStatusFilter] = useState("");
 
   const [relayModalOpen, setRelayModalOpen] = useState(false);
   const [editingRelay, setEditingRelay] = useState(null);
-  const [capturedInitialPhoto, setCapturedInitialPhoto] = useState('');
+  const [capturedInitialPhoto, setCapturedInitialPhoto] = useState("");
   const [viewingRelay, setViewingRelay] = useState(null);
   const [relayParaExcluir, setRelayParaExcluir] = useState(null);
 
-  const [toastMsg, setToastMsg] = useState('');
+  const [toastMsg, setToastMsg] = useState("");
   const toastTimer = useRef(null);
 
   const newRelayCameraRef = useRef(null);
   const addPhotosInputRef = useRef(null);
   const relayTargetForPhotoRef = useRef(null);
 
-  const canEdit = session?.mode === 'user' && Boolean(session?.token);
-  const isDemo = session?.mode === 'demo';
+  const canEdit = session?.mode === "user" && Boolean(session?.token);
+  const isDemo = session?.mode === "demo";
 
   const showToast = useCallback((msg) => {
     setToastMsg(msg);
     clearTimeout(toastTimer.current);
-    toastTimer.current = setTimeout(() => setToastMsg(''), 3200);
+    toastTimer.current = setTimeout(() => setToastMsg(""), 3200);
   }, []);
 
   const loadRelays = useCallback(async () => {
     setLoadingRelays(true);
     try {
-      const data = await apiRequest('/relays', {}, session?.token);
+      const data = await apiRequest("/relays", {}, session?.token);
       setRelays(data.map(normalizeRelay));
     } catch (error) {
-      showToast('❌ Não foi possível carregar os relés: ' + error.message);
+      showToast("❌ Não foi possível carregar os relés: " + error.message);
     } finally {
       setLoadingRelays(false);
     }
@@ -78,54 +78,54 @@ export default function App() {
 
   function handleDemoLogin() {
     setSession({
-      mode: 'demo',
+      mode: "demo",
       user: {
-        name: 'Visitante — Modo Demonstração',
-        mat: 'DEMO',
-        base: 'Acesso para visualização',
-        email: '',
+        name: "Visitante — Modo Demonstração",
+        mat: "DEMO",
+        base: "Acesso para visualização",
+        email: "",
       },
     });
-    showToast('Modo demonstração: somente visualização.');
+    showToast("Modo demonstração: somente visualização.");
   }
 
   function handleLogout() {
     setSession(null);
     setRelays([]);
-    setActiveNav('inicio');
-    setSearch('');
-    setObraFilter('');
-    setStatusFilter('');
+    setActiveNav("inicio");
+    setSearch("");
+    setObraFilter("");
+    setStatusFilter("");
     setRelayModalOpen(false);
     setEditingRelay(null);
-    setCapturedInitialPhoto('');
+    setCapturedInitialPhoto("");
     setViewingRelay(null);
     setRelayParaExcluir(null);
   }
 
   const allObras = useMemo(() => {
     const fromRelays = relays
-      .map((r) => (r.subestacao || '').trim().toUpperCase())
+      .map((r) => (r.subestacao || "").trim().toUpperCase())
       .filter(Boolean);
     return Array.from(new Set([...DEFAULT_OBRAS, ...fromRelays])).sort();
   }, [relays]);
 
   const allStatuses = useMemo(() => {
     const fromRelays = relays
-      .map((r) => (r.status || '').trim())
+      .map((r) => (r.status || "").trim())
       .filter(Boolean);
     return Array.from(new Set([...STATUS_OPTIONS, ...fromRelays]));
   }, [relays]);
 
   const kpis = useMemo(() => {
     const uniqueObras = new Set(
-      relays.map((r) => (r.subestacao || '').toUpperCase()).filter(Boolean)
+      relays.map((r) => (r.subestacao || "").toUpperCase()).filter(Boolean),
     );
     const emOperacao = relays.filter((r) =>
-      (r.status || '').toLowerCase().includes('operação')
+      (r.status || "").toLowerCase().includes("operação"),
     ).length;
     const emEstoque = relays.filter((r) =>
-      (r.status || '').toLowerCase().includes('estoque')
+      (r.status || "").toLowerCase().includes("estoque"),
     ).length;
 
     return {
@@ -164,11 +164,11 @@ export default function App() {
 
   function triggerNewRelayCamera() {
     if (!canEdit) {
-      showToast('🔒 Apenas técnicos podem cadastrar equipamentos.');
+      showToast("🔒 Apenas técnicos podem cadastrar equipamentos.");
       return;
     }
     if (newRelayCameraRef.current) {
-      newRelayCameraRef.current.value = '';
+      newRelayCameraRef.current.value = "";
       newRelayCameraRef.current.click();
     }
   }
@@ -177,8 +177,8 @@ export default function App() {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    if (!file.type.startsWith('image/')) {
-      showToast('Selecione um arquivo de imagem válido.');
+    if (!file.type.startsWith("image/")) {
+      showToast("Selecione um arquivo de imagem válido.");
       return;
     }
 
@@ -188,20 +188,20 @@ export default function App() {
       setCapturedInitialPhoto(compressedPhoto);
       setRelayModalOpen(true);
     } catch (err) {
-      showToast('❌ ' + err.message);
+      showToast("❌ " + err.message);
     } finally {
-      e.target.value = '';
+      e.target.value = "";
     }
   }
 
   function triggerAddMorePhotos(relay) {
     if (!canEdit) {
-      showToast('🔒 Apenas técnicos podem adicionar fotos.');
+      showToast("🔒 Apenas técnicos podem adicionar fotos.");
       return;
     }
     relayTargetForPhotoRef.current = relay;
     if (addPhotosInputRef.current) {
-      addPhotosInputRef.current.value = '';
+      addPhotosInputRef.current.value = "";
       addPhotosInputRef.current.click();
     }
   }
@@ -223,20 +223,20 @@ export default function App() {
       const payload = serializeRelayPayload(updatedForm);
       await apiRequest(
         `/relays/${targetRelay.id}`,
-        { method: 'PUT', body: JSON.stringify(payload) },
-        session.token
+        { method: "PUT", body: JSON.stringify(payload) },
+        session.token,
       );
 
       showToast(
-        `✅ ${novasFotos.length} foto(s) adicionada(s) em ${targetRelay.subestacao}!`
+        `✅ ${novasFotos.length} foto(s) adicionada(s) em ${targetRelay.subestacao}!`,
       );
       await loadRelays();
       setViewingRelay(null);
     } catch (error) {
-      showToast('❌ Erro ao adicionar fotos: ' + error.message);
+      showToast("❌ Erro ao adicionar fotos: " + error.message);
     } finally {
       relayTargetForPhotoRef.current = null;
-      e.target.value = '';
+      e.target.value = "";
     }
   }
 
@@ -245,7 +245,7 @@ export default function App() {
 
     try {
       const updatedFotos = (targetRelay.fotos || []).filter(
-        (_, idx) => idx !== photoIndex
+        (_, idx) => idx !== photoIndex,
       );
       const updatedForm = {
         ...targetRelay,
@@ -255,27 +255,27 @@ export default function App() {
       const payload = serializeRelayPayload(updatedForm);
       await apiRequest(
         `/relays/${targetRelay.id}`,
-        { method: 'PUT', body: JSON.stringify(payload) },
-        session.token
+        { method: "PUT", body: JSON.stringify(payload) },
+        session.token,
       );
 
-      showToast('🗑️ Foto removida do equipamento.');
+      showToast("🗑️ Foto removida do equipamento.");
       await loadRelays();
       setViewingRelay((prev) =>
-        prev ? { ...prev, fotos: updatedFotos } : null
+        prev ? { ...prev, fotos: updatedFotos } : null,
       );
     } catch (error) {
-      showToast('❌ Erro ao remover foto: ' + error.message);
+      showToast("❌ Erro ao remover foto: " + error.message);
     }
   }
 
   function openEditRelayModal(relay) {
     if (!canEdit) {
-      showToast('🔒 Apenas técnicos podem editar equipamentos.');
+      showToast("🔒 Apenas técnicos podem editar equipamentos.");
       return;
     }
     setViewingRelay(null);
-    setCapturedInitialPhoto('');
+    setCapturedInitialPhoto("");
     setEditingRelay(relay);
     setRelayModalOpen(true);
   }
@@ -288,7 +288,7 @@ export default function App() {
         session?.user?.name ||
         session?.user?.nome ||
         session?.user?.email ||
-        'Equipe CPFL';
+        "Equipe CPFL";
 
       const dadosComAutor = {
         ...formData,
@@ -310,31 +310,31 @@ export default function App() {
       if (id) {
         await apiRequest(
           `/relays/${id}`,
-          { method: 'PUT', body: JSON.stringify(payload) },
-          session.token
+          { method: "PUT", body: JSON.stringify(payload) },
+          session.token,
         );
-        showToast('✅ Equipamento atualizado com sucesso!');
+        showToast("✅ Equipamento atualizado com sucesso!");
       } else {
         await apiRequest(
-          '/relays',
-          { method: 'POST', body: JSON.stringify(payload) },
-          session.token
+          "/relays",
+          { method: "POST", body: JSON.stringify(payload) },
+          session.token,
         );
         showToast(`✅ Cadastrado em ${formData.subestacao}!`);
       }
 
       setRelayModalOpen(false);
       setEditingRelay(null);
-      setCapturedInitialPhoto('');
+      setCapturedInitialPhoto("");
       await loadRelays();
     } catch (error) {
-      showToast('❌ ' + error.message);
+      showToast("❌ " + error.message);
     }
   }
 
   function handleDeleteRelay(relay) {
     if (!canEdit) {
-      showToast('🔒 Modo demonstração: exclusão bloqueada.');
+      showToast("🔒 Modo demonstração: exclusão bloqueada.");
       return;
     }
     setRelayParaExcluir(relay);
@@ -346,22 +346,26 @@ export default function App() {
     setRelayParaExcluir(null);
 
     try {
-      await apiRequest(`/relays/${relay.id}`, { method: 'DELETE' }, session.token);
+      await apiRequest(
+        `/relays/${relay.id}`,
+        { method: "DELETE" },
+        session.token,
+      );
       setViewingRelay(null);
       await loadRelays();
-      showToast('🗑️ Equipamento removido.');
+      showToast("🗑️ Equipamento removido.");
     } catch (error) {
-      showToast('❌ ' + error.message);
+      showToast("❌ " + error.message);
     }
   }
 
   function handleExportExcel() {
     if (filteredRelays.length === 0) {
-      showToast('Nenhum equipamento para exportar.');
+      showToast("Nenhum equipamento para exportar.");
       return;
     }
     exportRelaysToExcel(filteredRelays);
-    showToast('📊 Planilha Excel gerada com sucesso!');
+    showToast("📊 Planilha Excel gerada com sucesso!");
   }
 
   return (
@@ -372,7 +376,7 @@ export default function App() {
         accept="image/*"
         capture="environment"
         onChange={handleInitialPlaquetaCaptured}
-        style={{ display: 'none' }}
+        style={{ display: "none" }}
       />
       <input
         ref={addPhotosInputRef}
@@ -381,7 +385,7 @@ export default function App() {
         capture="environment"
         multiple
         onChange={handleMorePhotosCaptured}
-        style={{ display: 'none' }}
+        style={{ display: "none" }}
       />
 
       {!session ? (
@@ -402,10 +406,15 @@ export default function App() {
             <nav className="sidebar-nav">
               <button
                 type="button"
-                className={`sidebar-item ${activeNav === 'inicio' ? 'active' : ''}`}
-                onClick={() => setActiveNav('inicio')}
+                className={`sidebar-item ${activeNav === "inicio" ? "active" : ""}`}
+                onClick={() => setActiveNav("inicio")}
               >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
                   <path d="M12 3 3 10.5h2.5V20h5v-5.5h3V20h5v-9.5H21L12 3Z" />
                 </svg>
                 <span>Início</span>
@@ -413,10 +422,15 @@ export default function App() {
 
               <button
                 type="button"
-                className={`sidebar-item ${activeNav === 'relatorios' ? 'active' : ''}`}
-                onClick={() => setActiveNav('relatorios')}
+                className={`sidebar-item ${activeNav === "relatorios" ? "active" : ""}`}
+                onClick={() => setActiveNav("relatorios")}
               >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
                   <path d="M4 19h4V9H4v10Zm6 0h4V5h-4v14Zm6 0h4v-7h-4v7Z" />
                 </svg>
                 <span>Relatórios</span>
@@ -424,10 +438,17 @@ export default function App() {
 
               <button
                 type="button"
-                className={`sidebar-item ${activeNav === 'configuracoes' ? 'active' : ''}`}
-                onClick={() => setActiveNav('configuracoes')}
+                className={`sidebar-item ${activeNav === "configuracoes" ? "active" : ""}`}
+                onClick={() => setActiveNav("configuracoes")}
               >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.1"
+                >
                   <circle cx="12" cy="12" r="3" />
                   <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
                 </svg>
@@ -448,11 +469,12 @@ export default function App() {
 
             {isDemo && (
               <div className="readonly-banner">
-                👁️ Modo Demonstração ativo — visualização liberada, cadastro e edição bloqueados.
+                👁️ Modo Demonstração ativo — visualização liberada, cadastro e
+                edição bloqueados.
               </div>
             )}
 
-            {activeNav === 'inicio' && (
+            {activeNav === "inicio" && (
               <>
                 <section className="hero-banner">
                   <img
@@ -463,110 +485,212 @@ export default function App() {
                 </section>
 
                 <main className="main-container">
-                <section className="kpi-grid">
-  <div
-    className="kpi-card kpi-blue"
-    role="button"
-    tabIndex={0}
-    onClick={() => setActiveNav('relatorios')}
-    onKeyDown={(e) => e.key === 'Enter' && setActiveNav('relatorios')}
-    title="Ver detalhes em Relatórios"
-  >
-    <div className="kpi-icon-circle cyan">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3">
-        <path d="M3 12h4l3-7 4 14 3-7h4" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    </div>
-    <div className="kpi-info">
-      <div className="kpi-label">Total de Relés</div>
-      <div className="kpi-value">{kpis.total}</div>
-    </div>
-    <span className="kpi-arrow" aria-hidden="true">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6">
-        <path d="M9 18l6-6-6-6" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    </span>
-  </div>
+                  <section className="kpi-grid">
+                    <div
+                      className="kpi-card kpi-blue"
+                      role="button"
+                      tabIndex={0}
+                      onClick={() => setActiveNav("relatorios")}
+                      onKeyDown={(e) =>
+                        e.key === "Enter" && setActiveNav("relatorios")
+                      }
+                      title="Ver detalhes em Relatórios"
+                    >
+                      <div className="kpi-icon-circle cyan">
+                        <svg
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.3"
+                        >
+                          <path
+                            d="M3 12h4l3-7 4 14 3-7h4"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </div>
+                      <div className="kpi-info">
+                        <div className="kpi-label">Total de Relés</div>
+                        <div className="kpi-value">{kpis.total}</div>
+                      </div>
+                      <span className="kpi-arrow" aria-hidden="true">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.6"
+                        >
+                          <path
+                            d="M9 18l6-6-6-6"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </span>
+                    </div>
 
-  <div
-    className="kpi-card kpi-green"
-    role="button"
-    tabIndex={0}
-    onClick={() => setActiveNav('relatorios')}
-    onKeyDown={(e) => e.key === 'Enter' && setActiveNav('relatorios')}
-    title="Ver detalhes em Relatórios"
-  >
-    <div className="kpi-icon-circle green">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
-      </svg>
-    </div>
-    <div className="kpi-info">
-      <div className="kpi-label">Em Operação</div>
-      <div className="kpi-value">{kpis.operacao}</div>
-    </div>
-    <span className="kpi-arrow" aria-hidden="true">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6">
-        <path d="M9 18l6-6-6-6" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    </span>
-  </div>
+                    <div
+                      className="kpi-card kpi-green"
+                      role="button"
+                      tabIndex={0}
+                      onClick={() => setActiveNav("relatorios")}
+                      onKeyDown={(e) =>
+                        e.key === "Enter" && setActiveNav("relatorios")
+                      }
+                      title="Ver detalhes em Relatórios"
+                    >
+                      <div className="kpi-icon-circle green">
+                        <svg
+                          width="22"
+                          height="22"
+                          viewBox="0 0 24 24"
+                          fill="currentColor"
+                        >
+                          <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
+                        </svg>
+                      </div>
+                      <div className="kpi-info">
+                        <div className="kpi-label">Em Operação</div>
+                        <div className="kpi-value">{kpis.operacao}</div>
+                      </div>
+                      <span className="kpi-arrow" aria-hidden="true">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.6"
+                        >
+                          <path
+                            d="M9 18l6-6-6-6"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </span>
+                    </div>
 
-  <div
-    className="kpi-card kpi-orange"
-    role="button"
-    tabIndex={0}
-    onClick={() => setActiveNav('relatorios')}
-    onKeyDown={(e) => e.key === 'Enter' && setActiveNav('relatorios')}
-    title="Ver detalhes em Relatórios"
-  >
-    <div className="kpi-icon-circle orange">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    </div>
-    <div className="kpi-info">
-      <div className="kpi-label">Subestações</div>
-      <div className="kpi-value">{kpis.subestacoes}</div>
-    </div>
-    <span className="kpi-arrow" aria-hidden="true">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6">
-        <path d="M9 18l6-6-6-6" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    </span>
-  </div>
+                    <div
+                      className="kpi-card kpi-orange"
+                      role="button"
+                      tabIndex={0}
+                      onClick={() => setActiveNav("relatorios")}
+                      onKeyDown={(e) =>
+                        e.key === "Enter" && setActiveNav("relatorios")
+                      }
+                      title="Ver detalhes em Relatórios"
+                    >
+                      <div className="kpi-icon-circle orange">
+                        <svg
+                          width="22"
+                          height="22"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.2"
+                        >
+                          <path
+                            d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </div>
+                      <div className="kpi-info">
+                        <div className="kpi-label">Subestações</div>
+                        <div className="kpi-value">{kpis.subestacoes}</div>
+                      </div>
+                      <span className="kpi-arrow" aria-hidden="true">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.6"
+                        >
+                          <path
+                            d="M9 18l6-6-6-6"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </span>
+                    </div>
 
-  <div
-    className="kpi-card kpi-purple"
-    role="button"
-    tabIndex={0}
-    onClick={() => setActiveNav('relatorios')}
-    onKeyDown={(e) => e.key === 'Enter' && setActiveNav('relatorios')}
-    title="Ver detalhes em Relatórios"
-  >
-    <div className="kpi-icon-circle purple">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    </div>
-    <div className="kpi-info">
-      <div className="kpi-label">Em Estoque</div>
-      <div className="kpi-value">{kpis.estoque}</div>
-    </div>
-    <span className="kpi-arrow" aria-hidden="true">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6">
-        <path d="M9 18l6-6-6-6" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    </span>
-  </div>
-</section>
+                    <div
+                      className="kpi-card kpi-purple"
+                      role="button"
+                      tabIndex={0}
+                      onClick={() => setActiveNav("relatorios")}
+                      onKeyDown={(e) =>
+                        e.key === "Enter" && setActiveNav("relatorios")
+                      }
+                      title="Ver detalhes em Relatórios"
+                    >
+                      <div className="kpi-icon-circle purple">
+                        <svg
+                          width="22"
+                          height="22"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.2"
+                        >
+                          <path
+                            d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                          <path
+                            d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </div>
+                      <div className="kpi-info">
+                        <div className="kpi-label">Em Estoque</div>
+                        <div className="kpi-value">{kpis.estoque}</div>
+                      </div>
+                      <span className="kpi-arrow" aria-hidden="true">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.6"
+                        >
+                          <path
+                            d="M9 18l6-6-6-6"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </span>
+                    </div>
+                  </section>
 
                   <section className="filters-bar">
                     <div className="search-input-wrapper">
-                      <svg className="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                        <circle cx="11" cy="11" r="8" />
-                        <path d="M21 21l-4.35-4.35" strokeLinecap="round" />
+                      <svg
+                        className="search-icon"
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.4"
+                      >
+                        <circle cx="11" cy="11" r="7.5" />
+                        <path d="M21 21l-4.4-4.4" strokeLinecap="round" />
                       </svg>
                       <input
                         type="text"
@@ -577,31 +701,61 @@ export default function App() {
                       />
                     </div>
 
-                    <select
-                      className="form-control filter-select"
-                      value={obraFilter}
-                      onChange={(e) => setObraFilter(e.target.value)}
-                    >
-                      <option value="">Todas as Subestações</option>
-                      {allObras.map((obra) => (
-                        <option key={obra} value={obra}>
-                          {obra}
-                        </option>
-                      ))}
-                    </select>
+                    <div className="filter-select-wrapper">
+                      <svg
+                        className="filter-left-icon"
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M8 21l4-16 4 16" />
+                        <path d="M6 10h12" />
+                        <path d="M7.5 15h9" />
+                        <path d="M9 10l6 5M15 10l-6 5" />
+                        <path d="M9 5h6" />
+                      </svg>
+                      <select
+                        className="form-control filter-select"
+                        value={obraFilter}
+                        onChange={(e) => setObraFilter(e.target.value)}
+                      >
+                        <option value="">Todas as Subestações</option>
+                        {allObras.map((obra) => (
+                          <option key={obra} value={obra}>
+                            {obra}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
 
-                    <select
-                      className="form-control filter-select"
-                      value={statusFilter}
-                      onChange={(e) => setStatusFilter(e.target.value)}
-                    >
-                      <option value="">Todas as Situações</option>
-                      {allStatuses.map((st) => (
-                        <option key={st} value={st}>
-                          {st}
-                        </option>
-                      ))}
-                    </select>
+                    <div className="filter-select-wrapper">
+                      <svg
+                        className="filter-left-icon"
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                      >
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" />
+                      </svg>
+                      <select
+                        className="form-control filter-select"
+                        value={statusFilter}
+                        onChange={(e) => setStatusFilter(e.target.value)}
+                      >
+                        <option value="">Todas as Situações</option>
+                        {allStatuses.map((st) => (
+                          <option key={st} value={st}>
+                            {st}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
                   </section>
 
                   <section className="relays-grid">
@@ -612,7 +766,10 @@ export default function App() {
                     ) : filteredRelays.length === 0 ? (
                       <div className="empty-state">
                         <h3>Nenhum equipamento encontrado</h3>
-                        <p>Clique em "+ Novo Relé" para fotografar a plaqueta e cadastrar.</p>
+                        <p>
+                          Clique em "+ Novo Relé" para fotografar a plaqueta e
+                          cadastrar.
+                        </p>
                       </div>
                     ) : (
                       filteredRelays.map((r) => {
@@ -620,7 +777,7 @@ export default function App() {
                           r.fotos?.[0] ||
                           createPlaceholderRelayImage(
                             r.numOp || r.equipamento,
-                            r.subestacao
+                            r.subestacao,
                           );
                         const brand = detectBrandBadge(r.marca, r.modelo);
                         const totalPhotos = r.fotos?.length || 0;
@@ -630,10 +787,12 @@ export default function App() {
                             <div className="relay-card-top">
                               <span className="obra-badge">
                                 <span className="obra-dot" />
-                                {r.subestacao || 'SUBESTAÇÃO NÃO INFORMADA'}
+                                {r.subestacao || "SUBESTAÇÃO NÃO INFORMADA"}
                               </span>
-                              <span className={`status-pill ${getStatusClass(r.status)}`}>
-                                {r.status || 'Em Estoque'}
+                              <span
+                                className={`status-pill ${getStatusClass(r.status)}`}
+                              >
+                                {r.status || "Em Estoque"}
                               </span>
                             </div>
 
@@ -650,7 +809,7 @@ export default function App() {
                                 <span className="zoom-hint">
                                   {totalPhotos > 1
                                     ? `Ver ${totalPhotos} fotos`
-                                    : 'Ampliar'}
+                                    : "Ampliar"}
                                 </span>
                               </div>
 
@@ -661,8 +820,19 @@ export default function App() {
                                     className="btn-side btn-edit-side"
                                     onClick={() => openEditRelayModal(r)}
                                   >
-                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                                      <path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" strokeLinecap="round" strokeLinejoin="round" />
+                                    <svg
+                                      width="13"
+                                      height="13"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      strokeWidth="2.2"
+                                    >
+                                      <path
+                                        d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                      />
                                     </svg>
                                     <span>Editar</span>
                                   </button>
@@ -672,8 +842,18 @@ export default function App() {
                                     className="btn-side btn-addphoto-side"
                                     onClick={() => triggerAddMorePhotos(r)}
                                   >
-                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
-                                      <path d="M12 5v14M5 12h14" strokeLinecap="round" />
+                                    <svg
+                                      width="13"
+                                      height="13"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      strokeWidth="2.4"
+                                    >
+                                      <path
+                                        d="M12 5v14M5 12h14"
+                                        strokeLinecap="round"
+                                      />
                                     </svg>
                                     <span>Fotos</span>
                                   </button>
@@ -683,8 +863,19 @@ export default function App() {
                                     className="btn-side btn-delete-side"
                                     onClick={() => handleDeleteRelay(r)}
                                   >
-                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                                      <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z" strokeLinecap="round" strokeLinejoin="round" />
+                                    <svg
+                                      width="13"
+                                      height="13"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      strokeWidth="2.2"
+                                    >
+                                      <path
+                                        d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                      />
                                     </svg>
                                     <span>Excluir</span>
                                   </button>
@@ -695,12 +886,12 @@ export default function App() {
                             <div className="relay-body">
                               <div className="relay-tag-row">
                                 <span className="relay-tag">
-                                  {r.numOp || r.equipamento || 'Equipamento'}
+                                  {r.numOp || r.equipamento || "Equipamento"}
                                 </span>
                                 {brand &&
                                   (brand.logo &&
-                                  brand.type !== 'siemens' &&
-                                  brand.type !== 'ge' ? (
+                                  brand.type !== "siemens" &&
+                                  brand.type !== "ge" ? (
                                     <img
                                       src={brand.logo}
                                       alt={brand.label}
@@ -710,40 +901,40 @@ export default function App() {
                                     <span
                                       className={`brand-mark brand-${brand.type}`}
                                       style={
-                                        brand.type === 'siemens'
+                                        brand.type === "siemens"
                                           ? {
-                                              color: '#008B8B',
+                                              color: "#008B8B",
                                               fontFamily:
                                                 "'Segoe UI', Arial, Helvetica, sans-serif",
-                                              fontSize: '1.05rem',
+                                              fontSize: "1.05rem",
                                               fontWeight: 900,
-                                              letterSpacing: '-0.02em',
-                                              textTransform: 'uppercase',
-                                              border: 'none',
-                                              background: 'transparent',
+                                              letterSpacing: "-0.02em",
+                                              textTransform: "uppercase",
+                                              border: "none",
+                                              background: "transparent",
                                               padding: 0,
                                               lineHeight: 1,
                                             }
-                                          : brand.type === 'ge'
-                                          ? {
-                                              color: '#000000',
-                                              fontFamily:
-                                                "'Segoe UI', Arial, Helvetica, sans-serif",
-                                              fontSize: '1rem',
-                                              fontWeight: 800,
-                                              fontStyle: 'italic',
-                                              letterSpacing: '-0.03em',
-                                              border: 'none',
-                                              borderRadius: 0,
-                                              background: 'transparent',
-                                              padding: 0,
-                                              lineHeight: 1,
-                                            }
-                                          : undefined
+                                          : brand.type === "ge"
+                                            ? {
+                                                color: "#000000",
+                                                fontFamily:
+                                                  "'Segoe UI', Arial, Helvetica, sans-serif",
+                                                fontSize: "1rem",
+                                                fontWeight: 800,
+                                                fontStyle: "italic",
+                                                letterSpacing: "-0.03em",
+                                                border: "none",
+                                                borderRadius: 0,
+                                                background: "transparent",
+                                                padding: 0,
+                                                lineHeight: 1,
+                                              }
+                                            : undefined
                                       }
                                     >
-                                      {brand.type === 'ge'
-                                        ? 'General Electric'
+                                      {brand.type === "ge"
+                                        ? "General Electric"
                                         : brand.label}
                                     </span>
                                   ))}
@@ -752,21 +943,23 @@ export default function App() {
                               <div className="relay-specs">
                                 <div className="spec-item">
                                   <span>BAY</span>
-                                  <strong>{r.bay || '—'}</strong>
+                                  <strong>{r.bay || "—"}</strong>
                                 </div>
                                 <div className="spec-item">
                                   <span>EQUIPAMENTO</span>
-                                  <strong>{r.equipamento || '—'}</strong>
+                                  <strong>{r.equipamento || "—"}</strong>
                                 </div>
                                 <div className="spec-item">
                                   <span>TIPO / MODELO</span>
                                   <strong>
-                                    {[r.tipo, r.modelo].filter(Boolean).join(' • ') || '—'}
+                                    {[r.tipo, r.modelo]
+                                      .filter(Boolean)
+                                      .join(" • ") || "—"}
                                   </strong>
                                 </div>
                                 <div className="spec-item">
                                   <span>Nº SÉRIE</span>
-                                  <strong>{r.numSerie || '—'}</strong>
+                                  <strong>{r.numSerie || "—"}</strong>
                                 </div>
                               </div>
 
@@ -776,15 +969,16 @@ export default function App() {
 
                               <div className="relay-footer">
                                 <span className="footer-meta">
-                                  👤 {r.createdBy || 'Equipe CPFL'}
+                                  👤 {r.createdBy || "Equipe CPFL"}
                                 </span>
                                 <span className="footer-meta">
                                   {r.editedBy || r.editedAt ? (
                                     <>
-                                      ✏️ Editado por {r.editedBy || 'Equipe CPFL'}
+                                      ✏️ Editado por{" "}
+                                      {r.editedBy || "Equipe CPFL"}
                                       {r.editedAt
                                         ? ` • ${formatarDataBrasilia(r.editedAt)}`
-                                        : ''}
+                                        : ""}
                                     </>
                                   ) : (
                                     <>🕒 {formatarDataBrasilia(r.updatedAt)}</>
@@ -801,17 +995,20 @@ export default function App() {
               </>
             )}
 
-            {activeNav === 'relatorios' && (
+            {activeNav === "relatorios" && (
               <main className="main-container">
                 <ReportsView relays={relays} allStatuses={allStatuses} />
               </main>
             )}
 
-            {activeNav === 'configuracoes' && (
+            {activeNav === "configuracoes" && (
               <main className="main-container">
                 <div className="empty-state">
                   <h3>Configurações</h3>
-                  <p>Em breve você poderá gerenciar preferências e usuários por aqui.</p>
+                  <p>
+                    Em breve você poderá gerenciar preferências e usuários por
+                    aqui.
+                  </p>
                 </div>
               </main>
             )}
@@ -827,7 +1024,7 @@ export default function App() {
             onClose={() => {
               setRelayModalOpen(false);
               setEditingRelay(null);
-              setCapturedInitialPhoto('');
+              setCapturedInitialPhoto("");
             }}
             onSave={handleSaveRelay}
             showToast={showToast}
@@ -846,7 +1043,7 @@ export default function App() {
           <ConfirmModal
             aberto={Boolean(relayParaExcluir)}
             titulo="Excluir equipamento?"
-            mensagem={`Deseja realmente excluir este equipamento de ${relayParaExcluir?.subestacao || ''}?`}
+            mensagem={`Deseja realmente excluir este equipamento de ${relayParaExcluir?.subestacao || ""}?`}
             textoConfirmar="Sim, excluir"
             textoCancelar="Cancelar"
             onCancelar={() => setRelayParaExcluir(null)}

@@ -1,9 +1,9 @@
 export default function ConfirmModal({
   aberto,
-  titulo = 'Confirmar exclusão',
+  titulo = "Confirmar exclusão",
   mensagem,
-  textoConfirmar = 'Excluir',
-  textoCancelar = 'Cancelar',
+  textoConfirmar = "Excluir",
+  textoCancelar = "Cancelar",
   onConfirmar,
   onCancelar,
 }) {
@@ -17,10 +17,18 @@ export default function ConfirmModal({
         <p className="confirm-message">{mensagem}</p>
 
         <div className="confirm-actions">
-          <button type="button" className="confirm-btn-cancel" onClick={onCancelar}>
+          <button
+            type="button"
+            className="confirm-btn-cancel"
+            onClick={onCancelar}
+          >
             {textoCancelar}
           </button>
-          <button type="button" className="confirm-btn-danger" onClick={onConfirmar}>
+          <button
+            type="button"
+            className="confirm-btn-danger"
+            onClick={onConfirmar}
+          >
             {textoConfirmar}
           </button>
         </div>

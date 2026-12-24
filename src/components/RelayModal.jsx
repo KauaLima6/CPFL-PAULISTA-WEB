@@ -1,68 +1,113 @@
-import { useEffect, useRef, useState } from 'react';
-import { STATUS_OPTIONS, resizeMultipleImageFiles } from '../utils/helpers';
-import { lerDadosDaPlaca } from '../utils/lerPlaca';
+import { useEffect, useRef, useState } from "react";
+import { STATUS_OPTIONS, resizeMultipleImageFiles } from "../utils/helpers";
+import { lerDadosDaPlaca } from "../utils/lerPlaca";
 
 const EMPTY_FORM = {
-  subestacao: '',
-  status: '',
-  bay: '',
-  numOp: '',
-  equipamento: '',
-  marca: '',
-  tipo: '',
-  modelo: '',
-  numSerie: '',
-  observacao: '',
+  subestacao: "",
+  status: "",
+  bay: "",
+  numOp: "",
+  equipamento: "",
+  marca: "",
+  tipo: "",
+  modelo: "",
+  numSerie: "",
+  observacao: "",
   fotos: [],
 };
 
 const READABLE_FIELDS = [
-  'subestacao',
-  'bay',
-  'numOp',
-  'equipamento',
-  'marca',
-  'tipo',
-  'modelo',
-  'numSerie',
+  "subestacao",
+  "bay",
+  "numOp",
+  "equipamento",
+  "marca",
+  "tipo",
+  "modelo",
+  "numSerie",
 ];
 
 const MAX_PHOTOS = 5;
 
-function StatusChipIcon({ status = '' }) {
+function StatusChipIcon({ status = "" }) {
   const s = status.toLowerCase();
-  if (s.includes('estoque')) {
+  if (s.includes("estoque")) {
     return (
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         <polyline points="20 6 9 17 4 12" />
       </svg>
     );
   }
-  if (s.includes('operação') || s.includes('operacao')) {
+  if (s.includes("operação") || s.includes("operacao")) {
     return (
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.1"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         <circle cx="12" cy="12" r="3" />
         <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
       </svg>
     );
   }
-  if (s.includes('comissionamento')) {
+  if (s.includes("comissionamento")) {
     return (
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.1"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
         <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
       </svg>
     );
   }
-  if (s.includes('manutenção') || s.includes('manutencao')) {
+  if (s.includes("manutenção") || s.includes("manutencao")) {
     return (
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.1"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
       </svg>
     );
   }
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.1"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <polyline points="17 1 21 5 17 9" />
       <path d="M3 11V9a4 4 0 0 1 4-4h14" />
       <polyline points="7 23 3 19 7 15" />
@@ -103,7 +148,7 @@ export default function RelayModal({
   useEffect(() => {
     if (!isOpen) return;
     const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = prevOverflow;
     };
@@ -113,13 +158,13 @@ export default function RelayModal({
   useEffect(() => {
     if (!isOpen) return;
     function onKeyDown(e) {
-      if (e.key === 'Escape' && !lendoPlaca) {
+      if (e.key === "Escape" && !lendoPlaca) {
         setOpenDropdown(null);
         onClose();
       }
     }
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [isOpen, lendoPlaca, onClose]);
 
   // Fecha as listas suspensas ao clicar fora delas
@@ -127,22 +172,22 @@ export default function RelayModal({
     if (!openDropdown) return;
     function onClickOutside(e) {
       if (
-        openDropdown === 'subestacao' &&
+        openDropdown === "subestacao" &&
         subestacaoWrapRef.current &&
         !subestacaoWrapRef.current.contains(e.target)
       ) {
         setOpenDropdown(null);
       }
       if (
-        openDropdown === 'status' &&
+        openDropdown === "status" &&
         statusWrapRef.current &&
         !statusWrapRef.current.contains(e.target)
       ) {
         setOpenDropdown(null);
       }
     }
-    document.addEventListener('mousedown', onClickOutside);
-    return () => document.removeEventListener('mousedown', onClickOutside);
+    document.addEventListener("mousedown", onClickOutside);
+    return () => document.removeEventListener("mousedown", onClickOutside);
   }, [openDropdown]);
 
   async function analisarPlaca(imagem) {
@@ -156,7 +201,10 @@ export default function RelayModal({
     let progressoAtual = 0;
 
     ocrTimerRef.current = setInterval(() => {
-      progressoAtual = Math.min(95, progressoAtual + (progressoAtual < 60 ? 7 : 3));
+      progressoAtual = Math.min(
+        95,
+        progressoAtual + (progressoAtual < 60 ? 7 : 3),
+      );
       setOcrProgresso(progressoAtual);
     }, 90);
 
@@ -180,11 +228,11 @@ export default function RelayModal({
       await new Promise((resolve) => setTimeout(resolve, 180));
 
       const encontrouDados = READABLE_FIELDS.some((campo) =>
-        Boolean(String(dados?.[campo] || '').trim())
+        Boolean(String(dados?.[campo] || "").trim()),
       );
 
       if (!encontrouDados) {
-        showToast('❌ Falha ao ler foto.');
+        showToast("❌ Falha ao ler foto.");
         return;
       }
 
@@ -192,7 +240,7 @@ export default function RelayModal({
         const next = { ...prev };
 
         READABLE_FIELDS.forEach((campo) => {
-          const valor = String(dados?.[campo] || '').trim();
+          const valor = String(dados?.[campo] || "").trim();
           if (valor && !prev[campo]) {
             next[campo] = valor;
           }
@@ -201,8 +249,8 @@ export default function RelayModal({
         return next;
       });
     } catch (err) {
-      console.error('Erro ao ler a placa:', err);
-      showToast('❌ ' + (err?.message || 'Falha ao ler foto.'));
+      console.error("Erro ao ler a placa:", err);
+      showToast("❌ " + (err?.message || "Falha ao ler foto."));
     } finally {
       if (ocrTimerRef.current) {
         clearInterval(ocrTimerRef.current);
@@ -225,16 +273,16 @@ export default function RelayModal({
 
     if (relay) {
       setForm({
-        subestacao: relay.subestacao || '',
-        status: relay.status || 'Em Estoque',
-        bay: relay.bay || '',
-        numOp: relay.numOp || '',
-        equipamento: relay.equipamento || '',
-        marca: relay.marca || '',
-        tipo: relay.tipo || '',
-        modelo: relay.modelo || '',
-        numSerie: relay.numSerie || '',
-        observacao: relay.observacao || '',
+        subestacao: relay.subestacao || "",
+        status: relay.status || "Em Estoque",
+        bay: relay.bay || "",
+        numOp: relay.numOp || "",
+        equipamento: relay.equipamento || "",
+        marca: relay.marca || "",
+        tipo: relay.tipo || "",
+        modelo: relay.modelo || "",
+        numSerie: relay.numSerie || "",
+        observacao: relay.observacao || "",
         fotos: Array.isArray(relay.fotos) ? relay.fotos : [],
       });
     } else {
@@ -262,7 +310,7 @@ export default function RelayModal({
   // Filtra as opções enquanto o usuário digita; se coincidir exatamente com um item, mostra todas
   const subestacaoQuery = form.subestacao.trim().toLowerCase();
   const subestacaoExactMatch = obras.some(
-    (o) => o.trim().toLowerCase() === subestacaoQuery
+    (o) => o.trim().toLowerCase() === subestacaoQuery,
   );
   const filteredObras =
     !subestacaoQuery || subestacaoExactMatch
@@ -271,7 +319,7 @@ export default function RelayModal({
 
   const statusQuery = form.status.trim().toLowerCase();
   const statusExactMatch = STATUS_OPTIONS.some(
-    (st) => st.trim().toLowerCase() === statusQuery
+    (st) => st.trim().toLowerCase() === statusQuery,
   );
   const filteredStatuses =
     !statusQuery || statusExactMatch
@@ -294,13 +342,15 @@ export default function RelayModal({
 
       const novasFotos = await resizeMultipleImageFiles(files);
       if (novasFotos.length === 0) {
-        showToast('Selecione apenas arquivos de imagem.');
+        showToast("Selecione apenas arquivos de imagem.");
         return;
       }
 
       const fotosLimitadas = novasFotos.slice(0, remaining);
       if (novasFotos.length > remaining) {
-        showToast(`Apenas ${remaining} foto(s) adicionada(s) (máximo ${MAX_PHOTOS}).`);
+        showToast(
+          `Apenas ${remaining} foto(s) adicionada(s) (máximo ${MAX_PHOTOS}).`,
+        );
       }
 
       setForm((prev) => {
@@ -312,13 +362,13 @@ export default function RelayModal({
         };
       });
 
-      if (eraPrimeiraFoto && firstFile && firstFile.type.startsWith('image/')) {
+      if (eraPrimeiraFoto && firstFile && firstFile.type.startsWith("image/")) {
         analisarPlaca(firstFile);
       }
     } catch (err) {
-      showToast('❌ ' + err.message);
+      showToast("❌ " + err.message);
     } finally {
-      e.target.value = '';
+      e.target.value = "";
     }
   }
 
@@ -336,7 +386,7 @@ export default function RelayModal({
         fotos: nextFotos,
       };
     });
-    showToast('Foto removida.');
+    showToast("Foto removida.");
   }
 
   function handleRemoveAllPhotos() {
@@ -345,7 +395,7 @@ export default function RelayModal({
       fotos: [],
     }));
     setSelectedPhotoIdx(0);
-    showToast('Todas as fotos foram removidas.');
+    showToast("Todas as fotos foram removidas.");
   }
 
   async function handleSubmit(e) {
@@ -353,7 +403,7 @@ export default function RelayModal({
     if (lendoPlaca) return;
 
     if (!form.subestacao.trim()) {
-      showToast('Informe o nome da Subestação.');
+      showToast("Informe o nome da Subestação.");
       subestacaoInputRef.current?.focus();
       return;
     }
@@ -393,7 +443,7 @@ export default function RelayModal({
                 <h3>
                   {relay
                     ? `Editar Equipamento — ${relay.subestacao}`
-                    : 'Cadastrar Equipamento'}
+                    : "Cadastrar Equipamento"}
                 </h3>
                 <span>Preencha os dados do equipamento para continuar</span>
               </div>
@@ -420,7 +470,16 @@ export default function RelayModal({
 
                 <div className="cm-input-wrap">
                   <span className="cm-input-icon">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
                       <circle cx="11" cy="11" r="8" />
                       <line x1="21" y1="21" x2="16.65" y2="16.65" />
                     </svg>
@@ -433,34 +492,43 @@ export default function RelayModal({
                     placeholder="Selecione ou digite a Subestação (Ex: SE VIRADOURO)"
                     autoComplete="off"
                     value={form.subestacao}
-                    onFocus={() => setOpenDropdown('subestacao')}
-                    onClick={() => setOpenDropdown('subestacao')}
+                    onFocus={() => setOpenDropdown("subestacao")}
+                    onClick={() => setOpenDropdown("subestacao")}
                     onChange={(e) => {
                       setForm({ ...form, subestacao: e.target.value });
-                      setOpenDropdown('subestacao');
+                      setOpenDropdown("subestacao");
                     }}
                     disabled={lendoPlaca}
                     required
                   />
                   <button
                     type="button"
-                    className={`cm-input-chevron-btn ${openDropdown === 'subestacao' ? 'open' : ''}`}
+                    className={`cm-input-chevron-btn ${openDropdown === "subestacao" ? "open" : ""}`}
                     tabIndex={-1}
                     disabled={lendoPlaca}
                     onClick={() =>
                       setOpenDropdown((prev) =>
-                        prev === 'subestacao' ? null : 'subestacao'
+                        prev === "subestacao" ? null : "subestacao",
                       )
                     }
                     aria-label="Mostrar subestações"
                   >
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
                       <polyline points="6 9 12 15 18 9" />
                     </svg>
                   </button>
                 </div>
 
-                {openDropdown === 'subestacao' && !lendoPlaca && (
+                {openDropdown === "subestacao" && !lendoPlaca && (
                   <ul className="cm-dropdown-list" role="listbox">
                     {filteredObras.length > 0 ? (
                       filteredObras.map((obra) => {
@@ -471,13 +539,18 @@ export default function RelayModal({
                           <li key={obra}>
                             <button
                               type="button"
-                              className={`cm-dropdown-item ${isActive ? 'active' : ''}`}
+                              className={`cm-dropdown-item ${isActive ? "active" : ""}`}
                               onClick={() => {
                                 setForm({ ...form, subestacao: obra });
                                 setOpenDropdown(null);
                               }}
                             >
-                              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                              <svg
+                                width="13"
+                                height="13"
+                                viewBox="0 0 24 24"
+                                fill="currentColor"
+                              >
                                 <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
                               </svg>
                               <span>{obra}</span>
@@ -487,7 +560,8 @@ export default function RelayModal({
                       })
                     ) : (
                       <li className="cm-dropdown-empty">
-                        Nenhuma subestação encontrada — continue digitando para cadastrar nova.
+                        Nenhuma subestação encontrada — continue digitando para
+                        cadastrar nova.
                       </li>
                     )}
                   </ul>
@@ -502,7 +576,16 @@ export default function RelayModal({
 
                 <div className="cm-input-wrap">
                   <span className="cm-input-icon">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
                       <line x1="18" y1="20" x2="18" y2="10" />
                       <line x1="12" y1="20" x2="12" y2="4" />
                       <line x1="6" y1="20" x2="6" y2="14" />
@@ -515,33 +598,42 @@ export default function RelayModal({
                     placeholder="Selecione ou digite a situação (Ex: Em estoque)"
                     autoComplete="off"
                     value={form.status}
-                    onFocus={() => setOpenDropdown('status')}
-                    onClick={() => setOpenDropdown('status')}
+                    onFocus={() => setOpenDropdown("status")}
+                    onClick={() => setOpenDropdown("status")}
                     onChange={(e) => {
                       setForm({ ...form, status: e.target.value });
-                      setOpenDropdown('status');
+                      setOpenDropdown("status");
                     }}
                     disabled={lendoPlaca}
                   />
                   <button
                     type="button"
-                    className={`cm-input-chevron-btn ${openDropdown === 'status' ? 'open' : ''}`}
+                    className={`cm-input-chevron-btn ${openDropdown === "status" ? "open" : ""}`}
                     tabIndex={-1}
                     disabled={lendoPlaca}
                     onClick={() =>
                       setOpenDropdown((prev) =>
-                        prev === 'status' ? null : 'status'
+                        prev === "status" ? null : "status",
                       )
                     }
                     aria-label="Mostrar opções de status"
                   >
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
                       <polyline points="6 9 12 15 18 9" />
                     </svg>
                   </button>
                 </div>
 
-                {openDropdown === 'status' && !lendoPlaca && (
+                {openDropdown === "status" && !lendoPlaca && (
                   <ul className="cm-dropdown-list" role="listbox">
                     {filteredStatuses.length > 0 ? (
                       filteredStatuses.map((st) => {
@@ -552,7 +644,7 @@ export default function RelayModal({
                           <li key={st}>
                             <button
                               type="button"
-                              className={`cm-dropdown-item ${isActive ? 'active' : ''}`}
+                              className={`cm-dropdown-item ${isActive ? "active" : ""}`}
                               onClick={() => {
                                 setForm({ ...form, status: st });
                                 setOpenDropdown(null);
@@ -566,7 +658,8 @@ export default function RelayModal({
                       })
                     ) : (
                       <li className="cm-dropdown-empty">
-                        Nenhum status encontrado — continue digitando para usar personalizado.
+                        Nenhum status encontrado — continue digitando para usar
+                        personalizado.
                       </li>
                     )}
                   </ul>
@@ -578,7 +671,16 @@ export default function RelayModal({
                 {/* BAY */}
                 <div className="cm-field-row">
                   <span className="cm-field-icon">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.1"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
                       <polygon points="12 2 2 7 12 12 22 7 12 2" />
                       <polyline points="2 17 12 22 22 17" />
                       <polyline points="2 12 12 17 22 12" />
@@ -603,7 +705,16 @@ export default function RelayModal({
                 {/* Nº OP. */}
                 <div className="cm-field-row">
                   <span className="cm-field-icon">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.1"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
                       <line x1="4" y1="9" x2="20" y2="9" />
                       <line x1="4" y1="15" x2="20" y2="15" />
                       <line x1="10" y1="3" x2="8" y2="21" />
@@ -629,7 +740,16 @@ export default function RelayModal({
                 {/* EQUIPAMENTO */}
                 <div className="cm-field-row">
                   <span className="cm-field-icon">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.1"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
                       <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
                       <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
                       <line x1="12" y1="22.08" x2="12" y2="12" />
@@ -654,7 +774,16 @@ export default function RelayModal({
                 {/* MARCA */}
                 <div className="cm-field-row">
                   <span className="cm-field-icon">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.1"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
                       <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
                       <line x1="7" y1="7" x2="7.01" y2="7" />
                     </svg>
@@ -678,7 +807,16 @@ export default function RelayModal({
                 {/* TIPO */}
                 <div className="cm-field-row">
                   <span className="cm-field-icon">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.1"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
                       <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                       <polyline points="9 12 11 14 15 10" />
                     </svg>
@@ -702,7 +840,16 @@ export default function RelayModal({
                 {/* MODELO */}
                 <div className="cm-field-row">
                   <span className="cm-field-icon">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.1"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
                       <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
                       <line x1="12" y1="22.08" x2="12" y2="12" />
                     </svg>
@@ -726,7 +873,16 @@ export default function RelayModal({
                 {/* Nº SÉRIE */}
                 <div className="cm-field-row">
                   <span className="cm-field-icon">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.1"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
                       <line x1="3" y1="5" x2="3" y2="19" />
                       <line x1="7" y1="5" x2="7" y2="19" />
                       <line x1="10" y1="5" x2="10" y2="19" />
@@ -753,9 +909,21 @@ export default function RelayModal({
               </div>
 
               {/* OBSERVAÇÃO */}
-              <div className="cm-field-row" style={{ alignItems: 'flex-start' }}>
+              <div
+                className="cm-field-row"
+                style={{ alignItems: "flex-start" }}
+              >
                 <span className="cm-field-icon" style={{ marginTop: 18 }}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.1"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                     <polyline points="14 2 14 8 20 8" />
                     <line x1="8" y1="13" x2="16" y2="13" />
@@ -782,7 +950,16 @@ export default function RelayModal({
               <div className="cm-photos-card">
                 <div className="cm-photos-header">
                   <div className="cm-photos-title">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <svg
+                      width="17"
+                      height="17"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
                       <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
                       <circle cx="12" cy="13" r="4" />
                     </svg>
@@ -790,7 +967,16 @@ export default function RelayModal({
                   </div>
 
                   <span className="cm-photos-limit">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
                       <circle cx="12" cy="12" r="10" />
                       <line x1="12" y1="16" x2="12" y2="12" />
                       <line x1="12" y1="8" x2="12.01" y2="8" />
@@ -807,7 +993,7 @@ export default function RelayModal({
                   multiple
                   onChange={handleAddPhotos}
                   disabled={lendoPlaca}
-                  style={{ display: 'none' }}
+                  style={{ display: "none" }}
                 />
 
                 <div className="cm-photos-content">
@@ -818,18 +1004,23 @@ export default function RelayModal({
                         <button
                           key={idx}
                           type="button"
-                          className={`cm-thumb-box ${isActive ? 'active' : ''}`}
+                          className={`cm-thumb-box ${isActive ? "active" : ""}`}
                           onClick={() => setSelectedPhotoIdx(idx)}
                           title={`Selecionar foto ${idx + 1}`}
                         >
                           <img src={src} alt={`Foto ${idx + 1}`} />
-                          {isActive && <span className="cm-thumb-check">✓</span>}
+                          {isActive && (
+                            <span className="cm-thumb-check">✓</span>
+                          )}
                         </button>
                       );
                     })}
 
                     {form.fotos.length < MAX_PHOTOS && (
-                      <label htmlFor="modal-add-photos" className="cm-add-more-box">
+                      <label
+                        htmlFor="modal-add-photos"
+                        className="cm-add-more-box"
+                      >
                         <span className="cm-add-more-plus">+</span>
                         <span>Adicionar mais fotos</span>
                       </label>
@@ -854,7 +1045,14 @@ export default function RelayModal({
                         onClick={handleRemoveAllPhotos}
                         disabled={lendoPlaca}
                       >
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                        <svg
+                          width="13"
+                          height="13"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.2"
+                        >
                           <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z" />
                         </svg>
                         <span>Remover todas</span>
@@ -866,7 +1064,14 @@ export default function RelayModal({
                         onClick={() => handleRemovePhoto(safePhotoIdx)}
                         disabled={lendoPlaca}
                       >
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                        <svg
+                          width="13"
+                          height="13"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.2"
+                        >
                           <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z" />
                         </svg>
                         <span>Remover esta foto</span>
@@ -894,12 +1099,21 @@ export default function RelayModal({
                 className="cm-btn-save"
                 disabled={saving || lendoPlaca}
               >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
                   <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
                   <polyline points="17 21 17 13 7 13 7 21" />
                   <polyline points="7 3 7 8 15 8" />
                 </svg>
-                <span>{saving ? 'Salvando...' : 'Salvar Equipamento'}</span>
+                <span>{saving ? "Salvando..." : "Salvar Equipamento"}</span>
               </button>
             </div>
           </form>
@@ -915,9 +1129,7 @@ export default function RelayModal({
               <img src="/img/background-removed.png" alt="CPFL Paulista" />
             </div>
           </div>
-          <p className="ocr-loading-text">
-            Lendo placa... {ocrProgresso}%
-          </p>
+          <p className="ocr-loading-text">Lendo placa... {ocrProgresso}%</p>
         </div>
       )}
     </>

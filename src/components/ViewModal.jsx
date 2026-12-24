@@ -1,18 +1,18 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 import {
   createPlaceholderRelayImage,
   formatarDataBrasilia,
-} from '../utils/helpers';
+} from "../utils/helpers";
 
-function getStatusBadgeStyle(status = '') {
+function getStatusBadgeStyle(status = "") {
   const s = status.toLowerCase();
-  if (s.includes('manutenção') || s.includes('manutencao')) {
-    return { bg: '#FEE2E2', border: '#FECACA', dot: '#DC2626' };
+  if (s.includes("manutenção") || s.includes("manutencao")) {
+    return { bg: "#FEE2E2", border: "#FECACA", dot: "#DC2626" };
   }
-  if (s.includes('comissionamento')) {
-    return { bg: '#FEF3C7', border: '#FDE68A', dot: '#F59E0B' };
+  if (s.includes("comissionamento")) {
+    return { bg: "#FEF3C7", border: "#FDE68A", dot: "#F59E0B" };
   }
-  return { bg: '#DCFCE7', border: '#BBF7D0', dot: '#16A34A' };
+  return { bg: "#DCFCE7", border: "#BBF7D0", dot: "#16A34A" };
 }
 
 function InfoIcon({ children }) {
@@ -41,7 +41,7 @@ export default function ViewModal({
   useEffect(() => {
     if (!relay) return;
     function onKeyDown(e) {
-      if (e.key === 'Escape') {
+      if (e.key === "Escape") {
         if (confirmDialog) {
           setConfirmDialog(null);
         } else if (lightboxOpen) {
@@ -51,8 +51,8 @@ export default function ViewModal({
         }
       }
     }
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [relay, confirmDialog, lightboxOpen, onClose]);
 
   if (!relay) return null;
@@ -63,7 +63,7 @@ export default function ViewModal({
     : [
         createPlaceholderRelayImage(
           relay.numOp || relay.equipamento,
-          relay.subestacao
+          relay.subestacao,
         ),
       ];
 
@@ -73,11 +73,11 @@ export default function ViewModal({
   const statusStyle = getStatusBadgeStyle(relay.status);
 
   const subtitle = [
-    relay.subestacao || 'Subestação',
-    relay.numOp ? `(${relay.numOp})` : '',
+    relay.subestacao || "Subestação",
+    relay.numOp ? `(${relay.numOp})` : "",
   ]
     .filter(Boolean)
-    .join(' ');
+    .join(" ");
 
   const foiEditado = Boolean(relay.editedBy || relay.editedAt);
 
@@ -92,17 +92,17 @@ export default function ViewModal({
   }
 
   function handleDeletePhoto(idx) {
-    setConfirmDialog({ type: 'photo', idx });
+    setConfirmDialog({ type: "photo", idx });
   }
 
   function handleDeleteRelay() {
-    setConfirmDialog({ type: 'relay' });
+    setConfirmDialog({ type: "relay" });
   }
 
   function handleConfirmAction() {
     if (!confirmDialog) return;
 
-    if (confirmDialog.type === 'photo') {
+    if (confirmDialog.type === "photo") {
       const idx = confirmDialog.idx;
       onRemovePhoto(relay, idx);
       setSelectedIdx((prev) => {
@@ -111,7 +111,7 @@ export default function ViewModal({
         if (idx === prev) return Math.max(0, prev - 1);
         return prev;
       });
-    } else if (confirmDialog.type === 'relay') {
+    } else if (confirmDialog.type === "relay") {
       onDelete(relay);
     }
 
@@ -120,8 +120,7 @@ export default function ViewModal({
 
   return (
     <>
-      <div
-        className="modal-backdrop">
+      <div className="modal-backdrop">
         <div className="modal-box rm-modal-box">
           {/* CABEÇALHO */}
           <div className="modal-header rm-modal-header">
@@ -165,7 +164,7 @@ export default function ViewModal({
             <div className="rm-gallery-card">
               <div
                 className="rm-stage-wrapper"
-                style={{ position: 'relative' }}
+                style={{ position: "relative" }}
               >
                 <div className="rm-stage">
                   <img
@@ -214,7 +213,7 @@ export default function ViewModal({
                       <button
                         key={idx}
                         type="button"
-                        className={`rm-thumb-btn ${isActive ? 'active' : ''}`}
+                        className={`rm-thumb-btn ${isActive ? "active" : ""}`}
                         onClick={() => setSelectedIdx(idx)}
                       >
                         <img src={src} alt={`Miniatura ${idx + 1}`} />
@@ -269,7 +268,7 @@ export default function ViewModal({
                   <button
                     key={idx}
                     type="button"
-                    className={`rm-dot ${idx === safeIdx ? 'active' : ''}`}
+                    className={`rm-dot ${idx === safeIdx ? "active" : ""}`}
                     onClick={() => setSelectedIdx(idx)}
                     aria-label={`Ir para foto ${idx + 1}`}
                   />
@@ -285,7 +284,7 @@ export default function ViewModal({
                   <h4>Informações da Ficha</h4>
                 </div>
                 <div className="rm-sub-pill">
-                  <span>Dados da {relay.subestacao || 'Subestação'}</span>
+                  <span>Dados da {relay.subestacao || "Subestação"}</span>
                 </div>
               </div>
 
@@ -309,7 +308,7 @@ export default function ViewModal({
                     </InfoIcon>
                     <div className="vm-field-text">
                       <span>Subestação</span>
-                      <strong>{relay.subestacao || '—'}</strong>
+                      <strong>{relay.subestacao || "—"}</strong>
                     </div>
                   </div>
 
@@ -329,7 +328,7 @@ export default function ViewModal({
                     </InfoIcon>
                     <div className="vm-field-text">
                       <span>Bay</span>
-                      <strong>{relay.bay || '—'}</strong>
+                      <strong>{relay.bay || "—"}</strong>
                     </div>
                   </div>
 
@@ -349,7 +348,7 @@ export default function ViewModal({
                     </InfoIcon>
                     <div className="vm-field-text">
                       <span>Equipamento</span>
-                      <strong>{relay.equipamento || '—'}</strong>
+                      <strong>{relay.equipamento || "—"}</strong>
                     </div>
                   </div>
 
@@ -368,7 +367,7 @@ export default function ViewModal({
                     </InfoIcon>
                     <div className="vm-field-text">
                       <span>Tipo</span>
-                      <strong>{relay.tipo || '—'}</strong>
+                      <strong>{relay.tipo || "—"}</strong>
                     </div>
                   </div>
                 </div>
@@ -391,7 +390,7 @@ export default function ViewModal({
                     </InfoIcon>
                     <div className="vm-field-text">
                       <span>Situação / Status</span>
-                      <strong>{relay.status || '—'}</strong>
+                      <strong>{relay.status || "—"}</strong>
                     </div>
                     <span
                       className="vm-status-dot-pill"
@@ -425,7 +424,7 @@ export default function ViewModal({
                     </InfoIcon>
                     <div className="vm-field-text">
                       <span>Nº Op.</span>
-                      <strong>{relay.numOp || '—'}</strong>
+                      <strong>{relay.numOp || "—"}</strong>
                     </div>
                   </div>
 
@@ -445,7 +444,7 @@ export default function ViewModal({
                     </InfoIcon>
                     <div className="vm-field-text">
                       <span>Marca</span>
-                      <strong>{relay.marca || '—'}</strong>
+                      <strong>{relay.marca || "—"}</strong>
                     </div>
                   </div>
 
@@ -466,7 +465,7 @@ export default function ViewModal({
                     </InfoIcon>
                     <div className="vm-field-text">
                       <span>Modelo</span>
-                      <strong>{relay.modelo || '—'}</strong>
+                      <strong>{relay.modelo || "—"}</strong>
                     </div>
                   </div>
 
@@ -490,7 +489,7 @@ export default function ViewModal({
                     </InfoIcon>
                     <div className="vm-field-text">
                       <span>Nº Série</span>
-                      <strong>{relay.numSerie || '—'}</strong>
+                      <strong>{relay.numSerie || "—"}</strong>
                     </div>
                   </div>
                 </div>
@@ -505,15 +504,15 @@ export default function ViewModal({
 
               {/* RODAPÉ DE AUTORIA / ÚLTIMA EDIÇÃO */}
               <div className="relay-footer" style={{ marginTop: 12 }}>
-                <span>👤 {relay.createdBy || 'Equipe CPFL'}</span>
+                <span>👤 {relay.createdBy || "Equipe CPFL"}</span>
                 <span>
                   {foiEditado ? (
                     <>
-                      ✏️ Editado por{' '}
-                      <strong>{relay.editedBy || 'Equipe CPFL'}</strong>
+                      ✏️ Editado por{" "}
+                      <strong>{relay.editedBy || "Equipe CPFL"}</strong>
                       {relay.editedAt
                         ? ` • ${formatarDataBrasilia(relay.editedAt)}`
-                        : ''}
+                        : ""}
                     </>
                   ) : (
                     <>🕒 {formatarDataBrasilia(relay.updatedAt)}</>
@@ -528,8 +527,8 @@ export default function ViewModal({
             <div className="rm-footer-left">
               <span className="rm-footer-count">
                 {hasRealPhotos
-                  ? `${totalFotos} ${totalFotos === 1 ? 'foto' : 'fotos'} no total`
-                  : 'Sem fotos anexadas'}
+                  ? `${totalFotos} ${totalFotos === 1 ? "foto" : "fotos"} no total`
+                  : "Sem fotos anexadas"}
               </span>
             </div>
 
@@ -603,9 +602,9 @@ export default function ViewModal({
               aria-label="Foto anterior"
               title="Foto anterior"
               style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
                 padding: 0,
               }}
             >
@@ -638,9 +637,9 @@ export default function ViewModal({
               aria-label="Próxima foto"
               title="Próxima foto"
               style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
                 padding: 0,
               }}
             >
@@ -698,22 +697,22 @@ export default function ViewModal({
             </div>
 
             <h4 className="rm-confirm-title">
-              {confirmDialog.type === 'relay'
-                ? 'Excluir ficha do equipamento?'
-                : 'Excluir esta foto?'}
+              {confirmDialog.type === "relay"
+                ? "Excluir ficha do equipamento?"
+                : "Excluir esta foto?"}
             </h4>
 
             <div className="rm-confirm-chip">
-              {confirmDialog.type === 'relay'
-                ? `${relay.subestacao || 'Subestação'}${relay.numOp ? ` • Nº Op. ${relay.numOp}` : ''}`
+              {confirmDialog.type === "relay"
+                ? `${relay.subestacao || "Subestação"}${relay.numOp ? ` • Nº Op. ${relay.numOp}` : ""}`
                 : `Foto ${confirmDialog.idx + 1} de ${totalFotos}`}
             </div>
 
             <p className="rm-confirm-text">
-              {confirmDialog.type === 'relay' ? (
+              {confirmDialog.type === "relay" ? (
                 <>
-                  Todos os dados e fotos deste equipamento de{' '}
-                  <strong>{relay.subestacao || 'Subestação'}</strong> serão
+                  Todos os dados e fotos deste equipamento de{" "}
+                  <strong>{relay.subestacao || "Subestação"}</strong> serão
                   removidos permanentemente.
                 </>
               ) : (
@@ -737,9 +736,9 @@ export default function ViewModal({
                 className="rm-confirm-btn-danger"
                 onClick={handleConfirmAction}
               >
-                {confirmDialog.type === 'relay'
-                  ? 'Sim, excluir ficha'
-                  : 'Sim, excluir foto'}
+                {confirmDialog.type === "relay"
+                  ? "Sim, excluir ficha"
+                  : "Sim, excluir foto"}
               </button>
             </div>
           </div>

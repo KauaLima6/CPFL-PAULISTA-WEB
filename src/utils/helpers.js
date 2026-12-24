@@ -1,69 +1,72 @@
-import * as XLSX from 'xlsx';
+import * as XLSX from "xlsx";
 
 export const DEFAULT_OBRAS = [
-  'SE VIRADOURO',
-  'SE BEBEDOURO',
-  'SE BARRETOS',
-  'SE JABOTICABAL',
-  'SE MONTE AZUL',
-  'SE RIBEIRÃO PRETO',
+  "SE VIRADOURO",
+  "SE BEBEDOURO",
+  "SE BARRETOS",
+  "SE JABOTICABAL",
+  "SE MONTE AZUL",
+  "SE RIBEIRÃO PRETO",
 ];
 
 export const STATUS_OPTIONS = [
-  'Em Estoque',
-  'Em Operação',
-  'Em Comissionamento',
-  'Em Manutenção',
-  'Reserva / Sobressalente',
+  "Em Estoque",
+  "Em Operação",
+  "Em Comissionamento",
+  "Em Manutenção",
+  "Reserva / Sobressalente",
 ];
 
 export const BRAND_LOGOS = {
-  abb: 'https://commons.wikimedia.org/wiki/Special:FilePath/ABB_logo.svg',
-  siemens: '',
-  ge: '',
-  schneider: 'https://commons.wikimedia.org/wiki/Special:FilePath/Schneider_Electric_2007.svg',
-  sel: '', // Cole aqui o link da logo da SEL (ou ex: '/img/sel-logo.png')
+  abb: "https://commons.wikimedia.org/wiki/Special:FilePath/ABB_logo.svg",
+  siemens: "",
+  ge: "",
+  schneider:
+    "https://commons.wikimedia.org/wiki/Special:FilePath/Schneider_Electric_2007.svg",
+  sel: "", // Cole aqui o link da logo da SEL (ou ex: '/img/sel-logo.png')
 };
 
-export function getStatusClass(status = '') {
+export function getStatusClass(status = "") {
   const s = status.toLowerCase();
-  if (s.includes('operação') || s.includes('operacao')) return 'status-op';
-  if (s.includes('comissionamento')) return 'status-com';
-  if (s.includes('manutenção') || s.includes('manutencao')) return 'status-man';
-  return 'status-res';
+  if (s.includes("operação") || s.includes("operacao")) return "status-op";
+  if (s.includes("comissionamento")) return "status-com";
+  if (s.includes("manutenção") || s.includes("manutencao")) return "status-man";
+  return "status-res";
 }
 
-export function detectBrandBadge(marca = '', modelo = '') {
-  const m = String(marca || '').toUpperCase().trim();
-  const text = `${m} ${String(modelo || '').toUpperCase()}`.trim();
+export function detectBrandBadge(marca = "", modelo = "") {
+  const m = String(marca || "")
+    .toUpperCase()
+    .trim();
+  const text = `${m} ${String(modelo || "").toUpperCase()}`.trim();
 
   const matchBrand = (str) => {
-    if (str.includes('ABB')) {
-      return { type: 'abb', label: 'ABB', logo: BRAND_LOGOS.abb };
+    if (str.includes("ABB")) {
+      return { type: "abb", label: "ABB", logo: BRAND_LOGOS.abb };
     }
-    if (str.includes('SIEMENS') || str.includes('SIPROTEC')) {
-      return { type: 'siemens', label: 'SIEMENS', logo: BRAND_LOGOS.siemens };
+    if (str.includes("SIEMENS") || str.includes("SIPROTEC")) {
+      return { type: "siemens", label: "SIEMENS", logo: BRAND_LOGOS.siemens };
     }
     if (
       /\bGE\b/.test(str) ||
-      str.includes('GENERAL ELECTRIC') ||
-      str.includes('MULTILIN')
+      str.includes("GENERAL ELECTRIC") ||
+      str.includes("MULTILIN")
     ) {
-      return { type: 'ge', label: 'GE', logo: BRAND_LOGOS.ge };
+      return { type: "ge", label: "GE", logo: BRAND_LOGOS.ge };
     }
     if (
-      str.includes('SCHNEIDER') ||
-      str.includes('SEPAM') ||
-      str.includes('MICOM')
+      str.includes("SCHNEIDER") ||
+      str.includes("SEPAM") ||
+      str.includes("MICOM")
     ) {
       return {
-        type: 'schneider',
-        label: 'Schneider',
+        type: "schneider",
+        label: "Schneider",
         logo: BRAND_LOGOS.schneider,
       };
     }
-    if (/\bSEL\b/.test(str) || str.startsWith('SEL-')) {
-      return { type: 'sel', label: 'SEL', logo: BRAND_LOGOS.sel };
+    if (/\bSEL\b/.test(str) || str.startsWith("SEL-")) {
+      return { type: "sel", label: "SEL", logo: BRAND_LOGOS.sel };
     }
     return null;
   };
@@ -71,17 +74,17 @@ export function detectBrandBadge(marca = '', modelo = '') {
   return (
     matchBrand(m) ||
     matchBrand(text) ||
-    (m ? { type: 'generic', label: m, logo: '' } : null)
+    (m ? { type: "generic", label: m, logo: "" } : null)
   );
 }
 
 function escapeXml(str) {
-  return String(str || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
 }
 
 export function createPlaceholderRelayImage(title, subestacao) {
@@ -102,22 +105,22 @@ export function createPlaceholderRelayImage(title, subestacao) {
         <path d="M495 245 L515 85 L535 245 M485 125 L545 125 M480 165 L550 165"/>
       </g>
       <rect x="18" y="18" rx="8" width="260" height="54" fill="rgba(15, 23, 42, 0.72)"/>
-      <text x="32" y="42" fill="#FFFFFF" font-family="sans-serif" font-weight="bold" font-size="16">${escapeXml(subestacao || 'CPFL PAULISTA')}</text>
-      <text x="32" y="61" fill="#93C5FD" font-family="sans-serif" font-size="12">${escapeXml(title || 'Sem foto anexada')}</text>
+      <text x="32" y="42" fill="#FFFFFF" font-family="sans-serif" font-weight="bold" font-size="16">${escapeXml(subestacao || "CPFL PAULISTA")}</text>
+      <text x="32" y="61" fill="#93C5FD" font-family="sans-serif" font-size="12">${escapeXml(title || "Sem foto anexada")}</text>
     </svg>
   `;
-  return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
 }
 
 export function resizeImageFile(file, maxDim = 850) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
-    reader.onerror = () => reject(new Error('Falha ao ler imagem.'));
+    reader.onerror = () => reject(new Error("Falha ao ler imagem."));
     reader.onload = (e) => {
       const img = new Image();
-      img.onerror = () => reject(new Error('Imagem inválida.'));
+      img.onerror = () => reject(new Error("Imagem inválida."));
       img.onload = () => {
-        const canvas = document.createElement('canvas');
+        const canvas = document.createElement("canvas");
         let { width, height } = img;
 
         if (width > height && width > maxDim) {
@@ -130,9 +133,9 @@ export function resizeImageFile(file, maxDim = 850) {
 
         canvas.width = width;
         canvas.height = height;
-        const ctx = canvas.getContext('2d');
+        const ctx = canvas.getContext("2d");
         ctx.drawImage(img, 0, 0, width, height);
-        resolve(canvas.toDataURL('image/jpeg', 0.75));
+        resolve(canvas.toDataURL("image/jpeg", 0.75));
       };
       img.src = e.target.result;
     };
@@ -142,7 +145,7 @@ export function resizeImageFile(file, maxDim = 850) {
 
 export async function resizeMultipleImageFiles(fileList) {
   const files = Array.from(fileList || []).filter((f) =>
-    f.type.startsWith('image/')
+    f.type.startsWith("image/"),
   );
   return Promise.all(files.map((file) => resizeImageFile(file, 850)));
 }
@@ -152,55 +155,58 @@ export function exportRelaysToExcel(relays) {
     Subestação: r.subestacao,
     Situação: r.status,
     Bay: r.bay,
-    'Nº Op.': r.numOp,
+    "Nº Op.": r.numOp,
     Equipamento: r.equipamento,
     Marca: r.marca,
     Tipo: r.tipo,
     Modelo: r.modelo,
-    'Nº Série': r.numSerie,
+    "Nº Série": r.numSerie,
     Observação: r.observacao,
-    'Qtd. Fotos': r.fotos?.length || 0,
+    "Qtd. Fotos": r.fotos?.length || 0,
     Responsável: r.createdBy,
-    'Última Atualização': r.updatedAt,
+    "Última Atualização": r.updatedAt,
   }));
 
   const worksheet = XLSX.utils.json_to_sheet(rows);
   const workbook = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(workbook, worksheet, 'Relés CPFL');
+  XLSX.utils.book_append_sheet(workbook, worksheet, "Relés CPFL");
 
   const dateStr = new Date().toISOString().slice(0, 10);
   XLSX.writeFile(workbook, `CPFL_Reles_Protecao_${dateStr}.xlsx`);
 }
 export function getAgoraBrasilia() {
-  return new Date().toLocaleString('pt-BR', {
-    timeZone: 'America/Sao_Paulo',
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
+  return new Date().toLocaleString("pt-BR", {
+    timeZone: "America/Sao_Paulo",
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
     hour12: false,
   });
 }
 
 export function formatarDataBrasilia(valor) {
-  if (!valor) return '—';
+  if (!valor) return "—";
 
   // Se já vier no formato "22/12/2026, 23:15" ou "22/12/2026 23:15", devolve limpo
-  if (typeof valor === 'string' && /^\d{2}\/\d{2}\/\d{4}[,\s]+\d{2}:\d{2}/.test(valor)) {
-    return valor.replace(',', ' às');
+  if (
+    typeof valor === "string" &&
+    /^\d{2}\/\d{2}\/\d{4}[,\s]+\d{2}:\d{2}/.test(valor)
+  ) {
+    return valor.replace(",", " às");
   }
 
   const data = new Date(valor);
   if (Number.isNaN(data.getTime())) return String(valor);
 
-  const partes = new Intl.DateTimeFormat('pt-BR', {
-    timeZone: 'America/Sao_Paulo',
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
+  const partes = new Intl.DateTimeFormat("pt-BR", {
+    timeZone: "America/Sao_Paulo",
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
     hour12: false,
   }).formatToParts(data);
 

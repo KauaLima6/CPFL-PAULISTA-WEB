@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react';
-import { getStatusClass } from '../utils/helpers';
+import { useMemo, useState } from "react";
+import { getStatusClass } from "../utils/helpers";
 
 function parseRelayDate(value) {
   if (!value) return null;
-  if (value instanceof Date) return Number.isNaN(value.getTime()) ? null : value;
+  if (value instanceof Date)
+    return Number.isNaN(value.getTime()) ? null : value;
 
   const str = String(value).trim();
   const iso = new Date(str);
@@ -21,11 +22,15 @@ function parseRelayDate(value) {
 }
 
 export default function ReportsView({ relays, allStatuses }) {
-  const [subTab, setSubTab] = useState('situacao');
+  const [subTab, setSubTab] = useState("situacao");
 
   const stats = useMemo(() => {
     const now = new Date();
-    const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const startOfToday = new Date(
+      now.getFullYear(),
+      now.getMonth(),
+      now.getDate(),
+    );
     const startOfWeek = new Date(startOfToday);
     startOfWeek.setDate(startOfToday.getDate() - 6);
     const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
@@ -51,7 +56,7 @@ export default function ReportsView({ relays, allStatuses }) {
       statusCountsMap[st] = 0;
     });
     relays.forEach((r) => {
-      const key = (r.status || 'Em Estoque').trim();
+      const key = (r.status || "Em Estoque").trim();
       statusCountsMap[key] = (statusCountsMap[key] || 0) + 1;
     });
 
@@ -59,13 +64,14 @@ export default function ReportsView({ relays, allStatuses }) {
       .map(([name, count]) => ({
         name,
         count,
-        percent: relays.length > 0 ? Math.round((count / relays.length) * 100) : 0,
+        percent:
+          relays.length > 0 ? Math.round((count / relays.length) * 100) : 0,
       }))
       .sort((a, b) => b.count - a.count);
 
     const subMap = {};
     relays.forEach((r) => {
-      const key = (r.subestacao || 'NÃO INFORMADA').trim().toUpperCase();
+      const key = (r.subestacao || "NÃO INFORMADA").trim().toUpperCase();
       subMap[key] = (subMap[key] || 0) + 1;
     });
 
@@ -73,7 +79,8 @@ export default function ReportsView({ relays, allStatuses }) {
       .map(([name, count]) => ({
         name,
         count,
-        percent: relays.length > 0 ? Math.round((count / relays.length) * 100) : 0,
+        percent:
+          relays.length > 0 ? Math.round((count / relays.length) * 100) : 0,
       }))
       .sort((a, b) => b.count - a.count);
 
@@ -85,7 +92,9 @@ export default function ReportsView({ relays, allStatuses }) {
       <div className="reports-header">
         <div>
           <h2>Dashboard de Relatórios</h2>
-          <p>Acompanhamento de cadastros por período e distribuição por situação</p>
+          <p>
+            Acompanhamento de cadastros por período e distribuição por situação
+          </p>
         </div>
         <div className="reports-total-badge">
           Total no sistema: <strong>{relays.length}</strong>
@@ -115,7 +124,8 @@ export default function ReportsView({ relays, allStatuses }) {
 
       {stats.semData > 0 && (
         <p className="reports-note">
-          {stats.semData} equipamento(s) sem data registrada no banco não entram no recorte de período.
+          {stats.semData} equipamento(s) sem data registrada no banco não entram
+          no recorte de período.
         </p>
       )}
 
@@ -124,21 +134,21 @@ export default function ReportsView({ relays, allStatuses }) {
         <div className="reports-subtabs">
           <button
             type="button"
-            className={`reports-subtab ${subTab === 'situacao' ? 'active' : ''}`}
-            onClick={() => setSubTab('situacao')}
+            className={`reports-subtab ${subTab === "situacao" ? "active" : ""}`}
+            onClick={() => setSubTab("situacao")}
           >
             Por Situação
           </button>
           <button
             type="button"
-            className={`reports-subtab ${subTab === 'subestacao' ? 'active' : ''}`}
-            onClick={() => setSubTab('subestacao')}
+            className={`reports-subtab ${subTab === "subestacao" ? "active" : ""}`}
+            onClick={() => setSubTab("subestacao")}
           >
             Por Subestação
           </button>
         </div>
 
-        {subTab === 'situacao' ? (
+        {subTab === "situacao" ? (
           <div className="reports-list">
             {stats.byStatus.map((item) => (
               <div key={item.name} className="report-bar-row">
@@ -162,7 +172,9 @@ export default function ReportsView({ relays, allStatuses }) {
         ) : (
           <div className="reports-list">
             {stats.bySubestacao.length === 0 ? (
-              <p className="reports-empty">Nenhuma subestação cadastrada ainda.</p>
+              <p className="reports-empty">
+                Nenhuma subestação cadastrada ainda.
+              </p>
             ) : (
               stats.bySubestacao.map((item) => (
                 <div key={item.name} className="report-bar-row">

@@ -1,4 +1,4 @@
-import { apiRequest } from '../services/api'
+import { apiRequest } from "../services/api";
 
 /**
  * Converte File/Blob ou dataURL em base64 (JPEG otimizado até 1600px)
@@ -7,7 +7,7 @@ import { apiRequest } from '../services/api'
 async function imagemParaBase64(imagem) {
   return new Promise((resolve, reject) => {
     const img = new Image();
-    img.crossOrigin = 'anonymous';
+    img.crossOrigin = "anonymous";
 
     let objectUrl = null;
     if (imagem instanceof File || imagem instanceof Blob) {
@@ -28,14 +28,14 @@ async function imagemParaBase64(imagem) {
           height = Math.round(height * ratio);
         }
 
-        const canvas = document.createElement('canvas');
+        const canvas = document.createElement("canvas");
         canvas.width = width;
         canvas.height = height;
 
-        const ctx = canvas.getContext('2d');
+        const ctx = canvas.getContext("2d");
         ctx.drawImage(img, 0, 0, width, height);
 
-        const dataUrl = canvas.toDataURL('image/jpeg', 0.88);
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.88);
         resolve(dataUrl);
       } catch (err) {
         reject(err);
@@ -46,7 +46,7 @@ async function imagemParaBase64(imagem) {
 
     img.onerror = () => {
       if (objectUrl) URL.revokeObjectURL(objectUrl);
-      reject(new Error('Não foi possível processar a imagem.'));
+      reject(new Error("Não foi possível processar a imagem."));
     };
   });
 }
@@ -58,21 +58,21 @@ export async function lerDadosDaPlaca(imagem, aoAtualizarProgresso) {
 
   if (aoAtualizarProgresso) aoAtualizarProgresso(50);
 
-  const dados = await apiRequest('/ler-placa', {
-    method: 'POST',
+  const dados = await apiRequest("/ler-placa", {
+    method: "POST",
     body: JSON.stringify({ imageBase64 }),
   });
 
   if (aoAtualizarProgresso) aoAtualizarProgresso(100);
 
   return {
-    subestacao: dados.subestacao || '',
-    bay: dados.bay || '',
-    numOp: dados.numOp || '',
-    equipamento: dados.equipamento || '',
-    marca: dados.marca || '',
-    tipo: dados.tipo || '',
-    modelo: dados.modelo || '',
-    numSerie: dados.numSerie || '',
+    subestacao: dados.subestacao || "",
+    bay: dados.bay || "",
+    numOp: dados.numOp || "",
+    equipamento: dados.equipamento || "",
+    marca: dados.marca || "",
+    tipo: dados.tipo || "",
+    modelo: dados.modelo || "",
+    numSerie: dados.numSerie || "",
   };
 }

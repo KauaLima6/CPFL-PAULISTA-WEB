@@ -1,52 +1,52 @@
-import { useState } from 'react';
-import { apiRequest } from '../services/api';
+import { useState } from "react";
+import { apiRequest } from "../services/api";
 
 export default function AuthScreen({ onLoginSuccess, onDemoLogin, showToast }) {
-  const [tab, setTab] = useState('login');
+  const [tab, setTab] = useState("login");
   const [loading, setLoading] = useState(false);
   const [showPass, setShowPass] = useState(false);
 
-  const [loginId, setLoginId] = useState('');
-  const [loginPass, setLoginPass] = useState('');
+  const [loginId, setLoginId] = useState("");
+  const [loginPass, setLoginPass] = useState("");
 
   const [regForm, setRegForm] = useState({
-    name: '',
-    mat: '',
-    base: '',
-    email: '',
-    pass: '',
+    name: "",
+    mat: "",
+    base: "",
+    email: "",
+    pass: "",
   });
 
   function switchTab(nextTab) {
     setTab(nextTab);
     setShowPass(false);
-    setLoginId('');
-    setLoginPass('');
-    setRegForm({ name: '', mat: '', base: '', email: '', pass: '' });
+    setLoginId("");
+    setLoginPass("");
+    setRegForm({ name: "", mat: "", base: "", email: "", pass: "" });
   }
 
   async function handleLogin(e) {
     e.preventDefault();
     if (!loginId.trim() || !loginPass) {
-      showToast('Informe seu usuário e sua senha.');
+      showToast("Informe seu usuário e sua senha.");
       return;
     }
 
     setLoading(true);
     try {
-      const data = await apiRequest('/auth/login', {
-        method: 'POST',
+      const data = await apiRequest("/auth/login", {
+        method: "POST",
         body: JSON.stringify({ id: loginId.trim(), pass: loginPass }),
       });
 
       onLoginSuccess({
-        mode: 'user',
+        mode: "user",
         token: data.token,
         user: data.user,
       });
       showToast(`Login efetuado: ${data.user.name}`);
     } catch (error) {
-      showToast('❌ ' + error.message);
+      showToast("❌ " + error.message);
     } finally {
       setLoading(false);
     }
@@ -56,8 +56,8 @@ export default function AuthScreen({ onLoginSuccess, onDemoLogin, showToast }) {
     e.preventDefault();
     setLoading(true);
     try {
-      const data = await apiRequest('/auth/register', {
-        method: 'POST',
+      const data = await apiRequest("/auth/register", {
+        method: "POST",
         body: JSON.stringify({
           name: regForm.name.trim(),
           mat: regForm.mat.trim(),
@@ -68,13 +68,13 @@ export default function AuthScreen({ onLoginSuccess, onDemoLogin, showToast }) {
       });
 
       onLoginSuccess({
-        mode: 'user',
+        mode: "user",
         token: data.token,
         user: data.user,
       });
       showToast(`Bem-vindo, ${data.user.name}! Acesso técnico liberado.`);
     } catch (error) {
-      showToast('❌ ' + error.message);
+      showToast("❌ " + error.message);
     } finally {
       setLoading(false);
     }
@@ -98,18 +98,24 @@ export default function AuthScreen({ onLoginSuccess, onDemoLogin, showToast }) {
 
           <h1 className="auth-panel-title">Acesso Técnico</h1>
           <p className="auth-panel-subtitle">
-            {tab === 'login'
-              ? 'Faça login para acessar o sistema'
-              : 'Preencha seus dados para liberar o acesso'}
+            {tab === "login"
+              ? "Faça login para acessar o sistema"
+              : "Preencha seus dados para liberar o acesso"}
           </p>
 
           <div className="auth-split-tabs">
             <button
               type="button"
-              className={`auth-split-tab ${tab === 'login' ? 'active' : ''}`}
-              onClick={() => switchTab('login')}
+              className={`auth-split-tab ${tab === "login" ? "active" : ""}`}
+              onClick={() => switchTab("login")}
             >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
                 <path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z" />
               </svg>
               <span>Entrar</span>
@@ -117,25 +123,54 @@ export default function AuthScreen({ onLoginSuccess, onDemoLogin, showToast }) {
 
             <button
               type="button"
-              className={`auth-split-tab ${tab === 'register' ? 'active' : ''}`}
-              onClick={() => switchTab('register')}
+              className={`auth-split-tab ${tab === "register" ? "active" : ""}`}
+              onClick={() => switchTab("register")}
             >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" strokeLinecap="round" strokeLinejoin="round" />
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                aria-hidden="true"
+              >
+                <path
+                  d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
               <span>Cadastrar Técnico</span>
             </button>
           </div>
 
-          {tab === 'login' ? (
-            <form onSubmit={handleLogin} autoComplete="off" className="auth-split-form">
+          {tab === "login" ? (
+            <form
+              onSubmit={handleLogin}
+              autoComplete="off"
+              className="auth-split-form"
+            >
               <div className="auth-field">
-                <label htmlFor="login-id">Matrícula ou E-mail Corporativo</label>
+                <label htmlFor="login-id">
+                  Matrícula ou E-mail Corporativo
+                </label>
                 <div className="auth-input-row">
                   <span className="auth-input-icon" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    >
                       <rect x="3" y="5" width="18" height="14" rx="2" />
-                      <path d="m3 7 9 6 9-6" strokeLinecap="round" strokeLinejoin="round" />
+                      <path
+                        d="m3 7 9 6 9-6"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
                     </svg>
                   </span>
                   <input
@@ -155,14 +190,21 @@ export default function AuthScreen({ onLoginSuccess, onDemoLogin, showToast }) {
                 <label htmlFor="login-pass">Senha</label>
                 <div className="auth-input-row">
                   <span className="auth-input-icon" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    >
                       <rect x="5" y="11" width="14" height="10" rx="2" />
                       <path d="M8 11V7a4 4 0 0 1 8 0v4" strokeLinecap="round" />
                     </svg>
                   </span>
                   <div className="auth-password-wrap">
                     <input
-                      type={showPass ? 'text' : 'password'}
+                      type={showPass ? "text" : "password"}
                       id="login-pass"
                       className="form-control"
                       placeholder="Digite sua senha"
@@ -175,16 +217,34 @@ export default function AuthScreen({ onLoginSuccess, onDemoLogin, showToast }) {
                       type="button"
                       className="auth-eye-btn"
                       onClick={() => setShowPass((prev) => !prev)}
-                      aria-label={showPass ? 'Ocultar senha' : 'Mostrar senha'}
+                      aria-label={showPass ? "Ocultar senha" : "Mostrar senha"}
                     >
                       {showPass ? (
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <svg
+                          width="18"
+                          height="18"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                        >
                           <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
                           <circle cx="12" cy="12" r="3" />
                         </svg>
                       ) : (
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                          <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A10.94 10.94 0 0 1 12 4c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" strokeLinecap="round" strokeLinejoin="round" />
+                        <svg
+                          width="18"
+                          height="18"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                        >
+                          <path
+                            d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A10.94 10.94 0 0 1 12 4c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
                           <path d="m1 1 22 22" strokeLinecap="round" />
                         </svg>
                       )}
@@ -193,19 +253,45 @@ export default function AuthScreen({ onLoginSuccess, onDemoLogin, showToast }) {
                 </div>
               </div>
 
-              <button type="submit" className="auth-submit-btn" disabled={loading}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-                  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" strokeLinecap="round" strokeLinejoin="round" />
+              <button
+                type="submit"
+                className="auth-submit-btn"
+                disabled={loading}
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </svg>
-                <span>{loading ? 'Entrando...' : 'Acessar Sistema'}</span>
+                <span>{loading ? "Entrando..." : "Acessar Sistema"}</span>
               </button>
 
               <div className="auth-or-divider">
                 <span>ou</span>
               </div>
 
-              <button type="button" className="auth-demo-btn" onClick={onDemoLogin}>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <button
+                type="button"
+                className="auth-demo-btn"
+                onClick={onDemoLogin}
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
                   <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
                 </svg>
                 <span>Acesso Rápido (Somente Visualização)</span>
@@ -221,7 +307,9 @@ export default function AuthScreen({ onLoginSuccess, onDemoLogin, showToast }) {
                   className="form-control"
                   placeholder="Ex: Carlos Eduardo Silva"
                   value={regForm.name}
-                  onChange={(e) => setRegForm({ ...regForm, name: e.target.value })}
+                  onChange={(e) =>
+                    setRegForm({ ...regForm, name: e.target.value })
+                  }
                   required
                 />
               </div>
@@ -235,7 +323,9 @@ export default function AuthScreen({ onLoginSuccess, onDemoLogin, showToast }) {
                     className="form-control"
                     placeholder="Ex: 109482"
                     value={regForm.mat}
-                    onChange={(e) => setRegForm({ ...regForm, mat: e.target.value })}
+                    onChange={(e) =>
+                      setRegForm({ ...regForm, mat: e.target.value })
+                    }
                     required
                   />
                 </div>
@@ -248,7 +338,9 @@ export default function AuthScreen({ onLoginSuccess, onDemoLogin, showToast }) {
                     className="form-control"
                     placeholder="Ex: Ribeirão Preto"
                     value={regForm.base}
-                    onChange={(e) => setRegForm({ ...regForm, base: e.target.value })}
+                    onChange={(e) =>
+                      setRegForm({ ...regForm, base: e.target.value })
+                    }
                     required
                   />
                 </div>
@@ -262,7 +354,9 @@ export default function AuthScreen({ onLoginSuccess, onDemoLogin, showToast }) {
                   className="form-control"
                   placeholder="nome@cpfl.com.br"
                   value={regForm.email}
-                  onChange={(e) => setRegForm({ ...regForm, email: e.target.value })}
+                  onChange={(e) =>
+                    setRegForm({ ...regForm, email: e.target.value })
+                  }
                   required
                 />
               </div>
@@ -276,13 +370,19 @@ export default function AuthScreen({ onLoginSuccess, onDemoLogin, showToast }) {
                   placeholder="Mínimo 4 caracteres"
                   minLength={4}
                   value={regForm.pass}
-                  onChange={(e) => setRegForm({ ...regForm, pass: e.target.value })}
+                  onChange={(e) =>
+                    setRegForm({ ...regForm, pass: e.target.value })
+                  }
                   required
                 />
               </div>
 
-              <button type="submit" className="auth-submit-btn" disabled={loading}>
-                {loading ? 'Criando conta...' : 'Criar Conta e Entrar'}
+              <button
+                type="submit"
+                className="auth-submit-btn"
+                disabled={loading}
+              >
+                {loading ? "Criando conta..." : "Criar Conta e Entrar"}
               </button>
             </form>
           )}
