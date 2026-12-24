@@ -138,7 +138,10 @@ export default function ViewModal({
           <div className="modal-body rm-modal-body">
             {/* GALERIA / CARROSSEL DE FOTOS */}
             <div className="rm-gallery-card">
-              <div className="rm-stage-wrapper">
+              <div
+                className="rm-stage-wrapper"
+                style={{ position: 'relative' }}
+              >
                 <div className="rm-stage">
                   <img
                     src={activePhoto}
@@ -184,6 +187,26 @@ export default function ViewModal({
                       onClick={handlePrev}
                       aria-label="Foto anterior"
                       title="Foto anterior"
+                      style={{
+                        position: 'absolute',
+                        top: '50%',
+                        bottom: 'auto',
+                        left: '12px',
+                        transform: 'translateY(-50%)',
+                        zIndex: 10,
+                        width: '38px',
+                        height: '38px',
+                        borderRadius: '50%',
+                        border: '1px solid rgba(255, 255, 255, 0.35)',
+                        background: 'rgba(15, 23, 42, 0.72)',
+                        color: '#FFFFFF',
+                        cursor: 'pointer',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        padding: 0,
+                        boxShadow: '0 4px 12px rgba(0, 0, 0, 0.3)',
+                      }}
                     >
                       <svg
                         width="20"
@@ -198,12 +221,33 @@ export default function ViewModal({
                         <polyline points="15 18 9 12 15 6" />
                       </svg>
                     </button>
+
                     <button
                       type="button"
                       className="rm-nav-btn rm-nav-next"
                       onClick={handleNext}
                       aria-label="Próxima foto"
                       title="Próxima foto"
+                      style={{
+                        position: 'absolute',
+                        top: '50%',
+                        bottom: 'auto',
+                        right: '16px',
+                        transform: 'translateY(-50%)',
+                        zIndex: 10,
+                        width: '38px',
+                        height: '38px',
+                        borderRadius: '50%',
+                        border: '1px solid rgba(255, 255, 255, 0.35)',
+                        background: 'rgba(15, 23, 42, 0.72)',
+                        color: '#FFFFFF',
+                        cursor: 'pointer',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        padding: 0,
+                        boxShadow: '0 4px 12px rgba(0, 0, 0, 0.3)',
+                      }}
                     >
                       <svg
                         width="20"
@@ -680,6 +724,12 @@ export default function ViewModal({
               onClick={handlePrev}
               aria-label="Foto anterior"
               title="Foto anterior"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: 0,
+              }}
             >
               <svg
                 width="24"
@@ -709,6 +759,12 @@ export default function ViewModal({
               onClick={handleNext}
               aria-label="Próxima foto"
               title="Próxima foto"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: 0,
+              }}
             >
               <svg
                 width="24"
