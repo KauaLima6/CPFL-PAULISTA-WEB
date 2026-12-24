@@ -1960,14 +1960,44 @@ body {
     flex: 1;
   }
 }
+/* ================= BOTÃO "REMOVER ESTA FOTO" (MAIS BONITO) ================= */
+
+.rm-btn-remove-current {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  background: rgba(220, 38, 38, 0.16);
+  color: #FCA5A5;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.rm-btn-remove-current:hover {
+  background: linear-gradient(135deg, #EF4444 0%, #B91C1C 100%);
+  border-color: #FCA5A5;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(220, 38, 38, 0.35);
+}
+
+.rm-btn-remove-current:active {
+  transform: translateY(0);
+}
+
 /* ================= ALERTA / CONFIRMAÇÃO ESTILIZADO ================= */
 
 .rm-confirm-backdrop {
   position: fixed;
   inset: 0;
   z-index: 10050;
-  background: rgba(15, 23, 42, 0.6);
-  backdrop-filter: blur(3px);
+  background: rgba(0, 21, 56, 0.62);
+  backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1975,62 +2005,98 @@ body {
 }
 
 .rm-confirm-box {
+  position: relative;
+  overflow: hidden;
   background: #FFFFFF;
   width: 100%;
-  max-width: 390px;
-  border-radius: 16px;
-  padding: 24px 22px 20px;
+  max-width: 410px;
+  border-radius: 18px;
+  padding: 26px 24px 22px;
   text-align: center;
-  box-shadow: 0 24px 48px rgba(0, 29, 74, 0.28);
+  box-shadow: 0 28px 60px rgba(0, 29, 74, 0.32);
   border: 1px solid #E2E8F0;
-  animation: rm-confirm-pop 0.18s ease-out;
+  animation: rm-confirm-pop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rm-confirm-top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #DC2626 0%, #F97316 100%);
 }
 
 @keyframes rm-confirm-pop {
   from {
     opacity: 0;
-    transform: scale(0.92);
+    transform: translateY(10px) scale(0.94);
   }
   to {
     opacity: 1;
-    transform: scale(1);
+    transform: translateY(0) scale(1);
   }
 }
 
-.rm-confirm-icon {
-  width: 54px;
-  height: 54px;
+.rm-confirm-icon-ring {
+  width: 68px;
+  height: 68px;
   margin: 0 auto 14px;
   border-radius: 50%;
-  background: #FEE2E2;
-  color: #DC2626;
+  background: #FEF2F2;
+  border: 1px solid #FEE2E2;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
+.rm-confirm-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%);
+  color: #DC2626;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
 .rm-confirm-title {
-  font-size: 1.12rem;
+  font-size: 1.15rem;
   font-weight: 800;
   color: var(--cpfl-blue);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
+  letter-spacing: -0.2px;
+}
+
+.rm-confirm-chip {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  color: #0F294A;
+  font-size: 0.78rem;
+  font-weight: 700;
 }
 
 .rm-confirm-text {
   font-size: 0.88rem;
   color: #475569;
-  line-height: 1.45;
-  margin-bottom: 20px;
+  line-height: 1.5;
+  margin-bottom: 22px;
 }
 
 .rm-confirm-actions {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1.2fr;
   gap: 10px;
 }
 
 .rm-confirm-btn-cancel {
-  padding: 10px 14px;
+  padding: 11px 16px;
   border-radius: 10px;
   border: 1.5px solid #CBD5E1;
   background: #FFFFFF;
@@ -2038,25 +2104,30 @@ body {
   font-size: 0.88rem;
   font-weight: 700;
   cursor: pointer;
-  transition: background 0.15s;
+  transition: all 0.16s ease;
 }
 
 .rm-confirm-btn-cancel:hover {
   background: #F1F5F9;
+  color: #0F294A;
+  border-color: #94A3B8;
 }
 
 .rm-confirm-btn-danger {
-  padding: 10px 14px;
+  padding: 11px 16px;
   border-radius: 10px;
   border: none;
-  background: #DC2626;
+  background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
   color: #FFFFFF;
   font-size: 0.88rem;
   font-weight: 700;
   cursor: pointer;
-  transition: background 0.15s;
+  box-shadow: 0 6px 14px rgba(220, 38, 38, 0.25);
+  transition: all 0.16s ease;
 }
 
 .rm-confirm-btn-danger:hover {
-  background: #B91C1C;
+  background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(220, 38, 38, 0.35);
 }
