@@ -2393,3 +2393,40 @@ body {
     display: none;
   }
 }
+
+/* Impede o flexbox de espremer a área da foto e cortar as setas */
+.rm-gallery-card,
+.rm-below-photo-bar,
+.rm-info-card {
+  flex-shrink: 0;
+}
+
+.rm-gallery-card {
+  position: relative;
+}
+
+.rm-stage-wrapper {
+  position: relative;
+  height: 240px;
+}
+
+.rm-stage {
+  height: 100%;
+  overflow: auto;
+}
+
+.rm-nav-btn {
+  position: absolute !important;
+  top: 50% !important;
+  bottom: auto !important;
+  transform: translateY(-50%) !important;
+  z-index: 10;
+}
+
+.rm-nav-prev {
+  left: 12px;
+}
+
+.rm-nav-next {
+  right: 16px;
+}

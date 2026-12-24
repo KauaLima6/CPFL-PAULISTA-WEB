@@ -29,18 +29,19 @@ export default function ViewModal({
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
   useEffect(() => {
-    setSelectedIdx(0);
-    setLightboxOpen(false);
-  }, [relay]);
-
-  useEffect(() => {
-    if (!lightboxOpen) return;
+    if (!relay) return;
     function onKeyDown(e) {
-      if (e.key === 'Escape') setLightboxOpen(false);
+      if (e.key === 'Escape') {
+        if (lightboxOpen) {
+          setLightboxOpen(false);
+        } else {
+          onClose();
+        }
+      }
     }
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [lightboxOpen]);
+  }, [relay, lightboxOpen, onClose]);
 
   if (!relay) return null;
 
@@ -667,14 +668,6 @@ export default function ViewModal({
                   <span>Fotos</span>
                 </button>
               )}
-
-              <button
-                type="button"
-                className="btn-cancel rm-btn-cancel"
-                onClick={onClose}
-              >
-                ✕ Fechar
-              </button>
 
               {canEdit && (
                 <button
