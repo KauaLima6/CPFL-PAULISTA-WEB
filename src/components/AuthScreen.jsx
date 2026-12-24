@@ -86,7 +86,7 @@ export default function AuthScreen({ onLoginSuccess, onDemoLogin, showToast }) {
         {/* Lado esquerdo: imagem com logo e frases institucionais */}
         <div className="auth-side-visual">
           <img
-            src="/img/modal.jpg"
+            src="/img/modal.jpeg"
             alt="CPFL Paulista - Juntos por uma energia mais segura e um futuro ainda melhor"
             className="auth-side-img"
           />
