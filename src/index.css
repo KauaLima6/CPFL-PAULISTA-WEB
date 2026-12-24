@@ -1324,37 +1324,42 @@ body {
   background: rgba(15, 23, 42, 0.95);
 }
 
+/* Barra de miniaturas no padrão claro do RelayModal */
 .rm-thumbs-bar {
-  background: #081321;
-  padding: 10px 12px;
+  background: #FFFFFF;
+  border-top: 1px solid #DCE5F0;
+  padding: 12px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
 .rm-thumbs-list {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   overflow-x: auto;
 }
 
 .rm-thumb-btn {
-  width: 72px;
-  height: 46px;
-  border-radius: 8px;
+  position: relative;
+  width: 96px;
+  height: 68px;
+  border-radius: 10px;
   overflow: hidden;
-  border: 3.5px solid transparent;
+  border: 2px solid #CBD5E1;
   padding: 0;
   background: #0F172A;
   cursor: pointer;
   flex-shrink: 0;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .rm-thumb-btn.active {
-  border-color: #38BDF8;
+  border-color: #2563EB;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
 }
 
 .rm-thumb-btn img {
@@ -1364,53 +1369,77 @@ body {
   display: block;
 }
 
-.rm-thumb-add {
-  width: 46px;
-  height: 46px;
-  border-radius: 8px;
-  border: 1.5px dashed #475569;
-  color: #CBD5E1;
-  font-size: 1.4rem;
-  font-weight: 700;
+.rm-thumb-check {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #2563EB;
+  color: #FFFFFF;
+  font-size: 0.65rem;
+  font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.rm-thumb-add {
+  width: 108px;
+  height: 68px;
+  border-radius: 10px;
+  border: 1.5px dashed #93B4E8;
+  background: #F8FAFC;
+  color: var(--cpfl-blue);
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.25;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 2px;
   cursor: pointer;
-  background: transparent;
+  transition: all 0.15s ease;
   flex-shrink: 0;
 }
 
 .rm-thumb-add:hover {
-  border-color: #38BDF8;
-  color: #FFFFFF;
+  background: #EBF2FC;
+  border-color: #2563EB;
+  color: var(--cpfl-blue);
 }
 
-.rm-photo-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
+.rm-thumb-add-plus {
+  font-size: 1.15rem;
+  line-height: 1;
 }
 
-
+/* Botão de remover adaptado para o fundo claro */
 .rm-btn-remove-current {
-  padding: 7px 12px;
-  border-radius: 8px;
-  border: none;
-  background: #B91C1C;
-  color: #FFFFFF;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #FECACA;
+  background: #FEF2F2;
+  color: #DC2626;
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  transition: all 0.2s ease;
 }
 
 .rm-btn-remove-current:hover {
-  background: #991B1B;
+  background: linear-gradient(135deg, #EF4444 0%, #B91C1C 100%);
+  border-color: #DC2626;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(220, 38, 38, 0.28);
 }
-
 .rm-dots {
   display: flex;
   justify-content: center;

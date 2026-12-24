@@ -207,18 +207,20 @@ export default function ViewModal({
               {/* MINIATURAS + AÇÕES */}
               <div className="rm-thumbs-bar">
                 <div className="rm-thumbs-list">
-                  {fotos.map((src, idx) => (
-                    <button
-                      key={idx}
-                      type="button"
-                      className={`rm-thumb-btn ${
-                        idx === safeIdx ? 'active' : ''
-                      }`}
-                      onClick={() => setSelectedIdx(idx)}
-                    >
-                      <img src={src} alt={`Miniatura ${idx + 1}`} />
-                    </button>
-                  ))}
+                  {fotos.map((src, idx) => {
+                    const isActive = idx === safeIdx;
+                    return (
+                      <button
+                        key={idx}
+                        type="button"
+                        className={`rm-thumb-btn ${isActive ? 'active' : ''}`}
+                        onClick={() => setSelectedIdx(idx)}
+                      >
+                        <img src={src} alt={`Miniatura ${idx + 1}`} />
+                        {isActive && <span className="rm-thumb-check">✓</span>}
+                      </button>
+                    );
+                  })}
 
                   {canEdit && (
                     <button
@@ -227,7 +229,8 @@ export default function ViewModal({
                       title="Adicionar mais fotos"
                       onClick={() => onAddMorePhotos(relay)}
                     >
-                      +
+                      <span className="rm-thumb-add-plus">+</span>
+                      <span>Adicionar mais fotos</span>
                     </button>
                   )}
                 </div>
