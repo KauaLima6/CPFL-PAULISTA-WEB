@@ -956,7 +956,7 @@ export default function App() {
                   }
                 : brand.type === "ge"
                   ? {
-                      color: "#310031",
+                      color: "#6D28D9",
                       fontFamily: "'Segoe UI', Arial, Helvetica, sans-serif",
                       fontSize: "0.95rem",
                       fontWeight: 800,

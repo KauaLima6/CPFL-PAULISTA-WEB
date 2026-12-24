@@ -5880,7 +5880,7 @@ body {
 /* Cores da onda de acordo com a marca */
 .relay-bottom-strip.wave-default .relay-bottom-wave,
 .relay-bottom-strip.wave-sel .relay-bottom-wave {
-  fill: #0077E6; /* Azul SEL / padrão */
+  fill: rgba(0, 119, 230, 0.22);/* Azul SEL / padrão */
 }
 
 .relay-bottom-strip.wave-abb .relay-bottom-wave {
@@ -5899,5 +5899,5 @@ body {
   fill: rgba(15, 23, 42, 0.16); /* Cinza/preto suave GE */
 }
 .relay-bottom-strip.wave-ge .relay-bottom-wave {
-  fill: #310031; 
+  fill: rgba(124, 58, 237, 0.22); 
 }
