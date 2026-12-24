@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react';
-import { createPlaceholderRelayImage } from '../utils/helpers';
+import {
+  createPlaceholderRelayImage,
+  formatarDataBrasilia,
+} from '../utils/helpers';
 
 function getStatusBadgeStyle(status = '') {
   const s = status.toLowerCase();
@@ -510,10 +513,12 @@ export default function ViewModal({
                     <>
                       ✏️ Editado por{' '}
                       <strong>{relay.editedBy || 'Equipe CPFL'}</strong>
-                      {relay.editedAt ? ` • ${relay.editedAt}` : ''}
+                      {relay.editedAt
+                        ? ` • ${formatarDataBrasilia(relay.editedAt)}`
+                        : ''}
                     </>
                   ) : (
-                    <>🕒 {relay.updatedAt}</>
+                    <>🕒 {formatarDataBrasilia(relay.updatedAt)}</>
                   )}
                 </span>
               </div>

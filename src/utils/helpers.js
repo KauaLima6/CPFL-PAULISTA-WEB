@@ -171,3 +171,39 @@ export function exportRelaysToExcel(relays) {
   const dateStr = new Date().toISOString().slice(0, 10);
   XLSX.writeFile(workbook, `CPFL_Reles_Protecao_${dateStr}.xlsx`);
 }
+export function getAgoraBrasilia() {
+  return new Date().toLocaleString('pt-BR', {
+    timeZone: 'America/Sao_Paulo',
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  });
+}
+
+export function formatarDataBrasilia(valor) {
+  if (!valor) return '—';
+
+  // Se já vier no formato "22/12/2026, 23:15" ou "22/12/2026 23:15", devolve limpo
+  if (typeof valor === 'string' && /^\d{2}\/\d{2}\/\d{4}[,\s]+\d{2}:\d{2}/.test(valor)) {
+    return valor.replace(',', ' às');
+  }
+
+  const data = new Date(valor);
+  if (Number.isNaN(data.getTime())) return String(valor);
+
+  const partes = new Intl.DateTimeFormat('pt-BR', {
+    timeZone: 'America/Sao_Paulo',
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).formatToParts(data);
+
+  const p = Object.fromEntries(partes.map((item) => [item.type, item.value]));
+  return `${p.day}/${p.month}/${p.year} às ${p.hour}:${p.minute}`;
+}

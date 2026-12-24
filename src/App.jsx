@@ -14,6 +14,8 @@ import {
   createPlaceholderRelayImage,
   detectBrandBadge,
   exportRelaysToExcel,
+  formatarDataBrasilia,
+  getAgoraBrasilia,
   getStatusClass,
   resizeImageFile,
   resizeMultipleImageFiles,
@@ -271,13 +273,7 @@ export default function App() {
 
   async function handleSaveRelay(formData, id) {
     try {
-      const agora = new Date().toLocaleString('pt-BR', {
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-      });
+      const agora = getAgoraBrasilia();
 
       const nomeUsuario =
         session?.user?.name ||
@@ -295,6 +291,8 @@ export default function App() {
             }
           : {
               createdBy: nomeUsuario,
+              editedBy: null,
+              editedAt: null,
             }),
       };
 
@@ -682,10 +680,12 @@ export default function App() {
                             {r.editedBy || r.editedAt ? (
                               <>
                                 ✏️ Editado por {r.editedBy || 'Equipe CPFL'}
-                                {r.editedAt ? ` • ${r.editedAt}` : ''}
+                                {r.editedAt
+                                  ? ` • ${formatarDataBrasilia(r.editedAt)}`
+                                  : ''}
                               </>
                             ) : (
-                              <>🕒 {r.updatedAt}</>
+                              <>🕒 {formatarDataBrasilia(r.updatedAt)}</>
                             )}
                           </span>
                         </div>
