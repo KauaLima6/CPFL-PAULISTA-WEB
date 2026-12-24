@@ -3,7 +3,7 @@ import AuthScreen from './components/AuthScreen';
 import Header from './components/Header';
 import RelayModal from './components/RelayModal';
 import ViewModal from './components/ViewModal';
-import footer from './components/footer';
+import Footer from './components/Footer';
 
 import {
   apiRequest,
