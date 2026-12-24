@@ -27,6 +27,50 @@ const READABLE_FIELDS = [
   'numSerie',
 ];
 
+const MAX_PHOTOS = 5;
+
+function StatusChipIcon({ status = '' }) {
+  const s = status.toLowerCase();
+  if (s.includes('estoque')) {
+    return (
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+        <polyline points="20 6 9 17 4 12" />
+      </svg>
+    );
+  }
+  if (s.includes('operação') || s.includes('operacao')) {
+    return (
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="12" r="3" />
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+      </svg>
+    );
+  }
+  if (s.includes('comissionamento')) {
+    return (
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+        <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+      </svg>
+    );
+  }
+  if (s.includes('manutenção') || s.includes('manutencao')) {
+    return (
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+      </svg>
+    );
+  }
+  return (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <polyline points="17 1 21 5 17 9" />
+      <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+      <polyline points="7 23 3 19 7 15" />
+      <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+    </svg>
+  );
+}
+
 export default function RelayModal({
   isOpen,
   relay,
@@ -40,17 +84,51 @@ export default function RelayModal({
   const [saving, setSaving] = useState(false);
   const [lendoPlaca, setLendoPlaca] = useState(false);
   const [ocrProgresso, setOcrProgresso] = useState(0);
+  const [selectedPhotoIdx, setSelectedPhotoIdx] = useState(0);
   const subestacaoInputRef = useRef(null);
   const initialPhotoReadRef = useRef(null);
+  const ocrTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (ocrTimerRef.current) clearInterval(ocrTimerRef.current);
+    };
+  }, []);
 
   async function analisarPlaca(imagem) {
     if (!imagem || lendoPlaca) return;
 
+    if (ocrTimerRef.current) clearInterval(ocrTimerRef.current);
+
     setLendoPlaca(true);
     setOcrProgresso(0);
 
+    let progressoAtual = 0;
+
+    // Avança de forma rápida e contínua de 0% até 95% sem travar no 50%
+    ocrTimerRef.current = setInterval(() => {
+      progressoAtual = Math.min(95, progressoAtual + (progressoAtual < 60 ? 7 : 3));
+      setOcrProgresso(progressoAtual);
+    }, 90);
+
+    const atualizarProgressoReal = (valor) => {
+      const numero = Math.round(Number(valor) || 0);
+      if (numero > progressoAtual) {
+        progressoAtual = Math.min(95, numero);
+        setOcrProgresso(progressoAtual);
+      }
+    };
+
     try {
-      const dados = await lerDadosDaPlaca(imagem, setOcrProgresso);
+      const dados = await lerDadosDaPlaca(imagem, atualizarProgressoReal);
+
+      if (ocrTimerRef.current) {
+        clearInterval(ocrTimerRef.current);
+        ocrTimerRef.current = null;
+      }
+
+      setOcrProgresso(100);
+      await new Promise((resolve) => setTimeout(resolve, 180));
 
       const encontrouDados = READABLE_FIELDS.some((campo) =>
         Boolean(String(dados?.[campo] || '').trim())
@@ -77,6 +155,10 @@ export default function RelayModal({
       console.error('Erro ao ler a placa:', err);
       showToast('❌ ' + (err?.message || 'Falha ao ler foto.'));
     } finally {
+      if (ocrTimerRef.current) {
+        clearInterval(ocrTimerRef.current);
+        ocrTimerRef.current = null;
+      }
       setLendoPlaca(false);
       setOcrProgresso(0);
     }
@@ -87,6 +169,8 @@ export default function RelayModal({
       initialPhotoReadRef.current = null;
       return;
     }
+
+    setSelectedPhotoIdx(0);
 
     if (relay) {
       setForm({
@@ -121,6 +205,9 @@ export default function RelayModal({
 
   if (!isOpen) return null;
 
+  const safePhotoIdx =
+    selectedPhotoIdx >= form.fotos.length ? 0 : selectedPhotoIdx;
+
   async function handleAddPhotos(e) {
     const files = e.target.files;
     if (!files || files.length === 0) return;
@@ -128,16 +215,31 @@ export default function RelayModal({
     const firstFile = files[0];
 
     try {
+      const remaining = MAX_PHOTOS - form.fotos.length;
+      if (remaining <= 0) {
+        showToast(`Limite máximo de ${MAX_PHOTOS} fotos atingido.`);
+        return;
+      }
+
       const novasFotos = await resizeMultipleImageFiles(files);
       if (novasFotos.length === 0) {
         showToast('Selecione apenas arquivos de imagem.');
         return;
       }
 
-      setForm((prev) => ({
-        ...prev,
-        fotos: [...prev.fotos, ...novasFotos],
-      }));
+      const fotosLimitadas = novasFotos.slice(0, remaining);
+      if (novasFotos.length > remaining) {
+        showToast(`Apenas ${remaining} foto(s) adicionada(s) (máximo ${MAX_PHOTOS}).`);
+      }
+
+      setForm((prev) => {
+        const updated = [...prev.fotos, ...fotosLimitadas];
+        setSelectedPhotoIdx(updated.length - 1);
+        return {
+          ...prev,
+          fotos: updated,
+        };
+      });
 
       if (firstFile && firstFile.type.startsWith('image/')) {
         analisarPlaca(firstFile);
@@ -150,10 +252,19 @@ export default function RelayModal({
   }
 
   function handleRemovePhoto(indexToRemove) {
-    setForm((prev) => ({
-      ...prev,
-      fotos: prev.fotos.filter((_, idx) => idx !== indexToRemove),
-    }));
+    setForm((prev) => {
+      const nextFotos = prev.fotos.filter((_, idx) => idx !== indexToRemove);
+      setSelectedPhotoIdx((curr) => {
+        if (nextFotos.length === 0) return 0;
+        if (indexToRemove < curr) return curr - 1;
+        if (curr >= nextFotos.length) return nextFotos.length - 1;
+        return curr;
+      });
+      return {
+        ...prev,
+        fotos: nextFotos,
+      };
+    });
     showToast('Foto removida.');
   }
 
@@ -162,6 +273,7 @@ export default function RelayModal({
       ...prev,
       fotos: [],
     }));
+    setSelectedPhotoIdx(0);
     showToast('Todas as fotos foram removidas.');
   }
 
@@ -191,308 +303,499 @@ export default function RelayModal({
           if (e.target === e.currentTarget && !lendoPlaca) onClose();
         }}
       >
-        <div className="modal-box">
-          <div className="modal-header">
-            <h3>
-              {relay
-                ? `Editar Equipamento — ${relay.subestacao}`
-                : 'Cadastrar Equipamento'}
-            </h3>
+        <div className="modal-box cm-modal-box">
+          {/* CABEÇALHO */}
+          <div className="cm-modal-header">
+            <div className="cm-header-left">
+              <div className="cm-header-icon">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                  <line x1="8" y1="21" x2="16" y2="21" />
+                  <line x1="12" y1="17" x2="12" y2="21" />
+                </svg>
+              </div>
+              <div className="cm-header-titles">
+                <h3>
+                  {relay
+                    ? `Editar Equipamento — ${relay.subestacao}`
+                    : 'Cadastrar Equipamento'}
+                </h3>
+                <span>Preencha os dados do equipamento para continuar</span>
+              </div>
+            </div>
+
             <button
               type="button"
               className="btn-close-modal"
               onClick={onClose}
               disabled={lendoPlaca}
+              aria-label="Fechar"
             >
               ✕
             </button>
           </div>
 
           <form onSubmit={handleSubmit}>
-            <div className="modal-body">
-              {/* 1. SUBESTAÇÃO (Único obrigatório) */}
-              <div className="form-group">
-                <label htmlFor="relay-subestacao">Subestação *</label>
-                <input
-                  ref={subestacaoInputRef}
-                  type="text"
-                  id="relay-subestacao"
-                  list="obras-datalist"
-                  className="form-control"
-                  placeholder="Digite o nome da Subestação (Ex: SE VIRADOURO)"
-                  value={form.subestacao}
-                  onChange={(e) =>
-                    setForm({ ...form, subestacao: e.target.value })
-                  }
-                  disabled={lendoPlaca}
-                  required
-                />
+            <div className="cm-modal-body">
+              {/* 1. SUBESTAÇÃO */}
+              <div>
+                <label htmlFor="relay-subestacao" className="cm-section-label">
+                  Subestação *
+                </label>
+
+                <div className="cm-input-wrap">
+                  <span className="cm-input-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <circle cx="11" cy="11" r="8" />
+                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                  </span>
+                  <input
+                    ref={subestacaoInputRef}
+                    type="text"
+                    id="relay-subestacao"
+                    list="obras-datalist"
+                    className="form-control"
+                    placeholder="Digite o nome da Subestação (Ex: SE VIRADOURO)"
+                    value={form.subestacao}
+                    onChange={(e) =>
+                      setForm({ ...form, subestacao: e.target.value })
+                    }
+                    disabled={lendoPlaca}
+                    required
+                  />
+                  <span className="cm-input-chevron">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </span>
+                </div>
+
                 <datalist id="obras-datalist">
                   {obras.map((obra) => (
                     <option key={obra} value={obra} />
                   ))}
                 </datalist>
 
-                <div className="quick-obras">
-                  {obras.slice(0, 6).map((obra) => (
-                    <button
-                      key={obra}
-                      type="button"
-                      className="chip-obra"
-                      disabled={lendoPlaca}
-                      onClick={() => setForm({ ...form, subestacao: obra })}
-                    >
-                      {obra}
-                    </button>
-                  ))}
+                <div className="cm-chips-row">
+                  {obras.slice(0, 6).map((obra) => {
+                    const isActive =
+                      form.subestacao.trim().toLowerCase() ===
+                      obra.trim().toLowerCase();
+                    return (
+                      <button
+                        key={obra}
+                        type="button"
+                        className={`cm-chip ${isActive ? 'active' : ''}`}
+                        disabled={lendoPlaca}
+                        onClick={() => setForm({ ...form, subestacao: obra })}
+                      >
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                        </svg>
+                        <span>{obra}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
-              {/* SITUAÇÃO / ESTOQUE */}
-              <div className="form-group">
-                <label htmlFor="relay-status">Situação / Status</label>
-                <input
-                  type="text"
-                  id="relay-status"
-                  list="status-datalist"
-                  className="form-control"
-                  placeholder="Ex: Em Estoque, Em Operação, Em Manutenção..."
-                  value={form.status}
-                  onChange={(e) => setForm({ ...form, status: e.target.value })}
-                  disabled={lendoPlaca}
-                />
+              {/* 2. SITUAÇÃO / STATUS */}
+              <div>
+                <label htmlFor="relay-status" className="cm-section-label">
+                  Situação / Status
+                </label>
+
+                <div className="cm-input-wrap">
+                  <span className="cm-input-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <line x1="18" y1="20" x2="18" y2="10" />
+                      <line x1="12" y1="20" x2="12" y2="4" />
+                      <line x1="6" y1="20" x2="6" y2="14" />
+                    </svg>
+                  </span>
+                  <input
+                    type="text"
+                    id="relay-status"
+                    list="status-datalist"
+                    className="form-control"
+                    placeholder="Ex: Em Estoque, Em Operação, Em Manutenção..."
+                    value={form.status}
+                    onChange={(e) =>
+                      setForm({ ...form, status: e.target.value })
+                    }
+                    disabled={lendoPlaca}
+                  />
+                  <span className="cm-input-chevron">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </span>
+                </div>
+
                 <datalist id="status-datalist">
                   {STATUS_OPTIONS.map((st) => (
                     <option key={st} value={st} />
                   ))}
                 </datalist>
 
-                <div className="quick-obras">
-                  {STATUS_OPTIONS.map((st) => (
-                    <button
-                      key={st}
-                      type="button"
-                      className="chip-obra"
+                <div className="cm-chips-row">
+                  {STATUS_OPTIONS.map((st) => {
+                    const isActive =
+                      form.status.trim().toLowerCase() ===
+                      st.trim().toLowerCase();
+                    return (
+                      <button
+                        key={st}
+                        type="button"
+                        className={`cm-chip ${isActive ? 'active' : ''}`}
+                        disabled={lendoPlaca}
+                        onClick={() => setForm({ ...form, status: st })}
+                      >
+                        <StatusChipIcon status={st} />
+                        <span>{st}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* 3. GRADE DE CAMPOS */}
+              <div className="cm-fields-grid">
+                {/* BAY */}
+                <div className="cm-field-row">
+                  <span className="cm-field-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                      <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                      <polyline points="2 17 12 22 22 17" />
+                      <polyline points="2 12 12 17 22 12" />
+                    </svg>
+                  </span>
+                  <div className="cm-field-body">
+                    <label htmlFor="relay-bay">Bay</label>
+                    <input
+                      type="text"
+                      id="relay-bay"
+                      className="form-control"
+                      placeholder="Ex: Alimentador 03 / +P02"
+                      value={form.bay}
+                      onChange={(e) =>
+                        setForm({ ...form, bay: e.target.value })
+                      }
                       disabled={lendoPlaca}
-                      onClick={() => setForm({ ...form, status: st })}
-                    >
-                      {st}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* BAY e Nº OP. */}
-              <div className="form-grid-2">
-                <div className="form-group">
-                  <label htmlFor="relay-bay">Bay</label>
-                  <input
-                    type="text"
-                    id="relay-bay"
-                    className="form-control"
-                    placeholder="Ex: Alimentador 03 / +P02"
-                    value={form.bay}
-                    onChange={(e) => setForm({ ...form, bay: e.target.value })}
-                    disabled={lendoPlaca}
-                  />
+                    />
+                  </div>
                 </div>
 
-                <div className="form-group">
-                  <label htmlFor="relay-numop">Nº Op.</label>
-                  <input
-                    type="text"
-                    id="relay-numop"
-                    className="form-control"
-                    placeholder="Ex: 52-01 / 87T-01"
-                    value={form.numOp}
-                    onChange={(e) =>
-                      setForm({ ...form, numOp: e.target.value })
-                    }
-                    disabled={lendoPlaca}
-                  />
-                </div>
-              </div>
-
-              {/* EQUIPAMENTO e MARCA */}
-              <div className="form-grid-2">
-                <div className="form-group">
-                  <label htmlFor="relay-equipamento">Equipamento</label>
-                  <input
-                    type="text"
-                    id="relay-equipamento"
-                    className="form-control"
-                    placeholder="Ex: Relé de Proteção / Disjuntor"
-                    value={form.equipamento}
-                    onChange={(e) =>
-                      setForm({ ...form, equipamento: e.target.value })
-                    }
-                    disabled={lendoPlaca}
-                  />
+                {/* Nº OP. */}
+                <div className="cm-field-row">
+                  <span className="cm-field-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                      <line x1="4" y1="9" x2="20" y2="9" />
+                      <line x1="4" y1="15" x2="20" y2="15" />
+                      <line x1="10" y1="3" x2="8" y2="21" />
+                      <line x1="16" y1="3" x2="14" y2="21" />
+                    </svg>
+                  </span>
+                  <div className="cm-field-body">
+                    <label htmlFor="relay-numop">Nº Op.</label>
+                    <input
+                      type="text"
+                      id="relay-numop"
+                      className="form-control"
+                      placeholder="Ex: 52-01 / 87T-01"
+                      value={form.numOp}
+                      onChange={(e) =>
+                        setForm({ ...form, numOp: e.target.value })
+                      }
+                      disabled={lendoPlaca}
+                    />
+                  </div>
                 </div>
 
-                <div className="form-group">
-                  <label htmlFor="relay-marca">Marca</label>
-                  <input
-                    type="text"
-                    id="relay-marca"
-                    className="form-control"
-                    placeholder="Ex: SEL, ABB, Siemens, GE"
-                    value={form.marca}
-                    onChange={(e) =>
-                      setForm({ ...form, marca: e.target.value })
-                    }
-                    disabled={lendoPlaca}
-                  />
-                </div>
-              </div>
-
-              {/* TIPO e MODELO */}
-              <div className="form-grid-2">
-                <div className="form-group">
-                  <label htmlFor="relay-tipo">Tipo</label>
-                  <input
-                    type="text"
-                    id="relay-tipo"
-                    className="form-control"
-                    placeholder="Ex: Sobrecorrente / Diferencial"
-                    value={form.tipo}
-                    onChange={(e) => setForm({ ...form, tipo: e.target.value })}
-                    disabled={lendoPlaca}
-                  />
+                {/* EQUIPAMENTO */}
+                <div className="cm-field-row">
+                  <span className="cm-field-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                      <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                      <line x1="12" y1="22.08" x2="12" y2="12" />
+                    </svg>
+                  </span>
+                  <div className="cm-field-body">
+                    <label htmlFor="relay-equipamento">Equipamento</label>
+                    <input
+                      type="text"
+                      id="relay-equipamento"
+                      className="form-control"
+                      placeholder="Ex: Relé de Proteção"
+                      value={form.equipamento}
+                      onChange={(e) =>
+                        setForm({ ...form, equipamento: e.target.value })
+                      }
+                      disabled={lendoPlaca}
+                    />
+                  </div>
                 </div>
 
-                <div className="form-group">
-                  <label htmlFor="relay-modelo">Modelo</label>
-                  <input
-                    type="text"
-                    id="relay-modelo"
-                    className="form-control"
-                    placeholder="Ex: SEL-751 / REF615"
-                    value={form.modelo}
-                    onChange={(e) =>
-                      setForm({ ...form, modelo: e.target.value })
-                    }
-                    disabled={lendoPlaca}
-                  />
+                {/* MARCA */}
+                <div className="cm-field-row">
+                  <span className="cm-field-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+                      <line x1="7" y1="7" x2="7.01" y2="7" />
+                    </svg>
+                  </span>
+                  <div className="cm-field-body">
+                    <label htmlFor="relay-marca">Marca</label>
+                    <input
+                      type="text"
+                      id="relay-marca"
+                      className="form-control"
+                      placeholder="Ex: SEL, ABB, Siemens, GE"
+                      value={form.marca}
+                      onChange={(e) =>
+                        setForm({ ...form, marca: e.target.value })
+                      }
+                      disabled={lendoPlaca}
+                    />
+                  </div>
                 </div>
-              </div>
 
-              {/* Nº SÉRIE */}
-              <div className="form-group">
-                <label htmlFor="relay-numserie">Nº série</label>
-                <input
-                  type="text"
-                  id="relay-numserie"
-                  className="form-control"
-                  placeholder="Ex: 1182940021"
-                  value={form.numSerie}
-                  onChange={(e) =>
-                    setForm({ ...form, numSerie: e.target.value })
-                  }
-                  disabled={lendoPlaca}
-                />
+                {/* TIPO */}
+                <div className="cm-field-row">
+                  <span className="cm-field-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                      <polyline points="9 12 11 14 15 10" />
+                    </svg>
+                  </span>
+                  <div className="cm-field-body">
+                    <label htmlFor="relay-tipo">Tipo</label>
+                    <input
+                      type="text"
+                      id="relay-tipo"
+                      className="form-control"
+                      placeholder="Ex: Proteção / Sobrecorrente"
+                      value={form.tipo}
+                      onChange={(e) =>
+                        setForm({ ...form, tipo: e.target.value })
+                      }
+                      disabled={lendoPlaca}
+                    />
+                  </div>
+                </div>
+
+                {/* MODELO */}
+                <div className="cm-field-row">
+                  <span className="cm-field-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                      <line x1="12" y1="22.08" x2="12" y2="12" />
+                    </svg>
+                  </span>
+                  <div className="cm-field-body">
+                    <label htmlFor="relay-modelo">Modelo</label>
+                    <input
+                      type="text"
+                      id="relay-modelo"
+                      className="form-control"
+                      placeholder="Ex: SEL-751 / REF615"
+                      value={form.modelo}
+                      onChange={(e) =>
+                        setForm({ ...form, modelo: e.target.value })
+                      }
+                      disabled={lendoPlaca}
+                    />
+                  </div>
+                </div>
+
+                {/* Nº SÉRIE */}
+                <div className="cm-field-row">
+                  <span className="cm-field-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                      <line x1="3" y1="5" x2="3" y2="19" />
+                      <line x1="7" y1="5" x2="7" y2="19" />
+                      <line x1="10" y1="5" x2="10" y2="19" />
+                      <line x1="14" y1="5" x2="14" y2="19" />
+                      <line x1="18" y1="5" x2="18" y2="19" />
+                      <line x1="21" y1="5" x2="21" y2="19" />
+                    </svg>
+                  </span>
+                  <div className="cm-field-body">
+                    <label htmlFor="relay-numserie">Nº série</label>
+                    <input
+                      type="text"
+                      id="relay-numserie"
+                      className="form-control"
+                      placeholder="Ex: 1182940021"
+                      value={form.numSerie}
+                      onChange={(e) =>
+                        setForm({ ...form, numSerie: e.target.value })
+                      }
+                      disabled={lendoPlaca}
+                    />
+                  </div>
+                </div>
               </div>
 
               {/* OBSERVAÇÃO */}
-              <div className="form-group">
-                <label htmlFor="relay-observacao">Observação</label>
-                <textarea
-                  id="relay-observacao"
-                  className="form-control"
-                  rows={2}
-                  placeholder="Anotações técnicas, IP, grupo de ajuste..."
-                  value={form.observacao}
-                  onChange={(e) =>
-                    setForm({ ...form, observacao: e.target.value })
-                  }
-                  disabled={lendoPlaca}
-                />
+              <div className="cm-field-row" style={{ alignItems: 'flex-start' }}>
+                <span className="cm-field-icon" style={{ marginTop: 18 }}>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="8" y1="13" x2="16" y2="13" />
+                    <line x1="8" y1="17" x2="13" y2="17" />
+                  </svg>
+                </span>
+                <div className="cm-field-body">
+                  <label htmlFor="relay-observacao">Observação</label>
+                  <textarea
+                    id="relay-observacao"
+                    className="form-control"
+                    rows={2}
+                    placeholder="Anotações técnicas, IP, grupo de ajuste..."
+                    value={form.observacao}
+                    onChange={(e) =>
+                      setForm({ ...form, observacao: e.target.value })
+                    }
+                    disabled={lendoPlaca}
+                  />
+                </div>
               </div>
 
-              {/* FOTOS */}
-              <div className="form-group" style={{ marginBottom: 0 }}>
-                <label>Fotos ({form.fotos.length})</label>
-                <div className="photo-upload-box">
-                  <div className="photo-upload-actions">
-                    <label
-                      htmlFor="modal-add-photos"
-                      className="btn-add-photo-label"
-                    >
-                      + Adicionar Mais Fotos
-                    </label>
+              {/* 4. FOTOS */}
+              <div className="cm-photos-card">
+                <div className="cm-photos-header">
+                  <div className="cm-photos-title">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                      <circle cx="12" cy="13" r="4" />
+                    </svg>
+                    <span>Fotos ({form.fotos.length})</span>
+                  </div>
 
-                    {form.fotos.length > 0 && (
-                      <button
-                        type="button"
-                        className="btn-clear-all-photos"
-                        onClick={handleRemoveAllPhotos}
-                        disabled={lendoPlaca}
-                      >
-                        Remover todas
-                      </button>
+                  <span className="cm-photos-limit">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <circle cx="12" cy="12" r="10" />
+                      <line x1="12" y1="16" x2="12" y2="12" />
+                      <line x1="12" y1="8" x2="12.01" y2="8" />
+                    </svg>
+                    <span>Máximo de {MAX_PHOTOS} fotos</span>
+                  </span>
+                </div>
+
+                <input
+                  type="file"
+                  id="modal-add-photos"
+                  accept="image/*"
+                  capture="environment"
+                  multiple
+                  onChange={handleAddPhotos}
+                  disabled={lendoPlaca}
+                  style={{ display: 'none' }}
+                />
+
+                <div className="cm-photos-content">
+                  <div className="cm-photos-thumbs">
+                    {form.fotos.map((src, idx) => {
+                      const isActive = idx === safePhotoIdx;
+                      return (
+                        <button
+                          key={idx}
+                          type="button"
+                          className={`cm-thumb-box ${isActive ? 'active' : ''}`}
+                          onClick={() => setSelectedPhotoIdx(idx)}
+                          title={`Selecionar foto ${idx + 1}`}
+                        >
+                          <img src={src} alt={`Foto ${idx + 1}`} />
+                          {isActive && <span className="cm-thumb-check">✓</span>}
+                        </button>
+                      );
+                    })}
+
+                    {form.fotos.length < MAX_PHOTOS && (
+                      <label htmlFor="modal-add-photos" className="cm-add-more-box">
+                        <span className="cm-add-more-plus">+</span>
+                        <span>Adicionar mais fotos</span>
+                      </label>
                     )}
                   </div>
 
-                  <input
-                    type="file"
-                    id="modal-add-photos"
-                    accept="image/*"
-                    capture="environment"
-                    multiple
-                    onChange={handleAddPhotos}
-                    disabled={lendoPlaca}
-                    style={{ display: 'none' }}
-                  />
+                  {form.fotos.length > 0 && (
+                    <div className="cm-photos-actions">
+                      <button
+                        type="button"
+                        className="cm-chip"
+                        disabled={lendoPlaca}
+                        onClick={() => analisarPlaca(form.fotos[safePhotoIdx])}
+                        title="Ler dados da placa na foto selecionada"
+                      >
+                        Ler placa
+                      </button>
 
-                  {form.fotos.length === 0 ? (
-                    <p className="photo-hint">Nenhuma foto anexada.</p>
-                  ) : (
-                    <div className="photos-gallery-grid">
-                      {form.fotos.map((src, idx) => (
-                        <div key={idx} className="photo-thumb-card">
-                          <div className="photo-thumb-item">
-                            <img src={src} alt={`Foto ${idx + 1}`} />
-                          </div>
-                          <button
-                            type="button"
-                            className="btn-remove-photo-text"
-                            style={{ color: '#0b5ed7', marginBottom: 4 }}
-                            disabled={lendoPlaca}
-                            onClick={() => analisarPlaca(src)}
-                          >
-                            Ler placa
-                          </button>
-                          <button
-                            type="button"
-                            className="btn-remove-photo-text"
-                            disabled={lendoPlaca}
-                            onClick={() => handleRemovePhoto(idx)}
-                          >
-                            Remover
-                          </button>
-                        </div>
-                      ))}
+                      <button
+                        type="button"
+                        className="cm-btn-remove-photo"
+                        onClick={handleRemoveAllPhotos}
+                        disabled={lendoPlaca}
+                      >
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                          <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z" />
+                        </svg>
+                        <span>Remover todas</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        className="cm-btn-remove-photo"
+                        onClick={() => handleRemovePhoto(safePhotoIdx)}
+                        disabled={lendoPlaca}
+                      >
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                          <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z" />
+                        </svg>
+                        <span>Remover esta foto</span>
+                      </button>
                     </div>
                   )}
                 </div>
               </div>
             </div>
 
-            <div className="modal-footer">
+            {/* RODAPÉ */}
+            <div className="cm-modal-footer">
               <button
                 type="button"
-                className="btn-cancel"
+                className="cm-btn-cancel"
                 onClick={onClose}
                 disabled={lendoPlaca}
               >
-                Cancelar
+                <span>✕</span>
+                <span>Cancelar</span>
               </button>
+
               <button
                 type="submit"
-                className="btn-save"
+                className="cm-btn-save"
                 disabled={saving || lendoPlaca}
               >
-                {saving ? 'Salvando...' : 'Salvar'}
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                  <polyline points="17 21 17 13 7 13 7 21" />
+                  <polyline points="7 3 7 8 15 8" />
+                </svg>
+                <span>{saving ? 'Salvando...' : 'Salvar Equipamento'}</span>
               </button>
             </div>
           </form>
@@ -509,7 +812,7 @@ export default function RelayModal({
             </div>
           </div>
           <p className="ocr-loading-text">
-            Lendo placa{ocrProgresso > 0 ? `... ${ocrProgresso}%` : '...'}
+            Lendo placa... {ocrProgresso}%
           </p>
         </div>
       )}

@@ -976,12 +976,6 @@ body {
   -webkit-overflow-scrolling: touch;
 }
 
-.form-grid-2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
 .quick-obras {
   display: flex;
   flex-wrap: wrap;
@@ -1005,75 +999,6 @@ body {
   color: #FFFFFF;
 }
 
-.photo-upload-box {
-  border: 2px dashed #94A3B8;
-  border-radius: 10px;
-  padding: 14px;
-  text-align: center;
-  background: #F8FAFC;
-}
-
-.photo-upload-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
-.btn-add-photo-label {
-  display: inline-block;
-  padding: 8px 14px;
-  background: var(--cpfl-blue);
-  color: #FFFFFF;
-  border-radius: 8px;
-  font-size: 0.82rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.btn-add-photo-label:hover {
-  background: var(--cpfl-blue-dark);
-}
-
-.btn-clear-all-photos {
-  padding: 8px 12px;
-  background: #FEF2F2;
-  color: #DC2626;
-  border: 1.5px solid #FECACA;
-  border-radius: 8px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.btn-clear-all-photos:hover {
-  background: #DC2626;
-  color: #FFFFFF;
-  border-color: #DC2626;
-}
-
-.photos-gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.photo-thumb-card {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.photo-thumb-item {
-  position: relative;
-  height: 74px;
-  border-radius: 8px;
-  overflow: hidden;
-  border: 2px solid #CBD5E1;
-  background: #0F172A;
-}
 
 .photo-thumb-item.clickable {
   cursor: pointer;
@@ -1109,24 +1034,6 @@ body {
   justify-content: center;
 }
 
-.btn-remove-photo-text {
-  width: 100%;
-  padding: 4px 6px;
-  background: #FEF2F2;
-  color: #DC2626;
-  border: 1px solid #FECACA;
-  border-radius: 6px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-
-.btn-remove-photo-text:hover {
-  background: #DC2626;
-  color: #FFFFFF;
-  border-color: #DC2626;
-}
 
 .modal-footer {
   padding: 12px 18px;
@@ -2125,4 +2032,448 @@ body {
   background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
   transform: translateY(-1px);
   box-shadow: 0 8px 18px rgba(220, 38, 38, 0.35);
+}
+
+/* ================= MODAL CADASTRAR EQUIPAMENTO (NOVO LAYOUT) ================= */
+
+.cm-modal-box {
+  max-width: 720px;
+  border-radius: 18px;
+  background: #F4F7FB;
+  overflow: hidden;
+}
+
+.cm-modal-header {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(125deg, #00235B 0%, #003E99 55%, #002D72 100%);
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cm-modal-header::after {
+  content: '';
+  position: absolute;
+  top: -20px;
+  right: 80px;
+  width: 180px;
+  height: 160px;
+  background: rgba(255, 255, 255, 0.05);
+  transform: skewX(-28deg);
+  pointer-events: none;
+}
+
+.cm-header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.cm-header-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cm-header-titles h3 {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.2;
+}
+
+.cm-header-titles span {
+  display: block;
+  font-size: 0.8rem;
+  color: #DBEAFE;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.cm-modal-body {
+  padding: 18px 22px;
+  background: #F4F7FB;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Títulos das seções com tracinho azul */
+.cm-section-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--cpfl-blue);
+  margin-bottom: 8px;
+}
+
+.cm-section-label::before {
+  content: '';
+  width: 3px;
+  height: 14px;
+  border-radius: 999px;
+  background: #0052CC;
+  display: inline-block;
+}
+
+/* Input / Select com ícone à esquerda */
+.cm-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.cm-input-icon {
+  position: absolute;
+  left: 14px;
+  color: #64748B;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.cm-input-chevron {
+  position: absolute;
+  right: 14px;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.cm-input-wrap .form-control {
+  padding-left: 40px;
+  padding-right: 36px;
+  border-radius: 10px;
+  border: 1.5px solid #D5DFEC;
+  background: #FFFFFF;
+  font-size: 0.9rem;
+  color: #0F294A;
+  appearance: none;
+}
+
+.cm-input-wrap .form-control:focus {
+  border-color: #0052CC;
+  box-shadow: 0 0 0 3px rgba(0, 82, 204, 0.12);
+}
+
+/* Chips de Subestação e Status */
+.cm-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.cm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid #D7E3F4;
+  background: #EBF2FC;
+  color: var(--cpfl-blue);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cm-chip:hover {
+  background: #DBEAFE;
+  border-color: #93C5FD;
+}
+
+.cm-chip.active {
+  background: var(--cpfl-blue);
+  border-color: var(--cpfl-blue);
+  color: #FFFFFF;
+  box-shadow: 0 4px 10px rgba(0, 45, 114, 0.22);
+}
+
+/* Grade 2 colunas de campos com ícone lateral */
+.cm-fields-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 18px;
+}
+
+.cm-field-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cm-field-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #E6F0FB;
+  color: var(--cpfl-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cm-field-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.cm-field-body label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 3px;
+}
+
+.cm-field-body .form-control {
+  padding: 7px 11px;
+  border-radius: 8px;
+  border: 1.5px solid #DCE5F0;
+  font-size: 0.88rem;
+  color: #0F294A;
+  background: #FFFFFF;
+}
+
+/* Seção de Fotos */
+.cm-photos-card {
+  background: #FFFFFF;
+  border: 1px solid #DCE5F0;
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.cm-photos-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.cm-photos-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--cpfl-blue);
+}
+
+.cm-photos-limit {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #2563EB;
+}
+
+.cm-photos-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.cm-photos-thumbs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cm-thumb-box {
+  position: relative;
+  width: 96px;
+  height: 68px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid #CBD5E1;
+  background: #0F172A;
+  cursor: pointer;
+  padding: 0;
+}
+
+.cm-thumb-box.active {
+  border-color: #2563EB;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+.cm-thumb-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cm-thumb-check {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #2563EB;
+  color: #FFFFFF;
+  font-size: 0.65rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cm-add-more-box {
+  width: 108px;
+  height: 68px;
+  border-radius: 10px;
+  border: 1.5px dashed #93B4E8;
+  background: #F8FAFC;
+  color: var(--cpfl-blue);
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.25;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 2px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cm-add-more-box:hover {
+  background: #EBF2FC;
+  border-color: #2563EB;
+}
+
+.cm-add-more-plus {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.cm-photos-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cm-btn-remove-photo {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid #FECACA;
+  background: #FEF2F2;
+  color: #DC2626;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.15s ease;
+}
+
+.cm-btn-remove-photo:hover:not(:disabled) {
+  background: #DC2626;
+  border-color: #DC2626;
+  color: #FFFFFF;
+}
+
+.cm-btn-remove-photo:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Rodapé do modal */
+.cm-modal-footer {
+  background: #FFFFFF;
+  border-top: 1px solid #E2E8F0;
+  padding: 12px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cm-btn-cancel {
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #334155;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: background 0.15s ease;
+}
+
+.cm-btn-cancel:hover {
+  background: #F1F5F9;
+}
+
+.cm-btn-save {
+  padding: 10px 22px;
+  border-radius: 10px;
+  border: none;
+  background: var(--cpfl-blue);
+  color: #FFFFFF;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 6px 14px rgba(0, 45, 114, 0.25);
+  transition: all 0.15s ease;
+}
+
+.cm-btn-save:hover:not(:disabled) {
+  background: var(--cpfl-blue-dark);
+  transform: translateY(-1px);
+}
+
+.cm-btn-save:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .cm-fields-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cm-modal-footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .cm-btn-cancel,
+  .cm-btn-save {
+    justify-content: center;
+  }
 }
