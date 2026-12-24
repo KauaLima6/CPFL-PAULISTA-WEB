@@ -216,13 +216,6 @@ export default function ViewModal({
 
                 {canEdit && (
                   <div className="rm-photo-actions">
-                    <button
-                      type="button"
-                      className="rm-btn-add-inline"
-                      onClick={() => onAddMorePhotos(relay)}
-                    >
-                      <span>+ Adicionar foto</span>
-                    </button>
 
                     {hasRealPhotos && (
                       <button

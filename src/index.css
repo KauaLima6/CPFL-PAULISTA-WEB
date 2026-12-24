@@ -1440,9 +1440,9 @@ body {
   height: 46px;
   border-radius: 8px;
   overflow: hidden;
-  border: 2px solid transparent;
+  border: 4px solid transparent;
   padding: 0;
-  background: #0F172A;
+  background: #1d2b4d;
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -1486,23 +1486,6 @@ body {
   gap: 8px;
 }
 
-.rm-btn-add-inline {
-  padding: 7px 12px;
-  border-radius: 8px;
-  border: 1px solid #38BDF8;
-  background: #0284C7;
-  color: #FFFFFF;
-  font-size: 0.78rem;
-  font-weight: 700;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.rm-btn-add-inline:hover {
-  background: #0369A1;
-}
 
 .rm-btn-remove-current {
   padding: 7px 12px;
