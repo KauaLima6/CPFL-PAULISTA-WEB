@@ -283,6 +283,7 @@ export default function RelayModal({
     if (!files || files.length === 0) return;
 
     const firstFile = files[0];
+    const eraPrimeiraFoto = form.fotos.length === 0;
 
     try {
       const remaining = MAX_PHOTOS - form.fotos.length;
@@ -311,7 +312,7 @@ export default function RelayModal({
         };
       });
 
-      if (firstFile && firstFile.type.startsWith('image/')) {
+      if (eraPrimeiraFoto && firstFile && firstFile.type.startsWith('image/')) {
         analisarPlaca(firstFile);
       }
     } catch (err) {
@@ -367,7 +368,7 @@ export default function RelayModal({
 
   return (
     <>
-    <div className="modal-backdrop">
+      <div className="modal-backdrop">
         <div className="modal-box cm-modal-box">
           {/* CABEÇALHO */}
           <div className="cm-modal-header">
