@@ -463,56 +463,104 @@ export default function App() {
                 </section>
 
                 <main className="main-container">
-                  <section className="kpi-grid">
-                    <div className="kpi-card">
-                      <div className="kpi-icon-circle cyan">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3">
-                          <path d="M3 12h4l3-7 4 14 3-7h4" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                      </div>
-                      <div className="kpi-info">
-                        <div className="kpi-label">TOTAL DE RELÉS</div>
-                        <div className="kpi-value">{kpis.total}</div>
-                      </div>
-                    </div>
+                <section className="kpi-grid">
+  <div
+    className="kpi-card kpi-blue"
+    role="button"
+    tabIndex={0}
+    onClick={() => setActiveNav('relatorios')}
+    onKeyDown={(e) => e.key === 'Enter' && setActiveNav('relatorios')}
+    title="Ver detalhes em Relatórios"
+  >
+    <div className="kpi-icon-circle cyan">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3">
+        <path d="M3 12h4l3-7 4 14 3-7h4" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </div>
+    <div className="kpi-info">
+      <div className="kpi-label">Total de Relés</div>
+      <div className="kpi-value">{kpis.total}</div>
+    </div>
+    <span className="kpi-arrow" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6">
+        <path d="M9 18l6-6-6-6" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </span>
+  </div>
 
-                    <div className="kpi-card">
-                      <div className="kpi-icon-circle green">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                          <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
-                        </svg>
-                      </div>
-                      <div className="kpi-info">
-                        <div className="kpi-label">EM OPERAÇÃO</div>
-                        <div className="kpi-value">{kpis.operacao}</div>
-                      </div>
-                    </div>
+  <div
+    className="kpi-card kpi-green"
+    role="button"
+    tabIndex={0}
+    onClick={() => setActiveNav('relatorios')}
+    onKeyDown={(e) => e.key === 'Enter' && setActiveNav('relatorios')}
+    title="Ver detalhes em Relatórios"
+  >
+    <div className="kpi-icon-circle green">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
+      </svg>
+    </div>
+    <div className="kpi-info">
+      <div className="kpi-label">Em Operação</div>
+      <div className="kpi-value">{kpis.operacao}</div>
+    </div>
+    <span className="kpi-arrow" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6">
+        <path d="M9 18l6-6-6-6" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </span>
+  </div>
 
-                    <div className="kpi-card">
-                      <div className="kpi-icon-circle orange">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                      </div>
-                      <div className="kpi-info">
-                        <div className="kpi-label">SUBESTAÇÕES</div>
-                        <div className="kpi-value">{kpis.subestacoes}</div>
-                      </div>
-                    </div>
+  <div
+    className="kpi-card kpi-orange"
+    role="button"
+    tabIndex={0}
+    onClick={() => setActiveNav('relatorios')}
+    onKeyDown={(e) => e.key === 'Enter' && setActiveNav('relatorios')}
+    title="Ver detalhes em Relatórios"
+  >
+    <div className="kpi-icon-circle orange">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </div>
+    <div className="kpi-info">
+      <div className="kpi-label">Subestações</div>
+      <div className="kpi-value">{kpis.subestacoes}</div>
+    </div>
+    <span className="kpi-arrow" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6">
+        <path d="M9 18l6-6-6-6" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </span>
+  </div>
 
-                    <div className="kpi-card">
-                      <div className="kpi-icon-circle purple">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" strokeLinecap="round" strokeLinejoin="round" />
-                          <path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                      </div>
-                      <div className="kpi-info">
-                        <div className="kpi-label">EM ESTOQUE</div>
-                        <div className="kpi-value">{kpis.estoque}</div>
-                      </div>
-                    </div>
-                  </section>
+  <div
+    className="kpi-card kpi-purple"
+    role="button"
+    tabIndex={0}
+    onClick={() => setActiveNav('relatorios')}
+    onKeyDown={(e) => e.key === 'Enter' && setActiveNav('relatorios')}
+    title="Ver detalhes em Relatórios"
+  >
+    <div className="kpi-icon-circle purple">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </div>
+    <div className="kpi-info">
+      <div className="kpi-label">Em Estoque</div>
+      <div className="kpi-value">{kpis.estoque}</div>
+    </div>
+    <span className="kpi-arrow" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6">
+        <path d="M9 18l6-6-6-6" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </span>
+  </div>
+</section>
 
                   <section className="filters-bar">
                     <div className="search-input-wrapper">

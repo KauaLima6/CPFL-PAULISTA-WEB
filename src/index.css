@@ -5223,3 +5223,105 @@ body {
   object-position: center;
   display: block;
 }
+
+/* ================= KPI CARDS TRANSLÚCIDOS + SETA ================= */
+
+.kpi-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  color: #FFFFFF;
+}
+
+.kpi-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, transparent 58%, rgba(255, 255, 255, 0.11) 58%, rgba(255, 255, 255, 0.04) 100%);
+  pointer-events: none;
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+}
+
+.kpi-card.kpi-blue {
+  background: linear-gradient(135deg, rgba(0, 128, 255, 0.48) 0%, rgba(7, 42, 99, 0.58) 100%) !important;
+  border: 1px solid rgba(56, 189, 248, 0.45) !important;
+  box-shadow: 0 8px 24px rgba(0, 102, 204, 0.22);
+}
+
+.kpi-card.kpi-green {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.45) 0%, rgba(6, 78, 70, 0.58) 100%) !important;
+  border: 1px solid rgba(52, 211, 153, 0.42) !important;
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.18);
+}
+
+.kpi-card.kpi-orange {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.48) 0%, rgba(92, 66, 30, 0.58) 100%) !important;
+  border: 1px solid rgba(251, 191, 36, 0.42) !important;
+  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.18);
+}
+
+.kpi-card.kpi-purple {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.48) 0%, rgba(55, 34, 112, 0.58) 100%) !important;
+  border: 1px solid rgba(167, 139, 250, 0.42) !important;
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.2);
+}
+
+.kpi-card .kpi-icon-circle {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.kpi-card .kpi-info {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+}
+
+.kpi-card .kpi-label {
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0.2px;
+}
+
+.kpi-card .kpi-value {
+  color: #FFFFFF !important;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.kpi-arrow {
+  position: relative;
+  z-index: 1;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.kpi-card:hover .kpi-arrow {
+  background: rgba(255, 255, 255, 0.28);
+  transform: translateX(2px);
+}
