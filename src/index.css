@@ -5189,3 +5189,37 @@ body {
 .cpfl-footer-safe-pill svg {
   color: #38BDF8;
 }
+/* ================= IMAGENS DE FUNDO (SIDEBAR / BODY / BANNER) ================= */
+
+.app-sidebar {
+  background-color: #03183A;
+  background-image: url('/img/esquerdo.jpeg') !important;
+  background-size: cover !important;
+  background-position: bottom center !important;
+  background-repeat: no-repeat !important;
+}
+
+.app-content-area {
+  background-color: #041A3F;
+  background-image: url('/img/rua.jpeg') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+
+.hero-banner {
+  width: 100%;
+  height: auto;
+  min-height: 140px;
+  max-height: 190px;
+  background: #041C43;
+}
+
+.hero-banner-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
