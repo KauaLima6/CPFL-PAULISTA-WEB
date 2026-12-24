@@ -121,9 +121,7 @@ export default function ViewModal({
   return (
     <>
       <div
-        className="modal-backdrop"
-        onClick={(e) => e.target === e.currentTarget && onClose()}
-      >
+        className="modal-backdrop">
         <div className="modal-box rm-modal-box">
           {/* CABEÇALHO */}
           <div className="modal-header rm-modal-header">
