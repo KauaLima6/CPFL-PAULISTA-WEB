@@ -5901,3 +5901,12 @@ body {
 .relay-bottom-strip.wave-ge .relay-bottom-wave {
   fill: rgba(124, 58, 237, 0.22); 
 }
+/* ================= SEPARAÇÃO SIDEBAR / ÁREA PRINCIPAL ================= */
+
+.app-sidebar {
+  background: linear-gradient(180deg, #010E24 0%, #021636 100%) !important;
+  border-right: 1px solid rgba(56, 189, 248, 0.28) !important;
+  box-shadow: 6px 0 24px rgba(0, 0, 0, 0.45) !important;
+  position: relative;
+  z-index: 20;
+}
