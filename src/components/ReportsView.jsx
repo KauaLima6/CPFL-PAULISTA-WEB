@@ -219,7 +219,7 @@ export default function ReportsView({ relays = [], allStatuses = [] }) {
       {/* Banner superior */}
       <section className="reports-hero-banner">
         <img
-          src="/img/frase.jpeg"
+          src="/img/kaua.jpeg"
           alt="Segurança e Confiabilidade em cada detalhe da nossa rede"
           className="reports-hero-bg"
         />
