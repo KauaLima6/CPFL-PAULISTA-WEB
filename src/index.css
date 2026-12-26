@@ -5052,13 +5052,23 @@ body {
     font-size: 1.35rem;
   }
 
-  .form-grid-2,
-  .relays-grid,
-  .vm-fields-grid,
-  .cm-fields-grid {
-    grid-template-columns: 1fr;
+ /* Matrícula e Base lado a lado */
+  .form-grid-2 {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
   }
 
+  /* Evita que os inputs estourem a largura no celular */
+  .form-grid-2 .auth-field,
+  .form-grid-2 .auth-input-row {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  .form-grid-2 .auth-input-row {
+    padding: 0 12px !important;
+  }
   .modal-backdrop {
     padding: 10px;
   }
