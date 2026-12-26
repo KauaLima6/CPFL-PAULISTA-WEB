@@ -6423,21 +6423,40 @@ body {
     display: none;
   }
 }
-/* ================= RELATÓRIOS 100% COLADO (SEM BORDA AZUL) ================= */
+/* ================= SIDEBAR FLUTUANTE + RELATÓRIOS 100% PREENCHIDO ================= */
 
 .app-shell {
-  gap: 0 !important;
-  padding: 0 !important;
+  align-items: stretch !important;
+  gap: 14px !important;
+  padding: 12px !important;
+  background: #010D22;
 }
 
-.app-sidebar,
-.app-content-area {
-  border-radius: 0 !important;
-  border: none !important;
+.app-sidebar {
   margin: 0 !important;
+  height: auto !important;
+  min-height: calc(100vh - 24px);
+  align-self: stretch !important;
+  border-radius: 18px !important;
+  border: 1px solid rgba(56, 189, 248, 0.25) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42) !important;
+  position: relative;
+  z-index: 20;
+  overflow: hidden;
+  /* Sem background !important para manter a imagem da torre */
 }
 
-/* Remove o fundo azul e o padding da área do container só quando houver relatórios */
+.app-content-area {
+  border-radius: 18px !important;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+}
+
+/* Na aba Relatórios, preenche o painel direito inteiro de #EDF3FA */
+.app-content-area:has(.reports-dashboard) {
+  background: #EDF3FA !important;
+}
+
 .main-container-reports,
 .main-container:has(.reports-dashboard) {
   padding: 0 !important;
@@ -6448,10 +6467,6 @@ body {
   flex: 1;
 }
 
-.app-content-area:has(.reports-dashboard) {
-  background: #EDF3FA !important;
-}
-
 .reports-dashboard {
   border-radius: 0 !important;
   margin: 0 !important;
@@ -6459,4 +6474,20 @@ body {
   min-height: 100% !important;
   box-sizing: border-box;
   padding: 18px 20px;
+}
+
+@media (max-width: 768px) {
+  .app-shell {
+    gap: 10px !important;
+    padding: 8px !important;
+  }
+
+  .app-sidebar {
+    min-height: auto;
+  }
+
+  .app-sidebar,
+  .app-content-area {
+    border-radius: 14px !important;
+  }
 }
