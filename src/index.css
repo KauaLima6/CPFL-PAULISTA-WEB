@@ -9131,3 +9131,135 @@ body,
     font-size: 0.8rem !important;
   }
 }
+/* ================= TABELA FINAL (SEM CORTE + CORES DOS STATUS) ================= */
+.mv-table-card .mv-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  background: rgba(5, 21, 52, 0.92);
+}
+
+.mv-table-card .mv-table {
+  width: 100% !important;
+  table-layout: auto !important;
+  border-collapse: collapse !important;
+}
+
+.mv-table-card .mv-table thead th {
+  background: linear-gradient(180deg, rgba(16, 52, 108, 0.96) 0%, rgba(10, 34, 76, 0.98) 100%) !important;
+  color: #f8fafc !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  text-align: left !important;
+  padding: 13px 10px !important;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.22) !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+
+.mv-table-card .mv-table thead th:last-child,
+.mv-table-card .mv-table tbody td:last-child {
+  text-align: center !important;
+}
+
+.mv-table-card .mv-table tbody tr {
+  background: rgba(5, 20, 50, 0.86);
+  border-bottom: 1px solid rgba(30, 64, 120, 0.35);
+  transition: background-color 0.15s ease;
+}
+
+.mv-table-card .mv-table tbody tr:hover {
+  background: rgba(12, 38, 84, 0.72);
+}
+
+.mv-table-card .mv-table tbody td {
+  padding: 13px 10px !important;
+  font-size: 0.8rem !important;
+  color: #e2e8f0 !important;
+  vertical-align: middle !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+
+/* Deixa a hora abaixo da data para economizar largura */
+.mv-table-card .mv-table tbody td .mv-hour {
+  display: block;
+  font-size: 0.72rem;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+/* Permite quebrar nomes grandes de subestação sem comer letras */
+.mv-table-card .mv-table tbody td:nth-child(3),
+.mv-table-card .mv-table tbody td:nth-child(4) {
+  white-space: normal !important;
+  line-height: 1.25 !important;
+}
+
+.mv-table-card .mv-table tbody td.mv-tag {
+  font-weight: 600;
+  color: #f8fafc !important;
+}
+
+/* Base das pílulas de status */
+.mv-table-card .mv-table tbody td span.mv-badge {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 12px !important;
+  border-radius: 999px !important;
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+}
+
+/* Pendente = Amarelo */
+.mv-table-card .mv-table tbody td span.mv-badge.mv-badge-amber {
+  background: linear-gradient(180deg, #facc15 0%, #eab308 100%) !important;
+  color: #1e293b !important;
+  box-shadow: 0 2px 10px rgba(234, 179, 8, 0.35) !important;
+}
+
+/* Concluída / Concluído = Verde */
+.mv-table-card .mv-table tbody td span.mv-badge.mv-badge-green {
+  background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 10px rgba(22, 163, 74, 0.35) !important;
+}
+
+/* Agendada = Azul */
+.mv-table-card .mv-table tbody td span.mv-badge.mv-badge-blue {
+  background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 10px rgba(2, 132, 199, 0.35) !important;
+}
+
+/* Em Andamento = Ciano */
+.mv-table-card .mv-table tbody td span.mv-badge.mv-badge-cyan {
+  background: linear-gradient(180deg, #06b6d4 0%, #0891b2 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 10px rgba(8, 145, 178, 0.35) !important;
+}
+
+/* Botão de olho (Ações) */
+.mv-table-card .mv-table tbody td .mv-eye-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 32px;
+  border-radius: 9px !important;
+  background: rgba(11, 36, 78, 0.92) !important;
+  border: 1px solid rgba(56, 189, 248, 0.38) !important;
+  color: #bae6fd !important;
+  cursor: pointer;
+}
+
+.mv-table-card .mv-table tbody td .mv-eye-btn:hover {
+  border-color: #38bdf8 !important;
+  background: rgba(16, 52, 108, 0.95) !important;
+}

@@ -2,9 +2,9 @@ import { useMemo, useState } from "react";
 
 const ACTION_TYPES = [
   "Em operação",
-  "Comissionamento",
-  "Estoque",
-  "Manutenção",
+  "Em Comissionamento",
+  "Em Estoque",
+  "Em Manutenção",
   "Reserva",
 ];
 

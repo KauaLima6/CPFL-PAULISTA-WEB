@@ -382,13 +382,21 @@ import {
       if (applyingMaintenanceRef.current) return;
 
       const now = new Date();
+      const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+
       const dueItems = maintenances.filter((m) => {
         if (m.autoApplied || m.status === "Concluída" || !m.dataProgramada) {
           return false;
         }
-        const timePart =
-          m.horario && m.horario.trim() ? m.horario.trim() : "00:00";
-        const scheduledAt = new Date(`${m.dataProgramada}T${timePart}:00`);
+
+        const hasTime = Boolean(m.horario && m.horario.trim());
+        if (!hasTime) {
+          return m.dataProgramada <= todayStr;
+        }
+
+        const timeRaw = m.horario.trim();
+        const timeNormalized = timeRaw.length === 5 ? `${timeRaw}:00` : timeRaw;
+        const scheduledAt = new Date(`${m.dataProgramada}T${timeNormalized}`);
         return !Number.isNaN(scheduledAt.getTime()) && scheduledAt <= now;
       });
 
@@ -403,18 +411,19 @@ import {
             (r) =>
               String(r.id) === String(match.relayId) ||
               (match.relayTag &&
-                (r.numOp === match.relayTag || r.modelo === match.relayTag)),
+                (r.numOp === match.relayTag || r.modelo === match.relayTag))
           );
           if (!relay) continue;
 
           const novaSubestacao =
-            match.destino && match.destino !== relay.subestacao
-              ? match.destino
+            match.destino && match.destino.trim()
+              ? match.destino.trim()
               : relay.subestacao;
 
+          const acaoEscolhida = (match.tipo || "").trim();
           const novoStatus =
-            match.tipo && match.tipo !== relay.status
-              ? match.tipo
+            acaoEscolhida && acaoEscolhida !== "Transferência"
+              ? acaoEscolhida
               : relay.status;
 
           const mudou =
@@ -426,13 +435,13 @@ import {
               subestacao: novaSubestacao,
               status: novoStatus,
               observacao: match.observacoes || relay.observacao,
-              updatedAt: getAgoraBrasilia(),
+              updatedAt: getAgoraBrasilia()
             });
 
             await apiRequest(
               `/relays/${relay.id}`,
               { method: "PUT", body: JSON.stringify(payload) },
-              session.token,
+              session.token
             );
           }
 
@@ -445,11 +454,11 @@ import {
             prev.map((m) =>
               appliedIds.has(m.id)
                 ? { ...m, status: "Concluída", autoApplied: true }
-                : m,
-            ),
+                : m
+            )
           );
           showToast(
-            `✅ ${appliedIds.size} manutenção(ões) aplicada(s) automaticamente no cadastro.`,
+            `✅ ${appliedIds.size} manutenção(ões) aplicada(s) automaticamente no cadastro.`
           );
         }
       } catch (error) {
