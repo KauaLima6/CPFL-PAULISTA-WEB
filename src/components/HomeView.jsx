@@ -147,7 +147,7 @@ export default function HomeView({
           </div>
 
           <img
-            src="/background-removed.png"
+            src="./img/background-removed.png"
             alt="CPFL Paulista"
             className="hp-hero-logo"
           />
