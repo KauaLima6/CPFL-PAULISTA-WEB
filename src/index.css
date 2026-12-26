@@ -8935,3 +8935,90 @@ body,
   color: #ffffff !important;
   box-shadow: 0 8px 24px rgba(14, 165, 233, 0.45) !important;
 }
+
+/* ================= BARRA DE FILTROS (BUSCA + SELECTS + PERÍODO) ================= */
+.mv-filters {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.45fr) repeat(3, minmax(155px, 1fr));
+  gap: 12px;
+  align-items: center;
+}
+
+.mv-search-wrap,
+.mv-filter-select,
+.mv-period-wrap select {
+  height: 44px;
+  border-radius: 12px !important;
+  background: linear-gradient(180deg, rgba(12, 41, 92, 0.88) 0%, rgba(5, 22, 56, 0.94) 100%) !important;
+  border: 1px solid rgba(56, 189, 248, 0.34) !important;
+  color: #f1f5f9 !important;
+  font-size: 0.86rem !important;
+  font-weight: 500;
+  box-shadow: inset 0 1px 0 rgba(186, 230, 253, 0.14) !important;
+  outline: none !important;
+}
+
+.mv-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+}
+
+.mv-search-wrap input {
+  width: 100%;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #f8fafc !important;
+  font-size: 0.86rem !important;
+  outline: none !important;
+}
+
+.mv-search-wrap input::placeholder {
+  color: #94a3b8;
+}
+
+.mv-filter-select,
+.mv-period-wrap select {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0 36px 0 14px;
+  cursor: pointer;
+  color-scheme: dark;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%237DD3FC' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+}
+
+.mv-period-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.mv-period-icon {
+  position: absolute;
+  left: 13px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.mv-period-wrap select {
+  padding-left: 36px;
+}
+
+.mv-search-wrap:focus-within,
+.mv-filter-select:focus,
+.mv-period-wrap select:focus {
+  border-color: #38bdf8 !important;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2) !important;
+}
+
+@media (max-width: 960px) {
+  .mv-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

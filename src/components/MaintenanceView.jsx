@@ -476,12 +476,12 @@ export default function MaintenanceView({
           <section className="mv-filters">
             <div className="mv-search-wrap">
               <svg
-                width="16"
-                height="16"
+                width="17"
+                height="17"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="#94A3B8"
-                strokeWidth="2.2"
+                stroke="#38BDF8"
+                strokeWidth="2.3"
               >
                 <circle cx="11" cy="11" r="7" />
                 <path d="M20 20l-3.5-3.5" strokeLinecap="round" />
@@ -498,6 +498,7 @@ export default function MaintenanceView({
             </div>
 
             <select
+              className="mv-filter-select"
               value={obraFilter}
               onChange={(e) => {
                 setObraFilter(e.target.value);
@@ -513,6 +514,7 @@ export default function MaintenanceView({
             </select>
 
             <select
+              className="mv-filter-select"
               value={statusFilter}
               onChange={(e) => {
                 setStatusFilter(e.target.value);
@@ -527,17 +529,31 @@ export default function MaintenanceView({
               ))}
             </select>
 
-            <select
-              value={periodFilter}
-              onChange={(e) => {
-                setPeriodFilter(e.target.value);
-                setPage(1);
-              }}
-            >
-              <option value="todos">Todos os Períodos</option>
-              <option value="proximos">Próximas</option>
-              <option value="passados">Anteriores</option>
-            </select>
+            <div className="mv-period-wrap">
+              <svg
+                className="mv-period-icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#7DD3FC"
+                strokeWidth="2.1"
+              >
+                <rect x="3" y="4.5" width="18" height="16.5" rx="2.6" />
+                <path d="M8 2.5v4M16 2.5v4M3 9.5h18" strokeLinecap="round" />
+              </svg>
+              <select
+                value={periodFilter}
+                onChange={(e) => {
+                  setPeriodFilter(e.target.value);
+                  setPage(1);
+                }}
+              >
+                <option value="todos">Período</option>
+                <option value="proximos">Próximas</option>
+                <option value="passados">Anteriores</option>
+              </select>
+            </div>
           </section>
 
           {/* Tabela */}
