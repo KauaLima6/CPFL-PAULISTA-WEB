@@ -5904,20 +5904,24 @@ body {
 /* ================= SIDEBAR FLUTUANTE ================= */
 
 .app-shell {
+  align-items: stretch !important;
   gap: 14px;
-  padding: 12px 12px 12px 12px;
+  padding: 12px;
   background: #010D22;
 }
 
 .app-sidebar {
   margin: 0 !important;
+  height: auto !important;
+  min-height: calc(100vh - 24px);
+  align-self: stretch !important;
   border-radius: 18px !important;
-  background: linear-gradient(180deg, #062559 0%, #03173A 100%) !important;
   border: 1px solid rgba(56, 189, 248, 0.25) !important;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42) !important;
   position: relative;
   z-index: 20;
   overflow: hidden;
+  /* Sem background !important para NÃO apagar a imagem da torre */
 }
 
 .app-content-area {
@@ -5930,6 +5934,10 @@ body {
   .app-shell {
     gap: 10px;
     padding: 8px;
+  }
+
+  .app-sidebar {
+    min-height: auto;
   }
 
   .app-sidebar,
