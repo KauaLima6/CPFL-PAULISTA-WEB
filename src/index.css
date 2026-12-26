@@ -9420,3 +9420,157 @@ body,
   opacity: 1 !important;
   filter: none !important;
 }
+/* Brilho suave no fundo para destacar o efeito de vidro */
+.reports-dashboard {
+  background:
+    radial-gradient(circle at 18% 22%, rgba(37, 99, 235, 0.28), transparent 42%),
+    radial-gradient(circle at 82% 70%, rgba(14, 165, 233, 0.22), transparent 45%),
+    linear-gradient(180deg, #061c3d 0%, #0a2a57 100%) !important;
+}
+
+/* Efeito vidro nos 3 cards (.reports-panel) */
+.reports-panel {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.04) 100%
+  ) !important;
+  backdrop-filter: blur(16px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
+  border: 1px solid rgba(147, 197, 253, 0.28) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 12px 32px rgba(2, 12, 27, 0.35) !important;
+  color: #e2e8f0 !important;
+}
+
+/* Títulos e ícones dos cards */
+.reports-panel-header h3 {
+  color: #f8fafc !important;
+}
+
+.reports-middle-grid .reports-panel:first-child .reports-panel-header svg {
+  fill: #60a5fa !important;
+}
+
+.panel-title-group svg {
+  stroke: #60a5fa !important;
+}
+
+/* Gráfico de rosca (Status dos Relés) */
+.donut-svg circle:first-child {
+  stroke: rgba(255, 255, 255, 0.12) !important;
+}
+
+.donut-center strong {
+  color: #ffffff !important;
+}
+
+.donut-center span {
+  color: #cbd5e1 !important;
+}
+
+.legend-label {
+  color: #e2e8f0 !important;
+}
+
+.legend-value {
+  color: #ffffff !important;
+}
+
+/* Select "Todas as Subestações" */
+.panel-select-wrap {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(147, 197, 253, 0.3) !important;
+}
+
+.panel-select-wrap svg {
+  fill: #93c5fd !important;
+}
+
+.panel-select-wrap select {
+  color: #f1f5f9 !important;
+  background: transparent !important;
+}
+
+.panel-select-wrap select option {
+  background: #0a2a57;
+  color: #f8fafc;
+}
+
+/* Lista "Relés por Subestação" */
+.substation-icon {
+  background: rgba(59, 130, 246, 0.16) !important;
+  border: 1px solid rgba(147, 197, 253, 0.25) !important;
+}
+
+.substation-icon svg {
+  stroke: #93c5fd !important;
+}
+
+.substation-top strong {
+  color: #f8fafc !important;
+}
+
+.substation-top span {
+  color: #cbd5e1 !important;
+}
+
+.substation-track {
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Botão "Ver todos ›" */
+.activities-more-btn {
+  background: rgba(59, 130, 246, 0.14) !important;
+  border: 1px solid rgba(147, 197, 253, 0.35) !important;
+  color: #e0f2fe !important;
+}
+
+.activities-more-btn:hover {
+  background: rgba(59, 130, 246, 0.28) !important;
+}
+
+/* Bloco do ícone lateral em "Últimas Atividades" */
+.activities-illustration {
+  background: rgba(59, 130, 246, 0.14) !important;
+  border: 1px solid rgba(147, 197, 253, 0.22) !important;
+}
+
+/* Tabela "Últimas Atividades" */
+.activities-table th {
+  color: #93c5fd !important;
+  border-bottom: 1px solid rgba(147, 197, 253, 0.22) !important;
+}
+
+.activities-table td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.activities-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+.act-date {
+  color: #f8fafc !important;
+}
+
+.act-details {
+  color: #cbd5e1 !important;
+}
+
+.badge-edicao {
+  background: rgba(34, 197, 94, 0.2) !important;
+  color: #86efac !important;
+  border: 1px solid rgba(74, 222, 128, 0.35) !important;
+}
+
+.badge-cadastro {
+  background: rgba(59, 130, 246, 0.22) !important;
+  color: #93c5fd !important;
+  border: 1px solid rgba(147, 197, 253, 0.35) !important;
+}
+
+.reports-empty-inline {
+  color: #cbd5e1 !important;
+}
