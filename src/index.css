@@ -365,7 +365,8 @@ body {
 
 .hero-banner {
   position: relative;
-  width: 100%;
+  width: calc(100% - 40px); /* 20px de espaço na esquerda + 20px na direita */
+  margin: 18px 20px 16px;   /* topo | laterais | baixo */
   height: auto;
   min-height: 140px;
   max-height: 190px;
