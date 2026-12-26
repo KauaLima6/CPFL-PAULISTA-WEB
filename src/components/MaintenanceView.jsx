@@ -1,11 +1,11 @@
 import { useMemo, useState } from "react";
 
 const ACTION_TYPES = [
-  "Comissionamento",
-  "Manutenção",
-  "Preventiva",
-  "Corretiva",
   "Transferência",
+  "Comissionamento",
+  "Estoque",
+  "Manutenção",
+  "Reserva",
 ];
 
 const STATUS_FILTERS = ["Agendada", "Pendente", "Em Andamento", "Concluída"];
@@ -695,7 +695,6 @@ export default function MaintenanceView({
           </div>
 
           <form onSubmit={handleSubmit} className="mv-form">
-            {/* Linha 1: Relé (TAG) | Subestação de Origem */}
             <div className="mv-field-row">
               <label className="mv-field">
                 <span>Relé (TAG)</span>
@@ -727,22 +726,9 @@ export default function MaintenanceView({
                     </option>
                   ))}
                 </select>
-                <select
-  value={tipo}
-  onChange={(e) => setTipo(e.target.value)}
-  required
->
-  <option value="">Selecione...</option>
-  {ACTION_TYPES.map((t) => (
-    <option key={t} value={t}>
-      {t}
-    </option>
-  ))}
-</select>
               </label>
             </div>
 
-            {/* Linha 2: Subestação de Destino | Tipo de Ação */}
             <div className="mv-field-row">
               <label className="mv-field">
                 <span>Subestação de Destino</span>
@@ -769,7 +755,7 @@ export default function MaintenanceView({
                     height="15"
                     viewBox="0 0 24 24"
                     fill="none"
-                    stroke="#94A3B8"
+                    stroke="currentColor"
                     strokeWidth="2"
                   >
                     <path
@@ -782,6 +768,7 @@ export default function MaintenanceView({
                     onChange={(e) => setTipo(e.target.value)}
                     required
                   >
+                    <option value="">Selecione...</option>
                     {ACTION_TYPES.map((t) => (
                       <option key={t} value={t}>
                         {t}
@@ -792,7 +779,6 @@ export default function MaintenanceView({
               </label>
             </div>
 
-            {/* Linha 3: Data Programada | Horário */}
             <div className="mv-field-row">
               <label className="mv-field">
                 <span>Data Programada</span>
@@ -803,7 +789,7 @@ export default function MaintenanceView({
                     height="15"
                     viewBox="0 0 24 24"
                     fill="none"
-                    stroke="#94A3B8"
+                    stroke="currentColor"
                     strokeWidth="2"
                   >
                     <rect x="3" y="4" width="18" height="17" rx="2.5" />
@@ -827,7 +813,7 @@ export default function MaintenanceView({
                     height="15"
                     viewBox="0 0 24 24"
                     fill="none"
-                    stroke="#94A3B8"
+                    stroke="currentColor"
                     strokeWidth="2"
                   >
                     <circle cx="12" cy="12" r="9" />
@@ -846,7 +832,6 @@ export default function MaintenanceView({
               </label>
             </div>
 
-            {/* Observações */}
             <label className="mv-field">
               <span>Observações</span>
               <textarea
@@ -861,35 +846,20 @@ export default function MaintenanceView({
               </small>
             </label>
 
-            {/* Botões */}
             <div className="mv-form-actions">
               <button
                 type="button"
                 className="mv-btn-cancel"
                 onClick={resetForm}
               >
-                Cancelar
+                ✕ Cancelar
               </button>
               <button
                 type="submit"
                 className="mv-btn-submit"
                 disabled={saving || !canEdit}
               >
-                <svg
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.8"
-                >
-                  <path
-                    d="M5 13l4 4L19 7"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-                {saving ? "Salvando..." : "Programar Manutenção"}
+                ✓ {saving ? "Salvando..." : "Agendar Manutenção"}
               </button>
             </div>
           </form>
