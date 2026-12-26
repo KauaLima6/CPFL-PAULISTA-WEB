@@ -200,8 +200,8 @@ export default function MaintenanceView({
             Programar <span>Manutenção</span>
           </h1>
           <p>
-            Gerencie as manutenções programadas dos relés de proteção,
-            definindo movimentações, comissionamentos e prazos.
+            Gerencie as manutenções programadas dos relés de proteção, definindo
+            movimentações, comissionamentos e prazos.
           </p>
         </div>
       </section>

@@ -312,13 +312,30 @@ export default function AuthScreen({ onLoginSuccess, onDemoLogin, showToast }) {
             </form>
           ) : (
             <form onSubmit={handleRegister} className="auth-split-form">
+              {/* Nome Completo */}
               <div className="auth-field">
                 <div className="auth-input-row">
+                  <span className="auth-input-icon" aria-hidden="true">
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    >
+                      <circle cx="12" cy="8" r="4" />
+                      <path
+                        d="M4 20c0-4 3.6-6 8-6s8 2 8 6"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  </span>
                   <input
                     type="text"
                     id="reg-name"
                     className="form-control"
-                    placeholder="Nome Completo (Ex: Carlos Eduardo Silva)"
+                    placeholder="Nome completo"
                     value={regForm.name}
                     onChange={(e) =>
                       setRegForm({ ...regForm, name: e.target.value })
@@ -328,14 +345,32 @@ export default function AuthScreen({ onLoginSuccess, onDemoLogin, showToast }) {
                 </div>
               </div>
 
+              {/* Matrícula e Base lado a lado */}
               <div className="form-grid-2">
                 <div className="auth-field">
                   <div className="auth-input-row">
+                    <span className="auth-input-icon" aria-hidden="true">
+                      <svg
+                        width="17"
+                        height="17"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                      >
+                        <rect x="3" y="5" width="18" height="14" rx="2" />
+                        <circle cx="9" cy="11" r="2" />
+                        <path
+                          d="M6 16c.8-1.5 2-2 3-2s2.2.5 3 2M14 10h4M14 14h3"
+                          strokeLinecap="round"
+                        />
+                      </svg>
+                    </span>
                     <input
                       type="text"
                       id="reg-mat"
                       className="form-control"
-                      placeholder="Matrícula CPFL"
+                      placeholder="Matrícula"
                       value={regForm.mat}
                       onChange={(e) =>
                         setRegForm({ ...regForm, mat: e.target.value })
@@ -347,6 +382,23 @@ export default function AuthScreen({ onLoginSuccess, onDemoLogin, showToast }) {
 
                 <div className="auth-field">
                   <div className="auth-input-row">
+                    <span className="auth-input-icon" aria-hidden="true">
+                      <svg
+                        width="17"
+                        height="17"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                      >
+                        <path
+                          d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                        <circle cx="12" cy="11" r="2.2" />
+                      </svg>
+                    </span>
                     <input
                       type="text"
                       id="reg-base"
@@ -362,8 +414,26 @@ export default function AuthScreen({ onLoginSuccess, onDemoLogin, showToast }) {
                 </div>
               </div>
 
+              {/* E-mail Corporativo */}
               <div className="auth-field">
                 <div className="auth-input-row">
+                  <span className="auth-input-icon" aria-hidden="true">
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    >
+                      <rect x="3" y="5" width="18" height="14" rx="2" />
+                      <path
+                        d="m3 7 9 6 9-6"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
                   <input
                     type="email"
                     id="reg-email"
@@ -378,8 +448,22 @@ export default function AuthScreen({ onLoginSuccess, onDemoLogin, showToast }) {
                 </div>
               </div>
 
+              {/* Criar Senha */}
               <div className="auth-field">
                 <div className="auth-input-row">
+                  <span className="auth-input-icon" aria-hidden="true">
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    >
+                      <rect x="5" y="11" width="14" height="10" rx="2" />
+                      <path d="M8 11V7a4 4 0 0 1 8 0v4" strokeLinecap="round" />
+                    </svg>
+                  </span>
                   <input
                     type="password"
                     id="reg-pass"

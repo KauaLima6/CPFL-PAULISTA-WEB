@@ -396,7 +396,8 @@ body {
     rgba(0, 45, 114, 0.88) 0%,
     rgba(0, 65, 145, 0.62) 38%,
     rgba(0, 45, 114, 0.08) 72%,
-    transparent 100%);
+    transparent 100%
+  );
   display: flex;
   align-items: center;
 }
@@ -5052,7 +5053,7 @@ body {
     font-size: 1.35rem;
   }
 
- /* Matrícula e Base lado a lado */
+  /* Matrícula e Base lado a lado */
   .form-grid-2 {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
@@ -9710,8 +9711,16 @@ body,
 /* Brilho suave no fundo para destacar o efeito de vidro */
 .reports-dashboard {
   background:
-    radial-gradient(circle at 18% 22%, rgba(37, 99, 235, 0.28), transparent 42%),
-    radial-gradient(circle at 82% 70%, rgba(14, 165, 233, 0.22), transparent 45%),
+    radial-gradient(
+      circle at 18% 22%,
+      rgba(37, 99, 235, 0.28),
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 82% 70%,
+      rgba(14, 165, 233, 0.22),
+      transparent 45%
+    ),
     linear-gradient(180deg, #061c3d 0%, #0a2a57 100%) !important;
 }
 
