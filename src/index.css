@@ -9022,56 +9022,112 @@ body,
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-/* ================= TABELA DE MANUTENÇÕES SEM ROLAGEM HORIZONTAL ================= */
+/* ================= ESTILO FINAL DA TABELA (REFERÊNCIA) ================= */
 .mv-table-wrap,
 .mv-table-card .table-responsive {
   width: 100%;
   overflow-x: hidden !important;
+  border-radius: 14px;
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  background: rgba(5, 21, 52, 0.92);
 }
 
 .mv-table-wrap table,
 .mv-table {
   width: 100% !important;
   table-layout: fixed !important;
-  border-collapse: collapse;
+  border-collapse: collapse !important;
 }
 
-.mv-table th,
-.mv-table td {
-  padding: 10px 8px !important;
-  font-size: 0.78rem !important;
+.mv-table thead th {
+  background: linear-gradient(180deg, rgba(16, 52, 108, 0.96) 0%, rgba(10, 34, 76, 0.98) 100%) !important;
+  color: #f8fafc !important;
+  font-size: 0.84rem !important;
+  font-weight: 600 !important;
+  text-align: left !important;
+  padding: 15px 14px !important;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.22) !important;
+  white-space: nowrap;
+}
+
+.mv-table thead th:last-child,
+.mv-table tbody td:last-child {
+  text-align: center !important;
+}
+
+.mv-table tbody tr {
+  background: rgba(5, 20, 50, 0.86);
+  border-bottom: 1px solid rgba(30, 64, 120, 0.35);
+  transition: background-color 0.15s ease;
+}
+
+.mv-table tbody tr:hover {
+  background: rgba(12, 38, 84, 0.72);
+}
+
+.mv-table tbody td {
+  padding: 16px 14px !important;
+  font-size: 0.86rem !important;
+  color: #e2e8f0 !important;
+  vertical-align: middle !important;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  vertical-align: middle;
 }
 
-/* Permite quebrar nomes longos de subestações sem estourar a largura */
-.mv-table td:nth-child(3),
-.mv-table td:nth-child(4),
-.mv-table th:nth-child(3),
-.mv-table th:nth-child(4) {
-  white-space: normal;
-  word-break: break-word;
-  line-height: 1.25;
+.mv-table tbody td:nth-child(2) {
+  font-weight: 600;
+  color: #f8fafc !important;
 }
 
-/* Badge de status compacto para não cortar "Agendada" */
-.mv-table td:nth-child(6) .badge,
-.mv-table td:nth-child(6) span {
-  display: inline-flex;
+.mv-table tbody td:nth-child(3),
+.mv-table tbody td:nth-child(4) {
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+/* Etiqueta de status em pílula azul */
+.mv-table tbody td:nth-child(6) .badge,
+.mv-table tbody td:nth-child(6) span,
+.mv-status-pill {
+  display: inline-flex !important;
   align-items: center;
   justify-content: center;
-  max-width: 100%;
-  padding: 4px 8px !important;
-  font-size: 0.72rem !important;
-  white-space: nowrap;
+  padding: 5px 14px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%) !important;
+  color: #ffffff !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  box-shadow: 0 2px 10px rgba(2, 132, 199, 0.35);
 }
 
-@media (max-width: 1200px) {
-  .mv-table th,
-  .mv-table td {
-    padding: 8px 6px !important;
-    font-size: 0.73rem !important;
+/* Botão de ação (ícone de olho) */
+.mv-table tbody td:last-child button,
+.mv-table tbody td:last-child a {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 34px;
+  border-radius: 9px !important;
+  background: rgba(11, 36, 78, 0.92) !important;
+  border: 1px solid rgba(56, 189, 248, 0.38) !important;
+  color: #bae6fd !important;
+  cursor: pointer;
+}
+
+.mv-table tbody td:last-child button:hover,
+.mv-table tbody td:last-child a:hover {
+  border-color: #38bdf8 !important;
+  background: rgba(16, 52, 108, 0.95) !important;
+}
+
+@media (max-width: 1180px) {
+  .mv-table thead th,
+  .mv-table tbody td {
+    padding: 13px 10px !important;
+    font-size: 0.8rem !important;
   }
 }
