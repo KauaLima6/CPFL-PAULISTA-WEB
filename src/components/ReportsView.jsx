@@ -215,7 +215,15 @@ export default function ReportsView({ relays = [], allStatuses = [] }) {
   }, [relays, showAllActivities]);
 
   return (
-    <div className="reports-dashboard">
+    <div
+      className="reports-dashboard"
+      style={{
+        background: "linear-gradient(180deg, #061c3d 0%, #0a2a57 100%)",
+        minHeight: "100vh",
+        padding: "24px",
+        borderRadius: "16px",
+      }}
+    >
       {/* Banner superior */}
       <section className="reports-hero-banner">
         <img
@@ -223,16 +231,6 @@ export default function ReportsView({ relays = [], allStatuses = [] }) {
           alt="Segurança e Confiabilidade em cada detalhe da nossa rede"
           className="reports-hero-bg"
         />
-        <div className="reports-hero-overlay" />
-        <div className="reports-hero-content">
-          <div className="reports-hero-bar" />
-          <div>
-            <h2 className="reports-hero-title">Segurança e Confiabilidade</h2>
-            <p className="reports-hero-subtitle">
-              em cada detalhe da nossa rede.
-            </p>
-          </div>
-        </div>
       </section>
 
       {/* 4 Cards de KPI */}
