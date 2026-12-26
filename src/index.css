@@ -9385,3 +9385,12 @@ body,
   border-color: #38bdf8 !important;
   background: rgba(16, 52, 108, 0.95) !important;
 }
+.reports-page-wrapper {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #061c3d 0%, #0a2a57 100%);
+  padding-bottom: 40px;
+}
+
+.reports-page-wrapper .main-container {
+  background: transparent;
+}
