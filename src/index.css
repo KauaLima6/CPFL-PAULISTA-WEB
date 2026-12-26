@@ -6871,16 +6871,19 @@ body {
 
 .hp-news-body {
   display: flex;
+  flex-direction: column;
   gap: 12px;
-  align-items: flex-start;
 }
 
 .hp-news-thumb {
-  width: 82px;
-  height: 62px;
-  border-radius: 10px;
+  display: block;
+  width: 100%;
+  height: auto;
   object-fit: cover;
-  flex-shrink: 0;
+  border-radius: 16px;
+  border: 1px solid rgba(147, 197, 253, 0.25);
+  box-shadow: none;
+  box-sizing: border-box;
 }
 
 .hp-news-date {
