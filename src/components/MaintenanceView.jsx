@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 
 const ACTION_TYPES = [
-  "Transferência",
+  "Em operação",
   "Comissionamento",
   "Estoque",
   "Manutenção",
