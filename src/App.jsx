@@ -54,6 +54,60 @@ export default function App() {
   const canEdit = session?.mode === "user" && Boolean(session?.token);
   const isDemo = session?.mode === "demo";
 
+  useEffect(() => {
+  const applyScheduledMaintenances = () => {
+    const now = new Date();
+    const dueItems = maintenances.filter((m) => {
+      if (m.autoApplied || m.status === "Concluída" || !m.dataProgramada) {
+        return false;
+      }
+      const timePart = m.horario && m.horario.trim() ? m.horario.trim() : "00:00";
+      const scheduledAt = new Date(`${m.dataProgramada}T${timePart}:00`);
+      return !Number.isNaN(scheduledAt.getTime()) && scheduledAt <= now;
+    });
+
+    if (dueItems.length === 0) return;
+
+    // Atualiza o cadastro dos relés com destino e tipo de ação se forem diferentes
+    setRelays((prevRelays) =>
+      prevRelays.map((relay) => {
+        const match = dueItems.find(
+          (m) =>
+            String(m.relayId) === String(relay.id) ||
+            (m.relayTag &&
+              (relay.numOp === m.relayTag || relay.modelo === m.relayTag)),
+        );
+        if (!match) return relay;
+
+        const updated = { ...relay };
+        if (match.destino && match.destino !== relay.subestacao) {
+          updated.subestacao = match.destino;
+        }
+        if (match.tipo && match.tipo !== relay.status) {
+          updated.status = match.tipo;
+        }
+        return updated;
+      }),
+    );
+
+    // Marca as manutenções aplicadas como Concluídas para não rodar novamente
+    const dueIds = new Set(dueItems.map((m) => m.id));
+    setMaintenances((prev) =>
+      prev.map((m) =>
+        dueIds.has(m.id) ? { ...m, status: "Concluída", autoApplied: true } : m,
+      ),
+    );
+
+    showToast?.(
+      `✅ ${dueItems.length} manutenção(ões) aplicada(s) automaticamente no cadastro.`,
+    );
+  };
+
+  applyScheduledMaintenances();
+  const interval = setInterval(applyScheduledMaintenances, 30000);
+  return () => clearInterval(interval);
+}, [maintenances, setRelays, setMaintenances]);
+
   const showToast = useCallback((msg) => {
     setToastMsg(msg);
     clearTimeout(toastTimer.current);

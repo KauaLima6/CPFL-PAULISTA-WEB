@@ -45,7 +45,7 @@ export default function MaintenanceView({
   const [selectedRelayId, setSelectedRelayId] = useState("");
   const [origem, setOrigem] = useState("");
   const [destino, setDestino] = useState("");
-  const [tipo, setTipo] = useState("Comissionamento");
+  const [tipo, setTipo] = useState("");
   const [dataProgramada, setDataProgramada] = useState("");
   const [horario, setHorario] = useState("");
   const [observacoes, setObservacoes] = useState("");
@@ -130,7 +130,7 @@ export default function MaintenanceView({
     setSelectedRelayId("");
     setOrigem("");
     setDestino("");
-    setTipo("Comissionamento");
+    setTipo("");
     setDataProgramada("");
     setHorario("");
     setObservacoes("");
@@ -142,10 +142,10 @@ export default function MaintenanceView({
       showToast?.("🔒 Apenas técnicos podem programar manutenções.");
       return;
     }
-    if (!selectedRelayId || !origem || !destino || !dataProgramada) {
-      showToast?.("Preencha o relé, a subestação, o destino e a data.");
-      return;
-    }
+   if (!selectedRelayId || !origem || !destino || !tipo || !dataProgramada) {
+  showToast?.("Preencha o relé, origem, destino, tipo de ação e a data.");
+  return;
+}
 
     const relay = relays.find((r) => String(r.id) === String(selectedRelayId));
     if (!relay) return;
@@ -727,6 +727,18 @@ export default function MaintenanceView({
                     </option>
                   ))}
                 </select>
+                <select
+  value={tipo}
+  onChange={(e) => setTipo(e.target.value)}
+  required
+>
+  <option value="">Selecione...</option>
+  {ACTION_TYPES.map((t) => (
+    <option key={t} value={t}>
+      {t}
+    </option>
+  ))}
+</select>
               </label>
             </div>
 

@@ -8792,3 +8792,97 @@ body,
   border: 1px solid rgba(125, 211, 252, 0.55);
   box-shadow: 0 6px 20px rgba(14, 165, 233, 0.42);
 }
+/* ================= ESTILO LIMPO DOS CAMPOS (IGUAL FOTO 3) ================= */
+.mv-form-card .mv-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mv-form-card .mv-field > span {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #dbeafe;
+  letter-spacing: 0.01em;
+}
+
+.mv-form-card .mv-field select,
+.mv-form-card .mv-field input,
+.mv-form-card .mv-field textarea {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 0 13px;
+  border-radius: 10px !important;
+  background-color: rgba(8, 29, 68, 0.92) !important;
+  border: 1px solid rgba(56, 189, 248, 0.34) !important;
+  color: #f8fafc !important;
+  font-size: 0.85rem !important;
+  font-weight: 500;
+  box-shadow: inset 0 1px 2px rgba(2, 10, 28, 0.4) !important;
+  outline: none !important;
+  color-scheme: dark;
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.mv-form-card .mv-field textarea {
+  height: auto !important;
+  min-height: 96px;
+  padding: 11px 13px !important;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.mv-form-card .mv-field select:hover,
+.mv-form-card .mv-field input:hover,
+.mv-form-card .mv-field textarea:hover {
+  border-color: rgba(56, 189, 248, 0.62) !important;
+}
+
+.mv-form-card .mv-field select:focus,
+.mv-form-card .mv-field input:focus,
+.mv-form-card .mv-field textarea:focus {
+  background-color: rgba(11, 38, 86, 0.98) !important;
+  border-color: #38bdf8 !important;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18) !important;
+}
+
+.mv-form-card .mv-field select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 34px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 11px center !important;
+}
+
+.mv-form-card .mv-input-icon-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.mv-form-card .mv-input-icon {
+  position: absolute;
+  left: 12px;
+  z-index: 2;
+  pointer-events: none;
+  stroke: #7dd3fc;
+}
+
+.mv-form-card .mv-input-icon-wrap input,
+.mv-form-card .mv-input-icon-wrap select {
+  padding-left: 36px !important;
+}
+
+.mv-form-card .mv-field input[type="date"]::-webkit-calendar-picker-indicator,
+.mv-form-card .mv-field input[type="time"]::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
