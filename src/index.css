@@ -8475,3 +8475,296 @@ body,
   border: 1px solid rgba(74, 222, 128, 0.45);
   color: #86efac;
 }
+/* ================= BANNER SUPERIOR (PROGRAMAR MANUTENÇÃO) ================= */
+.mv-hero {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  min-height: 126px;
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  background:
+    radial-gradient(circle at 74% 48%, rgba(34, 167, 255, 0.34) 0%, rgba(14, 165, 233, 0.08) 42%, rgba(4, 20, 52, 0) 70%),
+    linear-gradient(105deg, #041538 0%, #072459 48%, #0b397f 100%);
+  box-shadow:
+    0 14px 32px rgba(2, 10, 28, 0.5),
+    inset 0 1px 0 rgba(125, 211, 252, 0.16);
+}
+
+.mv-hero-towers {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 62%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.mv-hero-content {
+  padding: 22px 30px;
+}
+
+.mv-hero-icon {
+  width: auto;
+  height: auto;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0;
+  filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.45));
+}
+
+.mv-hero-left h1 {
+  font-size: 1.95rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.mv-hero-left p {
+  font-size: 0.92rem;
+  color: rgba(226, 232, 240, 0.88);
+  max-width: 560px;
+}
+
+.mv-hero-logo {
+  height: 54px;
+  opacity: 0.95;
+  filter: brightness(0) invert(1) drop-shadow(0 2px 10px rgba(0, 0, 0, 0.35));
+}
+/* ================= AJUSTE FINO DO CARD DE CADASTRO (IGUAL FOTO 1) ================= */
+.mv-form-card {
+  border-radius: 16px;
+  padding: 22px 22px 20px;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 33, 78, 0.92) 0%,
+    rgba(4, 19, 50, 0.96) 100%
+  );
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  box-shadow:
+    0 14px 34px rgba(2, 10, 28, 0.55),
+    0 0 18px rgba(14, 165, 233, 0.14),
+    inset 0 1px 0 rgba(125, 211, 252, 0.18);
+}
+
+.mv-form-header {
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+}
+
+/* Ícone solto com brilho azul, sem a caixinha quadrada */
+.mv-form-icon {
+  width: auto;
+  height: auto;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0;
+  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.5));
+}
+
+.mv-form-icon svg {
+  width: 34px;
+  height: 34px;
+}
+
+.mv-form-title h3 {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.mv-form-title span {
+  color: #94a3b8;
+  font-size: 0.82rem;
+}
+
+.mv-field {
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+/* Campos com fundo azul-marinho translúcido e borda ciano nítida */
+.mv-field select,
+.mv-field input,
+.mv-field textarea {
+  background: rgba(11, 38, 86, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  border-radius: 9px;
+  padding: 10px 12px;
+  color: #f8fafc;
+  font-size: 0.85rem;
+  box-shadow: inset 0 1px 2px rgba(2, 10, 28, 0.35);
+}
+
+.mv-field select:hover,
+.mv-field input:hover,
+.mv-field textarea:hover {
+  border-color: rgba(56, 189, 248, 0.6);
+}
+
+.mv-field select:focus,
+.mv-field input:focus,
+.mv-field textarea:focus {
+  border-color: #38bdf8;
+  background: rgba(12, 43, 96, 0.88);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+}
+
+/* Setinha limpa nos selects */
+.mv-field select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+}
+
+/* Ícones internos (chave, calendário, relógio) mais claros e alinhados */
+.mv-input-icon {
+  left: 11px;
+  stroke: #94a3b8;
+}
+
+.mv-input-icon-wrap select,
+.mv-input-icon-wrap input {
+  padding-left: 34px;
+}
+
+/* Deixa o ícone nativo de data/hora discreto para não brigar com o ícone da esquerda */
+.mv-field input[type="date"]::-webkit-calendar-picker-indicator,
+.mv-field input[type="time"]::-webkit-calendar-picker-indicator {
+  opacity: 0.55;
+  cursor: pointer;
+}
+
+.mv-btn-cancel {
+  background: rgba(12, 37, 82, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.34);
+  border-radius: 9px;
+}
+
+.mv-btn-submit {
+  background: linear-gradient(90deg, #0284c7 0%, #0ea5e9 55%, #22a7ff 100%);
+  border: 1px solid rgba(125, 211, 252, 0.55);
+  border-radius: 9px;
+  box-shadow: 0 6px 18px rgba(14, 165, 233, 0.4);
+}
+/* ================= CAMPOS DO FORMULÁRIO IDÊNTICOS À FOTO 2 ================= */
+.mv-form {
+  gap: 14px;
+}
+
+.mv-field-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.mv-field {
+  min-width: 0;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.mv-field > span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Fundo azul-marinho translúcido uniforme + borda fina azul claro */
+.mv-field select,
+.mv-field input,
+.mv-field textarea {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border-radius: 8px;
+  background-color: rgba(15, 43, 92, 0.78) !important;
+  border: 1px solid rgba(96, 165, 250, 0.36) !important;
+  color: #f1f5f9 !important;
+  font-size: 0.84rem;
+  font-weight: 500;
+  outline: none;
+  box-shadow: none !important;
+  color-scheme: dark;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.mv-field textarea {
+  height: auto;
+  min-height: 94px;
+  padding: 10px 12px;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.mv-field select:hover,
+.mv-field input:hover,
+.mv-field textarea:hover {
+  border-color: rgba(96, 165, 250, 0.6) !important;
+}
+
+.mv-field select:focus,
+.mv-field input:focus,
+.mv-field textarea:focus {
+  background-color: rgba(18, 52, 110, 0.9) !important;
+  border-color: #38bdf8 !important;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18) !important;
+}
+
+/* Opções do dropdown no mesmo tema escuro */
+.mv-field select option {
+  background-color: #08204a;
+  color: #f8fafc;
+}
+
+/* Setinha discreta nos selects */
+.mv-field select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 30px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+
+/* Wrapper dos campos com ícone à esquerda (Tipo, Data e Horário) */
+.mv-input-icon-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.mv-input-icon {
+  position: absolute;
+  left: 11px;
+  z-index: 2;
+  pointer-events: none;
+  stroke: #94a3b8;
+}
+
+.mv-input-icon-wrap select,
+.mv-input-icon-wrap input {
+  padding-left: 34px !important;
+}
+
+/* Remove o ícone duplicado da direita no date/time mantendo o clique funcionando */
+.mv-field input[type="date"]::-webkit-calendar-picker-indicator,
+.mv-field input[type="time"]::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}

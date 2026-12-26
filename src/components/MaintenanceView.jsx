@@ -174,21 +174,94 @@ export default function MaintenanceView({
     <div className="mv-page">
       {/* Banner superior */}
       <section className="mv-hero">
+        {/* Silhueta sutil das torres de transmissão ao fundo */}
+        <svg
+          className="mv-hero-towers"
+          viewBox="0 0 600 180"
+          fill="none"
+          preserveAspectRatio="xMaxYMid slice"
+          aria-hidden="true"
+        >
+          <path
+            d="M0 78 Q180 105 340 62 T600 52 M0 98 Q190 125 340 82 T600 74"
+            stroke="#38BDF8"
+            strokeOpacity="0.22"
+            strokeWidth="1.4"
+          />
+          <g
+            stroke="#7DD3FC"
+            strokeOpacity="0.26"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M350 180 L368 42 L386 180 M355 140 L381 140 M359 108 L377 108 M363 78 L373 78" />
+            <path d="M342 62 L394 62 M348 84 L388 84 M357 140 L377 108 M381 140 L359 108" />
+            <path d="M475 180 L498 24 L521 180 M481 134 L515 134 M486 98 L510 98 M491 66 L505 66" />
+            <path d="M462 50 L534 50 M470 76 L526 76 M483 134 L510 98 M515 134 L486 98" />
+          </g>
+        </svg>
+
         <div className="mv-hero-content">
           <div className="mv-hero-left">
             <div className="mv-hero-icon">
-              <svg
-                width="34"
-                height="34"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="#38BDF8"
-                strokeWidth="2"
-              >
-                <rect x="3" y="4" width="18" height="17" rx="3" />
-                <path d="M8 2v4M16 2v4M3 9h18" strokeLinecap="round" />
-                <circle cx="16.5" cy="16.5" r="3" />
-                <path d="M16.5 15.2v1.3l1 .6" strokeLinecap="round" />
+              <svg width="50" height="50" viewBox="0 0 28 28" fill="none">
+                <rect
+                  x="3"
+                  y="5.5"
+                  width="18.5"
+                  height="17"
+                  rx="3.2"
+                  fill="#0EA5E9"
+                  fillOpacity="0.14"
+                  stroke="#38BDF8"
+                  strokeWidth="2.1"
+                />
+                <path
+                  d="M8.5 3v4.5M16 3v4.5M3 10.5h18.5"
+                  stroke="#38BDF8"
+                  strokeWidth="2.1"
+                  strokeLinecap="round"
+                />
+                <rect
+                  x="6.5"
+                  y="13.5"
+                  width="2.6"
+                  height="2.6"
+                  rx="0.6"
+                  fill="#38BDF8"
+                />
+                <rect
+                  x="11"
+                  y="13.5"
+                  width="2.6"
+                  height="2.6"
+                  rx="0.6"
+                  fill="#38BDF8"
+                />
+                <rect
+                  x="6.5"
+                  y="17.5"
+                  width="2.6"
+                  height="2.6"
+                  rx="0.6"
+                  fill="#38BDF8"
+                />
+                <circle
+                  cx="20.5"
+                  cy="20"
+                  r="5.2"
+                  fill="#062152"
+                  stroke="#38BDF8"
+                  strokeWidth="2"
+                />
+                <path
+                  d="M20.5 17.5V20l1.8 1.1"
+                  stroke="#38BDF8"
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
             </div>
             <div>
