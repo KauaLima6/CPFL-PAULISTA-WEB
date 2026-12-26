@@ -516,7 +516,7 @@ export default function HomeView({
           </div>
           <div className="hp-news-body">
             <img
-              src="/img/opa.jpeg"
+              src="./img/opa.jpeg"
               alt="Comunicado"
               className="hp-news-thumb"
             />
