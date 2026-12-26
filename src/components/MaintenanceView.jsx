@@ -119,7 +119,10 @@ export default function MaintenanceView({
     if (relay) {
       const sub = (relay.subestacao || "").trim().toUpperCase();
       setOrigem(sub);
-      setDestino(sub);
+      setDestino("");
+    } else {
+      setOrigem("");
+      setDestino("");
     }
   }
 
@@ -174,7 +177,6 @@ export default function MaintenanceView({
     <div className="mv-page">
       {/* Banner superior */}
       <section className="mv-hero">
-        {/* Silhueta sutil das torres de transmissão ao fundo */}
         <svg
           className="mv-hero-towers"
           viewBox="0 0 600 180"
@@ -647,7 +649,7 @@ export default function MaintenanceView({
           </section>
         </div>
 
-        {/* Painel direito: Formulário */}
+        {/* Painel direito: Formulário em grade 2 - 2 - 2 */}
         <aside className="mv-form-card">
           <div className="mv-form-header">
             <div className="mv-form-title">
@@ -693,25 +695,24 @@ export default function MaintenanceView({
           </div>
 
           <form onSubmit={handleSubmit} className="mv-form">
-            {/* Relé (TAG) — mostra apenas o número do relé */}
-            <label className="mv-field">
-              <span>Relé (TAG)</span>
-              <select
-                value={selectedRelayId}
-                onChange={(e) => handleSelectRelay(e.target.value)}
-                required
-              >
-                <option value="">Selecione o relé...</option>
-                {relays.map((r) => (
-                  <option key={r.id} value={r.id}>
-                    {r.numOp || r.modelo || r.equipamento || `Relé ${r.id}`}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            {/* Subestação de Origem e Destino */}
+            {/* Linha 1: Relé (TAG) | Subestação de Origem */}
             <div className="mv-field-row">
+              <label className="mv-field">
+                <span>Relé (TAG)</span>
+                <select
+                  value={selectedRelayId}
+                  onChange={(e) => handleSelectRelay(e.target.value)}
+                  required
+                >
+                  <option value="">Selecione o relé...</option>
+                  {relays.map((r) => (
+                    <option key={r.id} value={r.id}>
+                      {r.numOp || r.modelo || r.equipamento || `Relé ${r.id}`}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
               <label className="mv-field">
                 <span>Subestação de Origem</span>
                 <select
@@ -727,7 +728,10 @@ export default function MaintenanceView({
                   ))}
                 </select>
               </label>
+            </div>
 
+            {/* Linha 2: Subestação de Destino | Tipo de Ação */}
+            <div className="mv-field-row">
               <label className="mv-field">
                 <span>Subestação de Destino</span>
                 <select
@@ -743,41 +747,40 @@ export default function MaintenanceView({
                   ))}
                 </select>
               </label>
+
+              <label className="mv-field">
+                <span>Tipo de Ação</span>
+                <div className="mv-input-icon-wrap">
+                  <svg
+                    className="mv-input-icon"
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#94A3B8"
+                    strokeWidth="2"
+                  >
+                    <path
+                      d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-2.6 2-2.8z"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  <select
+                    value={tipo}
+                    onChange={(e) => setTipo(e.target.value)}
+                    required
+                  >
+                    {ACTION_TYPES.map((t) => (
+                      <option key={t} value={t}>
+                        {t}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </label>
             </div>
 
-            {/* Tipo de Ação */}
-            <label className="mv-field">
-              <span>Tipo de Ação</span>
-              <div className="mv-input-icon-wrap">
-                <svg
-                  className="mv-input-icon"
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#94A3B8"
-                  strokeWidth="2"
-                >
-                  <path
-                    d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-2.6 2-2.8z"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-                <select
-                  value={tipo}
-                  onChange={(e) => setTipo(e.target.value)}
-                  required
-                >
-                  {ACTION_TYPES.map((t) => (
-                    <option key={t} value={t}>
-                      {t}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </label>
-
-            {/* Data Programada e Horário */}
+            {/* Linha 3: Data Programada | Horário */}
             <div className="mv-field-row">
               <label className="mv-field">
                 <span>Data Programada</span>

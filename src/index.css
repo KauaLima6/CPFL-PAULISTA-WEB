@@ -8768,3 +8768,27 @@ body,
   opacity: 0;
   cursor: pointer;
 }
+/* ================= CORES E BORDAS DO FORMULÁRIO (IGUAL FOTO 1) ================= */
+.mv-field select,
+.mv-field input,
+.mv-field textarea {
+  background-color: rgba(14, 42, 92, 0.72) !important;
+  border: 1px solid rgba(56, 189, 248, 0.34) !important;
+  border-radius: 8px;
+}
+
+.mv-input-icon {
+  stroke: #7dd3fc;
+}
+
+.mv-btn-cancel {
+  background: rgba(13, 39, 86, 0.85);
+  border: 1px solid rgba(96, 165, 250, 0.32);
+  color: #e2e8f0;
+}
+
+.mv-btn-submit {
+  background: linear-gradient(90deg, #0284c7 0%, #0ea5e9 50%, #38bdf8 100%);
+  border: 1px solid rgba(125, 211, 252, 0.55);
+  box-shadow: 0 6px 20px rgba(14, 165, 233, 0.42);
+}
