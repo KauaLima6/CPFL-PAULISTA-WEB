@@ -6,6 +6,7 @@ import ViewModal from "./components/ViewModal";
 import Footer from "./components/Footer";
 import ConfirmModal from "./components/ConfirmModal";
 import ReportsView from "./components/ReportsView";
+import HomeView from "./components/HomeView";
 
 import {
   apiRequest,
@@ -396,70 +397,79 @@ export default function App() {
         />
       ) : (
         <>
-          <div className="app-shell">
-            {/* Sidebar esquerda */}
-            <aside className="app-sidebar">
-              <div className="sidebar-brand">
-                <img
-                  src="/img/background-removed.png"
-                  alt="CPFL Paulista"
-                  className="sidebar-logo-img"
-                />
-              </div>
+        <div className="app-shell">
+  {/* Sidebar esquerda */}
+  <aside className="app-sidebar">
+    <div className="sidebar-brand">
+      <img
+        src="/img/background-removed.png"
+        alt="CPFL Paulista"
+        className="sidebar-logo-img"
+      />
+    </div>
 
-              <nav className="sidebar-nav">
-                <button
-                  type="button"
-                  className={`sidebar-item ${activeNav === "inicio" ? "active" : ""}`}
-                  onClick={() => setActiveNav("inicio")}
-                >
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
-                    <path d="M12 3 3 10.5h2.5V20h5v-5.5h3V20h5v-9.5H21L12 3Z" />
-                  </svg>
-                  <span>Início</span>
-                </button>
+    <nav className="sidebar-nav">
+      <button
+        type="button"
+        className={`sidebar-item ${activeNav === "inicio" ? "active" : ""}`}
+        onClick={() => setActiveNav("inicio")}
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 3 3 10.5h2.5V20h5v-5.5h3V20h5v-9.5H21L12 3Z" />
+        </svg>
+        <span>Início</span>
+      </button>
 
-                <button
-                  type="button"
-                  className={`sidebar-item ${activeNav === "relatorios" ? "active" : ""}`}
-                  onClick={() => setActiveNav("relatorios")}
-                >
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
-                    <path d="M4 19h4V9H4v10Zm6 0h4V5h-4v14Zm6 0h4v-7h-4v7Z" />
-                  </svg>
-                  <span>Relatórios</span>
-                </button>
+      <button
+        type="button"
+        className={`sidebar-item ${activeNav === "reles" ? "active" : ""}`}
+        onClick={() => setActiveNav("reles")}
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.1"
+        >
+          <rect x="4" y="3" width="16" height="18" rx="2.5" />
+          <path d="M8 8h8M8 12h8M8 16h5" strokeLinecap="round" />
+        </svg>
+        <span>Relés de Proteção</span>
+      </button>
 
-                <button
-                  type="button"
-                  className={`sidebar-item ${activeNav === "configuracoes" ? "active" : ""}`}
-                  onClick={() => setActiveNav("configuracoes")}
-                >
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.1"
-                  >
-                    <circle cx="12" cy="12" r="3" />
-                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
-                  </svg>
-                  <span>Configurações</span>
-                </button>
-              </nav>
-            </aside>
+      <button
+        type="button"
+        className={`sidebar-item ${activeNav === "relatorios" ? "active" : ""}`}
+        onClick={() => setActiveNav("relatorios")}
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M4 19h4V9H4v10Zm6 0h4V5h-4v14Zm6 0h4v-7h-4v7Z" />
+        </svg>
+        <span>Relatórios</span>
+      </button>
+
+      <button
+        type="button"
+        className={`sidebar-item ${activeNav === "configuracoes" ? "active" : ""}`}
+        onClick={() => setActiveNav("configuracoes")}
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.1"
+        >
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+        </svg>
+        <span>Configurações</span>
+      </button>
+    </nav>
+  </aside>
 
             {/* Área principal à direita */}
             <div className="app-content-area">
