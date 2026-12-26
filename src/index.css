@@ -363,13 +363,6 @@ body {
 
 /* ================= HERO BANNER ================= */
 
-/* Remove a faixa escura atrás do banner para aparecer o mesmo azul da página */
-.hero-banner-wrapper,
-main > section:has(.hero-banner),
-main > div:has(.hero-banner) {
-  background: transparent !important;
-}
-
 .hero-banner {
   position: relative;
   display: block;
@@ -6532,7 +6525,7 @@ body {
   overflow: hidden;
   border: none !important;
   outline: none !important;
-  background: #071936 !important;
+  background: linear-gradient(180deg, #061c3d 0%, #0a2a57 100%) !important;
 }
 
 /* Na aba Relatórios, não pinta o fundo atrás do header escuro */
