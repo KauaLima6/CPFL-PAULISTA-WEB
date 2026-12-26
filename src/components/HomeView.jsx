@@ -43,19 +43,19 @@ export default function HomeView({
       id: "reles",
       title: "Consultar Relés",
       desc: "Visualize informações dos relés de proteção",
-      color: "#38BDF8",
+      color: "#22A7FF",
       onClick: () => onNavigate?.("reles"),
       icon: (
         <svg
-          width="24"
-          height="24"
+          width="36"
+          height="36"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          strokeWidth="2.2"
+          strokeWidth="2.6"
         >
-          <circle cx="11" cy="11" r="7" />
-          <path d="M20 20l-3.5-3.5" strokeLinecap="round" />
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <path d="M20 20l-4.5-4.5" strokeLinecap="round" />
         </svg>
       ),
     },
@@ -63,11 +63,19 @@ export default function HomeView({
       id: "relatorios",
       title: "Relatórios",
       desc: "Acesse relatórios e indicadores",
-      color: "#3B82F6",
+      color: "#22A7FF",
       onClick: () => onNavigate?.("relatorios"),
       icon: (
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M4 19h4V10H4v9Zm6 0h4V5h-4v14Zm6 0h4v-6h-4v6Z" />
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="13" width="4" height="8" rx="1.2" fill="#22A7FF" />
+          <rect x="10" y="9" width="4" height="12" rx="1.2" fill="#22A7FF" />
+          <rect x="17" y="4" width="4" height="17" rx="1.2" fill="#22A7FF" />
+          <path
+            d="M3 10c4-1 8-3.5 13-6"
+            stroke="#7DD3FC"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
         </svg>
       ),
     },
@@ -75,21 +83,25 @@ export default function HomeView({
       id: "exportar",
       title: "Exportar Dados",
       desc: "Baixe informações em formato Excel",
-      color: "#60A5FA",
+      color: "#22A7FF",
       onClick: () => onExportExcel?.(),
       icon: (
         <svg
-          width="24"
-          height="24"
+          width="36"
+          height="36"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          strokeWidth="2.2"
+          strokeWidth="2.6"
         >
           <path
-            d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"
+            d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5"
             strokeLinecap="round"
             strokeLinejoin="round"
+          />
+          <path
+            d="M4 16.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2.5"
+            strokeLinecap="round"
           />
         </svg>
       ),
@@ -98,19 +110,11 @@ export default function HomeView({
       id: "configuracoes",
       title: "Configurações",
       desc: "Personalize suas preferências",
-      color: "#7DD3FC",
+      color: "#22A7FF",
       onClick: () => onNavigate?.("configuracoes"),
       icon: (
-        <svg
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.1"
-        >
-          <circle cx="12" cy="12" r="3" />
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c0 .66.39 1.26 1 1.51.31.13.65.2 1 .2H21a2 2 0 1 1 0 4h-.09c-.66 0-1.26.39-1.51 1Z" />
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="#22A7FF">
+          <path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.05 7.05 0 0 0-1.63-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54c-.58.23-1.12.54-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.7 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.39.3.6.22l2.39-.96c.5.4 1.05.72 1.63.94l.36 2.54c.05.24.25.42.5.42h3.84c.25 0 .45-.18.5-.42l.36-2.54c.58-.23 1.12-.54 1.63-.94l2.39.96c.22.08.47 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z" />
         </svg>
       ),
     },
@@ -154,16 +158,37 @@ export default function HomeView({
       <section className="hp-kpi-grid">
         <div className="hp-kpi-card">
           <div className="hp-kpi-icon blue">
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-            >
-              <rect x="4" y="4" width="16" height="16" rx="3" />
-              <path d="M8 9h8M8 13h8M8 17h5" strokeLinecap="round" />
+            <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+              <path
+                d="M12 18h24v18H12V18Z"
+                stroke="#22A7FF"
+                strokeWidth="3"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M8 36h32"
+                stroke="#22A7FF"
+                strokeWidth="3.2"
+                strokeLinecap="round"
+              />
+              <path
+                d="M16 18V9m8 9V6m8 12V9"
+                stroke="#22A7FF"
+                strokeWidth="3"
+                strokeLinecap="round"
+              />
+              <path
+                d="M14 12h4m4-3h4m4 3h4"
+                stroke="#22A7FF"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+              />
+              <path
+                d="M19 24v6m5-6v6m5-6v6"
+                stroke="#22A7FF"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+              />
             </svg>
           </div>
           <div className="hp-kpi-info">
@@ -171,28 +196,45 @@ export default function HomeView({
             <span>Total de Relés</span>
             <small className="blue">↑ 100% base</small>
           </div>
-          <svg className="hp-spark" viewBox="0 0 64 26" fill="none">
+          <svg
+            className="hp-spark"
+            viewBox="0 0 90 36"
+            preserveAspectRatio="none"
+          >
+            <defs>
+              <linearGradient id="spBlue" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#22A7FF" stopOpacity="0.45" />
+                <stop offset="100%" stopColor="#22A7FF" stopOpacity="0" />
+              </linearGradient>
+            </defs>
             <path
-              d="M2 22 C16 20, 24 12, 36 15 C48 18, 54 8, 62 4"
-              stroke="#3B82F6"
-              strokeWidth="2"
+              d="M2 32 C16 30, 24 22, 38 24 C50 26, 62 10, 76 14 C82 16, 86 12, 88 10 L88 36 L2 36 Z"
+              fill="url(#spBlue)"
+            />
+            <path
+              d="M2 32 C16 30, 24 22, 38 24 C50 26, 62 10, 76 14 C82 16, 86 12, 88 10"
+              fill="none"
+              stroke="#22A7FF"
+              strokeWidth="2.4"
+              strokeLinecap="round"
             />
           </svg>
         </div>
 
         <div className="hp-kpi-card">
           <div className="hp-kpi-icon green">
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-            >
-              <circle cx="12" cy="12" r="9" />
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+              <circle
+                cx="12"
+                cy="12"
+                r="9.5"
+                stroke="#22E568"
+                strokeWidth="2.6"
+              />
               <path
-                d="M8.5 12.5l2.5 2.5 4.5-5"
+                d="M8 12.4l2.7 2.7 5.6-5.8"
+                stroke="#22E568"
+                strokeWidth="2.6"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
@@ -203,29 +245,53 @@ export default function HomeView({
             <span>Em Operação</span>
             <small className="green">↑ {stats.pctOperacao}%</small>
           </div>
-          <svg className="hp-spark" viewBox="0 0 64 26" fill="none">
+          <svg
+            className="hp-spark"
+            viewBox="0 0 90 36"
+            preserveAspectRatio="none"
+          >
+            <defs>
+              <linearGradient id="spGreen" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#22E568" stopOpacity="0.45" />
+                <stop offset="100%" stopColor="#22E568" stopOpacity="0" />
+              </linearGradient>
+            </defs>
             <path
-              d="M2 21 C18 19, 26 14, 38 16 C48 18, 55 10, 62 6"
-              stroke="#22C55E"
-              strokeWidth="2"
+              d="M2 32 C18 28, 30 20, 44 21 C56 22, 68 12, 88 8 L88 36 L2 36 Z"
+              fill="url(#spGreen)"
+            />
+            <path
+              d="M2 32 C18 28, 30 20, 44 21 C56 22, 68 12, 88 8"
+              fill="none"
+              stroke="#22E568"
+              strokeWidth="2.4"
+              strokeLinecap="round"
             />
           </svg>
         </div>
 
         <div className="hp-kpi-card">
           <div className="hp-kpi-icon amber">
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.1"
-            >
+            <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
               <path
-                d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-2.6 2-2.8z"
-                strokeLinejoin="round"
+                d="M10 31c0-9 6-16 14-16s14 7 14 16H10Z"
+                fill="#FFB020"
               />
+              <rect
+                x="21"
+                y="10"
+                width="6"
+                height="10"
+                rx="2.5"
+                fill="#FFC84D"
+              />
+              <path
+                d="M16 17v9M32 17v9"
+                stroke="#C77800"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+              <rect x="6" y="29" width="36" height="5" rx="2.5" fill="#FFA000" />
             </svg>
           </div>
           <div className="hp-kpi-info">
@@ -233,30 +299,54 @@ export default function HomeView({
             <span>Em Manutenção</span>
             <small className="amber">↑ {stats.pctManutencao}%</small>
           </div>
-          <svg className="hp-spark" viewBox="0 0 64 26" fill="none">
+          <svg
+            className="hp-spark"
+            viewBox="0 0 90 36"
+            preserveAspectRatio="none"
+          >
+            <defs>
+              <linearGradient id="spAmber" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#FFB020" stopOpacity="0.45" />
+                <stop offset="100%" stopColor="#FFB020" stopOpacity="0" />
+              </linearGradient>
+            </defs>
             <path
-              d="M2 20 C14 22, 26 10, 40 16 C50 20, 56 12, 62 8"
-              stroke="#F59E0B"
-              strokeWidth="2"
+              d="M2 32 C18 28, 28 20, 44 21 C58 22, 70 14, 88 8 L88 36 L2 36 Z"
+              fill="url(#spAmber)"
+            />
+            <path
+              d="M2 32 C18 28, 28 20, 44 21 C58 22, 70 14, 88 8"
+              fill="none"
+              stroke="#FFB020"
+              strokeWidth="2.4"
+              strokeLinecap="round"
             />
           </svg>
         </div>
 
         <div className="hp-kpi-card">
           <div className="hp-kpi-icon purple">
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.1"
-            >
+            <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
               <path
-                d="M4 20h16M7 20V8l5-4 5 4v12M10 12h4"
+                d="M16 40V11l4 4v25M12 40h14"
+                stroke="#B65CFF"
+                strokeWidth="2.8"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
+              <path
+                d="M10 15h28l-6-6H16l-6 6Z"
+                stroke="#B65CFF"
+                strokeWidth="2.6"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M36 15v10m-3 0h6m-3 0v3"
+                stroke="#B65CFF"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+              />
+              <path d="M16 23h4m-4 7h4" stroke="#B65CFF" strokeWidth="2.2" />
             </svg>
           </div>
           <div className="hp-kpi-info">
@@ -264,29 +354,58 @@ export default function HomeView({
             <span>Em Comissionamento</span>
             <small className="purple">↑ {stats.pctObras}%</small>
           </div>
-          <svg className="hp-spark" viewBox="0 0 64 26" fill="none">
+          <svg
+            className="hp-spark"
+            viewBox="0 0 90 36"
+            preserveAspectRatio="none"
+          >
+            <defs>
+              <linearGradient id="spPurple" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#B65CFF" stopOpacity="0.45" />
+                <stop offset="100%" stopColor="#B65CFF" stopOpacity="0" />
+              </linearGradient>
+            </defs>
             <path
-              d="M2 22 C16 18, 28 12, 42 15 C52 17, 57 9, 62 5"
-              stroke="#A855F7"
-              strokeWidth="2"
+              d="M2 32 C16 30, 26 18, 40 20 C54 22, 66 8, 78 13 C83 15, 86 12, 88 9 L88 36 L2 36 Z"
+              fill="url(#spPurple)"
+            />
+            <path
+              d="M2 32 C16 30, 26 18, 40 20 C54 22, 66 8, 78 13 C83 15, 86 12, 88 9"
+              fill="none"
+              stroke="#B65CFF"
+              strokeWidth="2.4"
+              strokeLinecap="round"
             />
           </svg>
         </div>
 
         <div className="hp-kpi-card">
           <div className="hp-kpi-icon cyan">
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.1"
-            >
+            <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
               <path
-                d="M12 2L5 22M12 2l7 20M7 14h10M8.5 9h7"
+                d="M8 38h32"
+                stroke="#18D8D8"
+                strokeWidth="2.8"
+                strokeLinecap="round"
+              />
+              <path
+                d="M12 12h16M14 19h12M12 26h14"
+                stroke="#18D8D8"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+              />
+              <path
+                d="M27 38l8-28 5 28"
+                stroke="#18D8D8"
+                strokeWidth="2.6"
                 strokeLinecap="round"
                 strokeLinejoin="round"
+              />
+              <path
+                d="M30 24h9M31.5 18h6"
+                stroke="#18D8D8"
+                strokeWidth="2.2"
+                strokeLinecap="round"
               />
             </svg>
           </div>
@@ -295,11 +414,27 @@ export default function HomeView({
             <span>Subestações</span>
             <small className="cyan">Ativas</small>
           </div>
-          <svg className="hp-spark" viewBox="0 0 64 26" fill="none">
+          <svg
+            className="hp-spark"
+            viewBox="0 0 90 36"
+            preserveAspectRatio="none"
+          >
+            <defs>
+              <linearGradient id="spCyan" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#18D8D8" stopOpacity="0.45" />
+                <stop offset="100%" stopColor="#18D8D8" stopOpacity="0" />
+              </linearGradient>
+            </defs>
             <path
-              d="M2 20 C16 16, 28 18, 42 10 C52 6, 56 8, 62 4"
-              stroke="#06B6D4"
-              strokeWidth="2"
+              d="M2 33 C18 28, 32 21, 46 21 C60 21, 74 12, 88 6 L88 36 L2 36 Z"
+              fill="url(#spCyan)"
+            />
+            <path
+              d="M2 33 C18 28, 32 21, 46 21 C60 21, 74 12, 88 6"
+              fill="none"
+              stroke="#18D8D8"
+              strokeWidth="2.4"
+              strokeLinecap="round"
             />
           </svg>
         </div>
@@ -308,7 +443,7 @@ export default function HomeView({
       {/* Acesso Rápido */}
       <section className="hp-section">
         <div className="hp-section-title">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="#38BDF8">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF">
             <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
           </svg>
           <h3>Acesso Rápido</h3>
