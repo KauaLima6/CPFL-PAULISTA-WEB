@@ -483,13 +483,14 @@ export default function App() {
 
             {/* Área principal à direita */}
             <div className="app-content-area">
-              <Header
-                session={session}
-                canEdit={canEdit}
-                onExportExcel={handleExportExcel}
-                onNewRelay={triggerNewRelayCamera}
-                onLogout={handleLogout}
-              />
+             <Header
+  activeNav={activeNav}
+  session={session}
+  canEdit={canEdit}
+  onExportExcel={handleExportExcel}
+  onNewRelay={triggerNewRelayCamera}
+  onLogout={handleLogout}
+/>
 
               {isDemo && (
                 <div className="readonly-banner">
