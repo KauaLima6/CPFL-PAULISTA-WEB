@@ -736,7 +736,7 @@ export default function App() {
                 <>
                   <section className="hero-banner">
                     <img
-                      src="./img/kk.jpeg"
+                      src="./img/opa.jpeg"
                       alt="CPFL Paulista - Energia que conecta você a um futuro melhor"
                       className="hero-banner-bg"
                     />
