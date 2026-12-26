@@ -9636,3 +9636,158 @@ body,
   line-height: 1.4;
   color: rgba(255, 255, 255, 0.88);
 }
+@media (max-width: 768px) {
+  /* Fundo vertical de tela cheia no celular */
+  .auth-page-bg {
+    min-height: 100dvh;
+    width: 100%;
+    padding: 0 16px;
+    padding-top: 230px; /* espaço para a logo e a frase no topo da imagem */
+    padding-bottom: 92px; /* espaço para o rodapé "Ambiente seguro" */
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #04193b;
+    background-image: url("/img/celular.jpeg");
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+  }
+
+  /* Esconde a imagem lateral do desktop (no celular ela já está no fundo) */
+  .auth-side-visual {
+    display: none;
+  }
+
+  /* Remove a divisão lado a lado e centraliza o card */
+  .auth-split-card {
+    width: 100%;
+    max-width: 390px;
+    min-height: auto;
+    display: block;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  /* Card translúcido no centro da tela */
+  .auth-form-panel {
+    width: 100%;
+    padding: 24px 20px;
+    box-sizing: border-box;
+    border-radius: 20px;
+    background: rgba(0, 38, 96, 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+
+  .auth-brand-accent {
+    margin: 0 auto 12px;
+  }
+
+  .auth-panel-title {
+    font-size: 1.5rem;
+    text-align: center;
+    color: #ffffff;
+    margin: 0 0 4px;
+  }
+
+  .auth-panel-subtitle {
+    font-size: 0.88rem;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.82);
+    margin: 0 0 18px;
+  }
+
+  /* Abas Entrar / Cadastrar Técnico */
+  .auth-split-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .auth-split-tab {
+    flex: 1;
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: 0.84rem;
+    border-radius: 12px;
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  .auth-split-tab.active {
+    background: linear-gradient(90deg, #0072ce 0%, #00aeef 100%);
+    border-bottom: 2px solid #7dd3fc;
+    color: #ffffff;
+  }
+
+  /* Formulário e campos */
+  .auth-split-form {
+    gap: 14px;
+  }
+
+  .auth-field label,
+  .form-group label {
+    font-size: 0.82rem;
+    color: #e2e8f0;
+  }
+
+  .auth-input-row {
+    width: 100%;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(6, 26, 61, 0.78);
+    border: 1px solid rgba(147, 197, 253, 0.28);
+    box-sizing: border-box;
+  }
+
+  .auth-input-row .form-control,
+  .auth-split-form > .form-group .form-control,
+  .form-grid-2 .form-control {
+    height: 46px;
+    font-size: 0.94rem;
+    color: #ffffff;
+    box-sizing: border-box;
+  }
+
+  /* No cadastro, empilha Matrícula e Base em 1 coluna para não apertar */
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  /* Botão principal "Acessar Sistema" */
+  .auth-submit-btn {
+    width: 100%;
+    height: 48px;
+    border-radius: 12px;
+    font-size: 0.96rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #00aeef 0%, #0072ce 100%);
+    border: none;
+    color: #ffffff;
+  }
+
+  /* Divisor "ou" */
+  .auth-or-divider {
+    margin: 4px 0;
+  }
+
+  /* Botão "Acesso Rápido" */
+  .auth-demo-btn {
+    width: 100%;
+    min-height: 48px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 0.86rem;
+    background: rgba(6, 26, 61, 0.65);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    color: #e0f2fe;
+  }
+}
