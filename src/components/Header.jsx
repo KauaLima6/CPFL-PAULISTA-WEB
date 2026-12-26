@@ -107,11 +107,7 @@ export default function Header({
 
         <span className="home-header-divider" />
 
-        <button
-          type="button"
-          className="home-header-logout"
-          onClick={onLogout}
-        >
+        <button type="button" className="home-header-logout" onClick={onLogout}>
           <svg
             width="18"
             height="18"

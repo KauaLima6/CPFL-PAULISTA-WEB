@@ -142,10 +142,10 @@ export default function MaintenanceView({
       showToast?.("🔒 Apenas técnicos podem programar manutenções.");
       return;
     }
-   if (!selectedRelayId || !origem || !destino || !tipo || !dataProgramada) {
-  showToast?.("Preencha o relé, origem, destino, tipo de ação e a data.");
-  return;
-}
+    if (!selectedRelayId || !origem || !destino || !tipo || !dataProgramada) {
+      showToast?.("Preencha o relé, origem, destino, tipo de ação e a data.");
+      return;
+    }
 
     const relay = relays.find((r) => String(r.id) === String(selectedRelayId));
     if (!relay) return;
@@ -884,10 +884,7 @@ export default function MaintenanceView({
 
       {/* Modal de detalhes */}
       {viewingItem && (
-        <div
-          className="mv-modal-backdrop"
-          onClick={() => setViewingItem(null)}
-        >
+        <div className="mv-modal-backdrop" onClick={() => setViewingItem(null)}>
           <div className="mv-modal" onClick={(e) => e.stopPropagation()}>
             <div className="mv-modal-head">
               <h3>Detalhes da Manutenção</h3>

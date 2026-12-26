@@ -43,8 +43,7 @@ export default function HomeView({
     const today = new Date().toISOString().slice(0, 10);
     const ativas = maintenances
       .filter(
-        (m) =>
-          m.status !== "Concluída" && (m.dataProgramada || "") >= today,
+        (m) => m.status !== "Concluída" && (m.dataProgramada || "") >= today,
       )
       .sort((a, b) => {
         const da = `${a.dataProgramada} ${a.horario || "23:59"}`;
@@ -146,7 +145,7 @@ export default function HomeView({
     <div className="home-portal">
       {/* Banner principal */}
       <section className="hp-hero">
-        <img src="/img/frase.jpeg" alt="" className="hp-hero-bg" />
+        <img src="/img/alice.jpeg" alt="" className="hp-hero-bg" />
         <div className="hp-hero-overlay" />
         <div className="hp-hero-content">
           <div className="hp-hero-text">
@@ -295,10 +294,7 @@ export default function HomeView({
         <div className="hp-kpi-card">
           <div className="hp-kpi-icon amber">
             <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
-              <path
-                d="M10 31c0-9 6-16 14-16s14 7 14 16H10Z"
-                fill="#FFB020"
-              />
+              <path d="M10 31c0-9 6-16 14-16s14 7 14 16H10Z" fill="#FFB020" />
               <rect
                 x="21"
                 y="10"
@@ -313,7 +309,14 @@ export default function HomeView({
                 strokeWidth="2"
                 strokeLinecap="round"
               />
-              <rect x="6" y="29" width="36" height="5" rx="2.5" fill="#FFA000" />
+              <rect
+                x="6"
+                y="29"
+                width="36"
+                height="5"
+                rx="2.5"
+                fill="#FFA000"
+              />
             </svg>
           </div>
           <div className="hp-kpi-info">
