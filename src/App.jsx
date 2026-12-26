@@ -454,12 +454,22 @@ export default function App() {
               novoStatus !== relay.status;
 
             if (mudou) {
+              const agora = getAgoraBrasilia();
+              const nomeUsuario =
+                match.scheduledBy ||
+                session?.user?.name ||
+                session?.user?.nome ||
+                session?.user?.email ||
+                "Equipe CPFL";
+
               const payload = serializeRelayPayload({
                 ...relay,
                 subestacao: novaSubestacao,
                 status: novoStatus,
                 observacao: match.observacoes || relay.observacao,
-                updatedAt: getAgoraBrasilia(),
+                updatedAt: agora,
+                editedBy: nomeUsuario,
+                editedAt: agora,
               });
 
               await apiRequest(
@@ -500,7 +510,15 @@ export default function App() {
     applyScheduledMaintenances();
     const interval = setInterval(applyScheduledMaintenances, 1000);
     return () => clearInterval(interval);
-  }, [maintenances, relays, canEdit, session?.token, loadRelays, showToast]);
+  }, [
+    maintenances,
+    relays,
+    canEdit,
+    session?.token,
+    session?.user,
+    loadRelays,
+    showToast,
+  ]);
 
   async function handleScheduleMaintenance(data) {
     if (!canEdit) {
@@ -520,6 +538,12 @@ export default function App() {
       relayModelo,
     } = data;
 
+    const nomeUsuario =
+      session?.user?.name ||
+      session?.user?.nome ||
+      session?.user?.email ||
+      "Equipe CPFL";
+
     const newEntry = {
       id: Date.now(),
       relayId: relay.id,
@@ -533,6 +557,7 @@ export default function App() {
       observacoes: observacoes || "",
       status: "Pendente",
       autoApplied: false,
+      scheduledBy: nomeUsuario,
       createdAt: getAgoraBrasilia(),
     };
 
