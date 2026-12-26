@@ -6491,3 +6491,15 @@ body {
     border-radius: 14px !important;
   }
 }
+.app-content-area {
+  border-radius: 18px !important;
+  overflow: hidden;
+  border: none !important;
+  outline: none !important;
+  background: #071936 !important;
+}
+
+/* Na aba Relatórios, não pinta o fundo atrás do header escuro */
+.app-content-area:has(.reports-dashboard) {
+  background: #071936 !important;
+}
