@@ -7600,6 +7600,15 @@ body {
   filter: brightness(1.08);
 }
 
+/* ================= FUNDO AZUL EM TODAS AS ABAS (INCLUINDO RELATÓRIOS) ================= */
+html,
+body,
+#root,
+.app-layout,
+.app-main,
+.main-container {
+  background: linear-gradient(180deg, #071e4c 0%, #041333 100%) !important;
+}
 
 .main-container > div,
 .reports-container,
