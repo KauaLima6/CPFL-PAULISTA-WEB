@@ -146,7 +146,6 @@ export default function HomeView({
       {/* Banner principal */}
       <section className="hp-hero">
         <img src="/img/alice.jpeg" alt="" className="hp-hero-bg" />
-        <div className="hp-hero-overlay" />
         <div className="hp-hero-content">
           <div className="hp-hero-text">
             <h1>CPFL Paulista</h1>
@@ -166,12 +165,6 @@ export default function HomeView({
               Conheça mais <span>→</span>
             </button>
           </div>
-
-          <img
-            src="/img/background-removed.png"
-            alt="CPFL Paulista"
-            className="hp-hero-logo"
-          />
         </div>
       </section>
 
