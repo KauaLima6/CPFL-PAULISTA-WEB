@@ -13,491 +13,528 @@ import {
   apiRequest,
   normalizeRelay,
   serializeRelayPayload,
-} from "./services/api";
-import {
-  DEFAULT_OBRAS,
-  STATUS_OPTIONS,
-  createPlaceholderRelayImage,
-  detectBrandBadge,
-  exportRelaysToExcel,
-  formatarDataBrasilia,
-  getAgoraBrasilia,
-  getStatusClass,
-  resizeImageFile,
-  resizeMultipleImageFiles,
-} from "./utils/helpers";
+  } from "./services/api";
+  import {
+    DEFAULT_OBRAS,
+    STATUS_OPTIONS,
+    createPlaceholderRelayImage,
+    detectBrandBadge,
+    exportRelaysToExcel,
+    formatarDataBrasilia,
+    getAgoraBrasilia,
+    getStatusClass,
+    resizeImageFile,
+    resizeMultipleImageFiles,
+  } from "./utils/helpers";
 
-export default function App() {
-  const [session, setSession] = useState(null);
-  const [relays, setRelays] = useState([]);
-  const [loadingRelays, setLoadingRelays] = useState(false);
+  export default function App() {
+    const [session, setSession] = useState(null);
+    const [relays, setRelays] = useState([]);
+    const [loadingRelays, setLoadingRelays] = useState(false);
 
-  const [activeNav, setActiveNav] = useState("inicio"); // 'inicio' | 'reles' | 'relatorios' | 'configuracoes'
+    const [activeNav, setActiveNav] = useState("inicio"); // 'inicio' | 'reles' | 'relatorios' | 'configuracoes'
 
-  const [search, setSearch] = useState("");
-  const [obraFilter, setObraFilter] = useState("");
-  const [statusFilter, setStatusFilter] = useState("");
+    const [search, setSearch] = useState("");
+    const [obraFilter, setObraFilter] = useState("");
+    const [statusFilter, setStatusFilter] = useState("");
 
-  const [relayModalOpen, setRelayModalOpen] = useState(false);
-  const [editingRelay, setEditingRelay] = useState(null);
-  const [capturedInitialPhoto, setCapturedInitialPhoto] = useState("");
-  const [viewingRelay, setViewingRelay] = useState(null);
-  const [relayParaExcluir, setRelayParaExcluir] = useState(null);
+    const [relayModalOpen, setRelayModalOpen] = useState(false);
+    const [editingRelay, setEditingRelay] = useState(null);
+    const [capturedInitialPhoto, setCapturedInitialPhoto] = useState("");
+    const [viewingRelay, setViewingRelay] = useState(null);
+    const [relayParaExcluir, setRelayParaExcluir] = useState(null);
 
-  const [toastMsg, setToastMsg] = useState("");
-  const toastTimer = useRef(null);
+    const [toastMsg, setToastMsg] = useState("");
+    const toastTimer = useRef(null);
 
-  const newRelayCameraRef = useRef(null);
-  const addPhotosInputRef = useRef(null);
-  const relayTargetForPhotoRef = useRef(null);
+    const newRelayCameraRef = useRef(null);
+    const addPhotosInputRef = useRef(null);
+    const relayTargetForPhotoRef = useRef(null);
 
-  const canEdit = session?.mode === "user" && Boolean(session?.token);
-  const isDemo = session?.mode === "demo";
+    const canEdit = session?.mode === "user" && Boolean(session?.token);
+    const isDemo = session?.mode === "demo";
 
-  useEffect(() => {
-  const applyScheduledMaintenances = () => {
-    const now = new Date();
-    const dueItems = maintenances.filter((m) => {
-      if (m.autoApplied || m.status === "Concluída" || !m.dataProgramada) {
-        return false;
+    const showToast = useCallback((msg) => {
+      setToastMsg(msg);
+      clearTimeout(toastTimer.current);
+      toastTimer.current = setTimeout(() => setToastMsg(""), 3200);
+    }, []);
+
+    const loadRelays = useCallback(async () => {
+      setLoadingRelays(true);
+      try {
+        const data = await apiRequest("/relays", {}, session?.token);
+        setRelays(data.map(normalizeRelay));
+      } catch (error) {
+        showToast("❌ Não foi possível carregar os relés: " + error.message);
+      } finally {
+        setLoadingRelays(false);
       }
-      const timePart = m.horario && m.horario.trim() ? m.horario.trim() : "00:00";
-      const scheduledAt = new Date(`${m.dataProgramada}T${timePart}:00`);
-      return !Number.isNaN(scheduledAt.getTime()) && scheduledAt <= now;
-    });
+    }, [session?.token, showToast]);
 
-    if (dueItems.length === 0) return;
-
-    // Atualiza o cadastro dos relés com destino e tipo de ação se forem diferentes
-    setRelays((prevRelays) =>
-      prevRelays.map((relay) => {
-        const match = dueItems.find(
-          (m) =>
-            String(m.relayId) === String(relay.id) ||
-            (m.relayTag &&
-              (relay.numOp === m.relayTag || relay.modelo === m.relayTag)),
-        );
-        if (!match) return relay;
-
-        const updated = { ...relay };
-        if (match.destino && match.destino !== relay.subestacao) {
-          updated.subestacao = match.destino;
-        }
-        if (match.tipo && match.tipo !== relay.status) {
-          updated.status = match.tipo;
-        }
-        return updated;
-      }),
-    );
-
-    // Marca as manutenções aplicadas como Concluídas para não rodar novamente
-    const dueIds = new Set(dueItems.map((m) => m.id));
-    setMaintenances((prev) =>
-      prev.map((m) =>
-        dueIds.has(m.id) ? { ...m, status: "Concluída", autoApplied: true } : m,
-      ),
-    );
-
-    showToast?.(
-      `✅ ${dueItems.length} manutenção(ões) aplicada(s) automaticamente no cadastro.`,
-    );
-  };
-
-  applyScheduledMaintenances();
-  const interval = setInterval(applyScheduledMaintenances, 30000);
-  return () => clearInterval(interval);
-}, [maintenances, setRelays, setMaintenances]);
-
-  const showToast = useCallback((msg) => {
-    setToastMsg(msg);
-    clearTimeout(toastTimer.current);
-    toastTimer.current = setTimeout(() => setToastMsg(""), 3200);
-  }, []);
-
-  const loadRelays = useCallback(async () => {
-    setLoadingRelays(true);
-    try {
-      const data = await apiRequest("/relays", {}, session?.token);
-      setRelays(data.map(normalizeRelay));
-    } catch (error) {
-      showToast("❌ Não foi possível carregar os relés: " + error.message);
-    } finally {
-      setLoadingRelays(false);
-    }
-  }, [session?.token, showToast]);
-
-  useEffect(() => {
-    if (session) {
-      loadRelays();
-    }
-  }, [session, loadRelays]);
-
-  function handleDemoLogin() {
-    setSession({
-      mode: "demo",
-      user: {
-        name: "Visitante — Modo Demonstração",
-        mat: "DEMO",
-        base: "Acesso para visualização",
-        email: "",
-      },
-    });
-    showToast("Modo demonstração: somente visualização.");
-  }
-
-  function handleLogout() {
-    setSession(null);
-    setRelays([]);
-    setActiveNav("inicio");
-    setSearch("");
-    setObraFilter("");
-    setStatusFilter("");
-    setRelayModalOpen(false);
-    setEditingRelay(null);
-    setCapturedInitialPhoto("");
-    setViewingRelay(null);
-    setRelayParaExcluir(null);
-  }
-
-  const allObras = useMemo(() => {
-    const fromRelays = relays
-      .map((r) => (r.subestacao || "").trim().toUpperCase())
-      .filter(Boolean);
-    return Array.from(new Set([...DEFAULT_OBRAS, ...fromRelays])).sort();
-  }, [relays]);
-
-  const allStatuses = useMemo(() => {
-    const fromRelays = relays
-      .map((r) => (r.status || "").trim())
-      .filter(Boolean);
-    return Array.from(new Set([...STATUS_OPTIONS, ...fromRelays]));
-  }, [relays]);
-
-  const kpis = useMemo(() => {
-    const uniqueObras = new Set(
-      relays.map((r) => (r.subestacao || "").toUpperCase()).filter(Boolean),
-    );
-    const emOperacao = relays.filter((r) =>
-      (r.status || "").toLowerCase().includes("operação"),
-    ).length;
-    const emEstoque = relays.filter((r) =>
-      (r.status || "").toLowerCase().includes("estoque"),
-    ).length;
-
-    return {
-      total: relays.length,
-      operacao: emOperacao,
-      subestacoes: uniqueObras.size,
-      estoque: emEstoque,
-    };
-  }, [relays]);
-
-  const filteredRelays = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return relays.filter((r) => {
-      const matchSearch =
-        !q ||
-        r.subestacao.toLowerCase().includes(q) ||
-        r.status.toLowerCase().includes(q) ||
-        r.bay.toLowerCase().includes(q) ||
-        r.numOp.toLowerCase().includes(q) ||
-        r.equipamento.toLowerCase().includes(q) ||
-        r.marca.toLowerCase().includes(q) ||
-        r.tipo.toLowerCase().includes(q) ||
-        r.modelo.toLowerCase().includes(q) ||
-        r.numSerie.toLowerCase().includes(q) ||
-        r.observacao.toLowerCase().includes(q);
-
-      const matchObra =
-        !obraFilter || r.subestacao.toUpperCase() === obraFilter;
-
-      const matchStatus =
-        !statusFilter || r.status.toLowerCase() === statusFilter.toLowerCase();
-
-      return matchSearch && matchObra && matchStatus;
-    });
-  }, [relays, search, obraFilter, statusFilter]);
-
-  function triggerNewRelayCamera() {
-    if (!canEdit) {
-      showToast("🔒 Apenas técnicos podem cadastrar equipamentos.");
-      return;
-    }
-    if (newRelayCameraRef.current) {
-      newRelayCameraRef.current.value = "";
-      newRelayCameraRef.current.click();
-    }
-  }
-
-  async function handleInitialPlaquetaCaptured(e) {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    if (!file.type.startsWith("image/")) {
-      showToast("Selecione um arquivo de imagem válido.");
-      return;
-    }
-
-    try {
-      const compressedPhoto = await resizeImageFile(file, 850);
-      setEditingRelay(null);
-      setCapturedInitialPhoto(compressedPhoto);
-      setRelayModalOpen(true);
-    } catch (err) {
-      showToast("❌ " + err.message);
-    } finally {
-      e.target.value = "";
-    }
-  }
-
-  function triggerAddMorePhotos(relay) {
-    if (!canEdit) {
-      showToast("🔒 Apenas técnicos podem adicionar fotos.");
-      return;
-    }
-    relayTargetForPhotoRef.current = relay;
-    if (addPhotosInputRef.current) {
-      addPhotosInputRef.current.value = "";
-      addPhotosInputRef.current.click();
-    }
-  }
-
-  async function handleMorePhotosCaptured(e) {
-    const targetRelay = relayTargetForPhotoRef.current;
-    const files = e.target.files;
-    if (!targetRelay || !files || files.length === 0) return;
-
-    try {
-      const novasFotos = await resizeMultipleImageFiles(files);
-      if (novasFotos.length === 0) return;
-
-      const updatedForm = {
-        ...targetRelay,
-        fotos: [...(targetRelay.fotos || []), ...novasFotos],
-      };
-
-      const payload = serializeRelayPayload(updatedForm);
-      await apiRequest(
-        `/relays/${targetRelay.id}`,
-        { method: "PUT", body: JSON.stringify(payload) },
-        session.token,
-      );
-
-      showToast(
-        `✅ ${novasFotos.length} foto(s) adicionada(s) em ${targetRelay.subestacao}!`,
-      );
-      await loadRelays();
-      setViewingRelay(null);
-    } catch (error) {
-      showToast("❌ Erro ao adicionar fotos: " + error.message);
-    } finally {
-      relayTargetForPhotoRef.current = null;
-      e.target.value = "";
-    }
-  }
-
-  async function handleRemoveSinglePhoto(targetRelay, photoIndex) {
-    if (!canEdit) return;
-
-    try {
-      const updatedFotos = (targetRelay.fotos || []).filter(
-        (_, idx) => idx !== photoIndex,
-      );
-      const updatedForm = {
-        ...targetRelay,
-        fotos: updatedFotos,
-      };
-
-      const payload = serializeRelayPayload(updatedForm);
-      await apiRequest(
-        `/relays/${targetRelay.id}`,
-        { method: "PUT", body: JSON.stringify(payload) },
-        session.token,
-      );
-
-      showToast("🗑️ Foto removida do equipamento.");
-      await loadRelays();
-      setViewingRelay((prev) =>
-        prev ? { ...prev, fotos: updatedFotos } : null,
-      );
-    } catch (error) {
-      showToast("❌ Erro ao remover foto: " + error.message);
-    }
-  }
-
-  function openEditRelayModal(relay) {
-    if (!canEdit) {
-      showToast("🔒 Apenas técnicos podem editar equipamentos.");
-      return;
-    }
-    setViewingRelay(null);
-    setCapturedInitialPhoto("");
-    setEditingRelay(relay);
-    setRelayModalOpen(true);
-  }
-
-  async function handleSaveRelay(formData, id) {
-    try {
-      const agora = getAgoraBrasilia();
-
-      const nomeUsuario =
-        session?.user?.name ||
-        session?.user?.nome ||
-        session?.user?.email ||
-        "Equipe CPFL";
-
-      const dadosComAutor = {
-        ...formData,
-        updatedAt: agora,
-        ...(id
-          ? {
-              editedBy: nomeUsuario,
-              editedAt: agora,
-            }
-          : {
-              createdBy: nomeUsuario,
-              editedBy: null,
-              editedAt: null,
-            }),
-      };
-
-      const payload = serializeRelayPayload(dadosComAutor);
-
-      if (id) {
-        await apiRequest(
-          `/relays/${id}`,
-          { method: "PUT", body: JSON.stringify(payload) },
-          session.token,
-        );
-        showToast("✅ Equipamento atualizado com sucesso!");
-      } else {
-        await apiRequest(
-          "/relays",
-          { method: "POST", body: JSON.stringify(payload) },
-          session.token,
-        );
-        showToast(`✅ Cadastrado em ${formData.subestacao}!`);
+    useEffect(() => {
+      if (session) {
+        loadRelays();
       }
+    }, [session, loadRelays]);
 
+    function handleDemoLogin() {
+      setSession({
+        mode: "demo",
+        user: {
+          name: "Visitante — Modo Demonstração",
+          mat: "DEMO",
+          base: "Acesso para visualização",
+          email: "",
+        },
+      });
+      showToast("Modo demonstração: somente visualização.");
+    }
+
+    function handleLogout() {
+      setSession(null);
+      setRelays([]);
+      setActiveNav("inicio");
+      setSearch("");
+      setObraFilter("");
+      setStatusFilter("");
       setRelayModalOpen(false);
       setEditingRelay(null);
       setCapturedInitialPhoto("");
-      await loadRelays();
-    } catch (error) {
-      showToast("❌ " + error.message);
-    }
-  }
-
-  function handleDeleteRelay(relay) {
-    if (!canEdit) {
-      showToast("🔒 Modo demonstração: exclusão bloqueada.");
-      return;
-    }
-    setRelayParaExcluir(relay);
-  }
-
-  async function confirmarExclusao() {
-    if (!relayParaExcluir) return;
-    const relay = relayParaExcluir;
-    setRelayParaExcluir(null);
-
-    try {
-      await apiRequest(
-        `/relays/${relay.id}`,
-        { method: "DELETE" },
-        session.token,
-      );
       setViewingRelay(null);
-      await loadRelays();
-      showToast("🗑️ Equipamento removido.");
-    } catch (error) {
-      showToast("❌ " + error.message);
+      setRelayParaExcluir(null);
     }
-  }
-  const [maintenances, setMaintenances] = useState(() => {
-    try {
-      const saved = localStorage.getItem("cpfl_maintenances");
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
+
+    const allObras = useMemo(() => {
+      const fromRelays = relays
+        .map((r) => (r.subestacao || "").trim().toUpperCase())
+        .filter(Boolean);
+      return Array.from(new Set([...DEFAULT_OBRAS, ...fromRelays])).sort();
+    }, [relays]);
+
+    const allStatuses = useMemo(() => {
+      const fromRelays = relays
+        .map((r) => (r.status || "").trim())
+        .filter(Boolean);
+      return Array.from(new Set([...STATUS_OPTIONS, ...fromRelays]));
+    }, [relays]);
+
+    const kpis = useMemo(() => {
+      const uniqueObras = new Set(
+        relays.map((r) => (r.subestacao || "").toUpperCase()).filter(Boolean),
+      );
+      const emOperacao = relays.filter((r) =>
+        (r.status || "").toLowerCase().includes("operação"),
+      ).length;
+      const emEstoque = relays.filter((r) =>
+        (r.status || "").toLowerCase().includes("estoque"),
+      ).length;
+
+      return {
+        total: relays.length,
+        operacao: emOperacao,
+        subestacoes: uniqueObras.size,
+        estoque: emEstoque,
+      };
+    }, [relays]);
+
+    const filteredRelays = useMemo(() => {
+      const q = search.trim().toLowerCase();
+      return relays.filter((r) => {
+        const matchSearch =
+          !q ||
+          r.subestacao.toLowerCase().includes(q) ||
+          r.status.toLowerCase().includes(q) ||
+          r.bay.toLowerCase().includes(q) ||
+          r.numOp.toLowerCase().includes(q) ||
+          r.equipamento.toLowerCase().includes(q) ||
+          r.marca.toLowerCase().includes(q) ||
+          r.tipo.toLowerCase().includes(q) ||
+          r.modelo.toLowerCase().includes(q) ||
+          r.numSerie.toLowerCase().includes(q) ||
+          r.observacao.toLowerCase().includes(q);
+
+        const matchObra =
+          !obraFilter || r.subestacao.toUpperCase() === obraFilter;
+
+        const matchStatus =
+          !statusFilter || r.status.toLowerCase() === statusFilter.toLowerCase();
+
+        return matchSearch && matchObra && matchStatus;
+      });
+    }, [relays, search, obraFilter, statusFilter]);
+
+    function triggerNewRelayCamera() {
+      if (!canEdit) {
+        showToast("🔒 Apenas técnicos podem cadastrar equipamentos.");
+        return;
+      }
+      if (newRelayCameraRef.current) {
+        newRelayCameraRef.current.value = "";
+        newRelayCameraRef.current.click();
+      }
     }
-  });
 
-  useEffect(() => {
-    localStorage.setItem("cpfl_maintenances", JSON.stringify(maintenances));
-  }, [maintenances]);
+    async function handleInitialPlaquetaCaptured(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
 
-  async function handleScheduleMaintenance(data) {
-    const {
-      relay,
-      origem,
-      destino,
-      tipo,
-      dataProgramada,
-      horario,
-      observacoes,
-      relayTag,
-      relayModelo,
-    } = data;
+      if (!file.type.startsWith("image/")) {
+        showToast("Selecione um arquivo de imagem válido.");
+        return;
+      }
 
-    const newEntry = {
-      id: Date.now(),
-      relayId: relay.id,
-      relayTag,
-      relayModelo,
-      origem,
-      destino,
-      tipo,
-      dataProgramada,
-      horario,
-      observacoes,
-      status: tipo === "Comissionamento" ? "Agendada" : "Pendente",
-      createdAt: getAgoraBrasilia(),
-    };
+      try {
+        const compressedPhoto = await resizeImageFile(file, 850);
+        setEditingRelay(null);
+        setCapturedInitialPhoto(compressedPhoto);
+        setRelayModalOpen(true);
+      } catch (err) {
+        showToast("❌ " + err.message);
+      } finally {
+        e.target.value = "";
+      }
+    }
 
-    setMaintenances((prev) => [newEntry, ...prev]);
+    function triggerAddMorePhotos(relay) {
+      if (!canEdit) {
+        showToast("🔒 Apenas técnicos podem adicionar fotos.");
+        return;
+      }
+      relayTargetForPhotoRef.current = relay;
+      if (addPhotosInputRef.current) {
+        addPhotosInputRef.current.value = "";
+        addPhotosInputRef.current.click();
+      }
+    }
 
-    const novoStatus =
-      tipo === "Transferência"
-        ? relay.status
-        : tipo === "Comissionamento"
-          ? "Em Comissionamento"
-          : "Em Manutenção";
+    async function handleMorePhotosCaptured(e) {
+      const targetRelay = relayTargetForPhotoRef.current;
+      const files = e.target.files;
+      if (!targetRelay || !files || files.length === 0) return;
 
-    const payload = serializeRelayPayload({
-      ...relay,
-      subestacao: destino,
-      status: novoStatus,
-      observacao: observacoes || relay.observacao,
-      updatedAt: getAgoraBrasilia(),
+      try {
+        const novasFotos = await resizeMultipleImageFiles(files);
+        if (novasFotos.length === 0) return;
+
+        const updatedForm = {
+          ...targetRelay,
+          fotos: [...(targetRelay.fotos || []), ...novasFotos],
+        };
+
+        const payload = serializeRelayPayload(updatedForm);
+        await apiRequest(
+          `/relays/${targetRelay.id}`,
+          { method: "PUT", body: JSON.stringify(payload) },
+          session.token,
+        );
+
+        showToast(
+          `✅ ${novasFotos.length} foto(s) adicionada(s) em ${targetRelay.subestacao}!`,
+        );
+        await loadRelays();
+        setViewingRelay(null);
+      } catch (error) {
+        showToast("❌ Erro ao adicionar fotos: " + error.message);
+      } finally {
+        relayTargetForPhotoRef.current = null;
+        e.target.value = "";
+      }
+    }
+
+    async function handleRemoveSinglePhoto(targetRelay, photoIndex) {
+      if (!canEdit) return;
+
+      try {
+        const updatedFotos = (targetRelay.fotos || []).filter(
+          (_, idx) => idx !== photoIndex,
+        );
+        const updatedForm = {
+          ...targetRelay,
+          fotos: updatedFotos,
+        };
+
+        const payload = serializeRelayPayload(updatedForm);
+        await apiRequest(
+          `/relays/${targetRelay.id}`,
+          { method: "PUT", body: JSON.stringify(payload) },
+          session.token,
+        );
+
+        showToast("🗑️ Foto removida do equipamento.");
+        await loadRelays();
+        setViewingRelay((prev) =>
+          prev ? { ...prev, fotos: updatedFotos } : null,
+        );
+      } catch (error) {
+        showToast("❌ Erro ao remover foto: " + error.message);
+      }
+    }
+
+    function openEditRelayModal(relay) {
+      if (!canEdit) {
+        showToast("🔒 Apenas técnicos podem editar equipamentos.");
+        return;
+      }
+      setViewingRelay(null);
+      setCapturedInitialPhoto("");
+      setEditingRelay(relay);
+      setRelayModalOpen(true);
+    }
+
+    async function handleSaveRelay(formData, id) {
+      try {
+        const agora = getAgoraBrasilia();
+
+        const nomeUsuario =
+          session?.user?.name ||
+          session?.user?.nome ||
+          session?.user?.email ||
+          "Equipe CPFL";
+
+        const dadosComAutor = {
+          ...formData,
+          updatedAt: agora,
+          ...(id
+            ? {
+                editedBy: nomeUsuario,
+                editedAt: agora,
+              }
+            : {
+                createdBy: nomeUsuario,
+                editedBy: null,
+                editedAt: null,
+              }),
+        };
+
+        const payload = serializeRelayPayload(dadosComAutor);
+
+        if (id) {
+          await apiRequest(
+            `/relays/${id}`,
+            { method: "PUT", body: JSON.stringify(payload) },
+            session.token,
+          );
+          showToast("✅ Equipamento atualizado com sucesso!");
+        } else {
+          await apiRequest(
+            "/relays",
+            { method: "POST", body: JSON.stringify(payload) },
+            session.token,
+          );
+          showToast(`✅ Cadastrado em ${formData.subestacao}!`);
+        }
+
+        setRelayModalOpen(false);
+        setEditingRelay(null);
+        setCapturedInitialPhoto("");
+        await loadRelays();
+      } catch (error) {
+        showToast("❌ " + error.message);
+      }
+    }
+
+    function handleDeleteRelay(relay) {
+      if (!canEdit) {
+        showToast("🔒 Modo demonstração: exclusão bloqueada.");
+        return;
+      }
+      setRelayParaExcluir(relay);
+    }
+
+    async function confirmarExclusao() {
+      if (!relayParaExcluir) return;
+      const relay = relayParaExcluir;
+      setRelayParaExcluir(null);
+
+      try {
+        await apiRequest(
+          `/relays/${relay.id}`,
+          { method: "DELETE" },
+          session.token,
+        );
+        setViewingRelay(null);
+        await loadRelays();
+        showToast("🗑️ Equipamento removido.");
+      } catch (error) {
+        showToast("❌ " + error.message);
+      }
+    }
+    const [maintenances, setMaintenances] = useState(() => {
+      try {
+        const saved = localStorage.getItem("cpfl_maintenances");
+        return saved ? JSON.parse(saved) : [];
+      } catch {
+        return [];
+      }
     });
 
-    try {
-      await apiRequest(
-        `/relays/${relay.id}`,
-        { method: "PUT", body: JSON.stringify(payload) },
-        session.token,
-      );
-      await loadRelays();
-      showToast("✅ Manutenção agendada e relé atualizado!");
-    } catch (error) {
-      showToast(
-        "⚠️ Manutenção salva, mas erro ao atualizar o relé: " + error.message,
-      );
+    useEffect(() => {
+      localStorage.setItem("cpfl_maintenances", JSON.stringify(maintenances));
+    }, [maintenances]);
+
+    const applyingMaintenanceRef = useRef(false);
+
+  useEffect(() => {
+    if (!canEdit || relays.length === 0) return;
+
+    const applyScheduledMaintenances = async () => {
+      if (applyingMaintenanceRef.current) return;
+
+      const now = new Date();
+      const dueItems = maintenances.filter((m) => {
+        if (m.autoApplied || m.status === "Concluída" || !m.dataProgramada) {
+          return false;
+        }
+        const timePart =
+          m.horario && m.horario.trim() ? m.horario.trim() : "00:00";
+        const scheduledAt = new Date(`${m.dataProgramada}T${timePart}:00`);
+        return !Number.isNaN(scheduledAt.getTime()) && scheduledAt <= now;
+      });
+
+      if (dueItems.length === 0) return;
+
+      applyingMaintenanceRef.current = true;
+      try {
+        const appliedIds = new Set();
+
+        for (const match of dueItems) {
+          const relay = relays.find(
+            (r) =>
+              String(r.id) === String(match.relayId) ||
+              (match.relayTag &&
+                (r.numOp === match.relayTag || r.modelo === match.relayTag)),
+          );
+          if (!relay) continue;
+
+          const novaSubestacao =
+            match.destino && match.destino !== relay.subestacao
+              ? match.destino
+              : relay.subestacao;
+
+          const novoStatus =
+            match.tipo && match.tipo !== relay.status
+              ? match.tipo
+              : relay.status;
+
+          const mudou =
+            novaSubestacao !== relay.subestacao || novoStatus !== relay.status;
+
+          if (mudou) {
+            const payload = serializeRelayPayload({
+              ...relay,
+              subestacao: novaSubestacao,
+              status: novoStatus,
+              observacao: match.observacoes || relay.observacao,
+              updatedAt: getAgoraBrasilia(),
+            });
+
+            await apiRequest(
+              `/relays/${relay.id}`,
+              { method: "PUT", body: JSON.stringify(payload) },
+              session.token,
+            );
+          }
+
+          appliedIds.add(match.id);
+        }
+
+        if (appliedIds.size > 0) {
+          await loadRelays();
+          setMaintenances((prev) =>
+            prev.map((m) =>
+              appliedIds.has(m.id)
+                ? { ...m, status: "Concluída", autoApplied: true }
+                : m,
+            ),
+          );
+          showToast(
+            `✅ ${appliedIds.size} manutenção(ões) aplicada(s) automaticamente no cadastro.`,
+          );
+        }
+      } catch (error) {
+        showToast("❌ Erro ao aplicar manutenção automática: " + error.message);
+      } finally {
+        applyingMaintenanceRef.current = false;
+      }
+    };
+
+    applyScheduledMaintenances();
+    const interval = setInterval(applyScheduledMaintenances, 30000);
+    return () => clearInterval(interval);
+  }, [maintenances, relays, canEdit, session?.token, loadRelays, showToast]);
+
+    async function handleScheduleMaintenance(data) {
+      const {
+        relay,
+        origem,
+        destino,
+        tipo,
+        dataProgramada,
+        horario,
+        observacoes,
+        relayTag,
+        relayModelo,
+      } = data;
+
+      const newEntry = {
+        id: Date.now(),
+        relayId: relay.id,
+        relayTag,
+        relayModelo,
+        origem,
+        destino,
+        tipo,
+        dataProgramada,
+        horario,
+        observacoes,
+        status: tipo === "Comissionamento" ? "Agendada" : "Pendente",
+        createdAt: getAgoraBrasilia(),
+      };
+
+      setMaintenances((prev) => [newEntry, ...prev]);
+
+      const novoStatus =
+        tipo === "Transferência"
+          ? relay.status
+          : tipo === "Comissionamento"
+            ? "Em Comissionamento"
+            : "Em Manutenção";
+
+      const payload = serializeRelayPayload({
+        ...relay,
+        subestacao: destino,
+        status: novoStatus,
+        observacao: observacoes || relay.observacao,
+        updatedAt: getAgoraBrasilia(),
+      });
+
+      try {
+        await apiRequest(
+          `/relays/${relay.id}`,
+          { method: "PUT", body: JSON.stringify(payload) },
+          session.token,
+        );
+        await loadRelays();
+        showToast("✅ Manutenção agendada e relé atualizado!");
+      } catch (error) {
+        showToast(
+          "⚠️ Manutenção salva, mas erro ao atualizar o relé: " + error.message,
+        );
+      }
     }
-  }
 
-  function handleUpdateMaintenanceStatus(id, newStatus) {
-    setMaintenances((prev) =>
-      prev.map((m) => (m.id === id ? { ...m, status: newStatus } : m)),
-    );
-    showToast("Status da manutenção atualizado!");
-  }
+    function handleUpdateMaintenanceStatus(id, newStatus) {
+      setMaintenances((prev) =>
+        prev.map((m) => (m.id === id ? { ...m, status: newStatus } : m)),
+      );
+      showToast("Status da manutenção atualizado!");
+    }
 
-  function handleDeleteMaintenance(id) {
-    setMaintenances((prev) => prev.filter((m) => m.id !== id));
-    showToast("🗑️ Manutenção removida.");
-  }
+    function handleDeleteMaintenance(id) {
+      setMaintenances((prev) => prev.filter((m) => m.id !== id));
+      showToast("🗑️ Manutenção removida.");
+    }
 
   function handleExportExcel() {
     if (filteredRelays.length === 0) {
