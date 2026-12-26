@@ -29,7 +29,13 @@ function parseDateValue(value) {
   );
   if (brMatch) {
     const [, d, m, y, hh = "0", mm = "0"] = brMatch;
-    const dt = new Date(Number(y), Number(m) - 1, Number(d), Number(hh), Number(mm));
+    const dt = new Date(
+      Number(y),
+      Number(m) - 1,
+      Number(d),
+      Number(hh),
+      Number(mm),
+    );
     return isNaN(dt.getTime()) ? null : dt;
   }
 
@@ -64,7 +70,11 @@ export default function ReportsView({ relays = [], allStatuses = [] }) {
   // KPIs de período (Hoje, 7 dias, Neste Mês, Total)
   const kpiStats = useMemo(() => {
     const now = new Date();
-    const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const startOfToday = new Date(
+      now.getFullYear(),
+      now.getMonth(),
+      now.getDate(),
+    );
     const sevenDaysAgo = new Date(startOfToday);
     sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 6);
     const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
@@ -164,7 +174,9 @@ export default function ReportsView({ relays = [], allStatuses = [] }) {
       items = items.filter((item) => item.name === selectedSubestacao);
     }
 
-    return items.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+    return items.sort(
+      (a, b) => b.count - a.count || a.name.localeCompare(b.name),
+    );
   }, [relays, selectedSubestacao]);
 
   // Últimas atividades (geradas a partir dos relés reais)
@@ -227,9 +239,23 @@ export default function ReportsView({ relays = [], allStatuses = [] }) {
       <section className="reports-kpi-grid">
         <div className="r-kpi-card r-kpi-navy">
           <div className="r-kpi-icon">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" strokeLinejoin="round" />
-              <path d="M9 12l2 2 4-4" strokeLinecap="round" strokeLinejoin="round" />
+            <svg
+              width="26"
+              height="26"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.1"
+            >
+              <path
+                d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M9 12l2 2 4-4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
           </div>
           <div className="r-kpi-text">
@@ -239,14 +265,31 @@ export default function ReportsView({ relays = [], allStatuses = [] }) {
               <small className="r-kpi-trend">↑ +{kpiStats.pctHoje}%</small>
             </div>
           </div>
-          <svg className="r-kpi-spark" viewBox="0 0 80 34" fill="none" aria-hidden="true">
-            <path d="M2 28 C12 26, 18 14, 28 20 C38 26, 46 18, 56 12 C66 6, 72 16, 78 6" stroke="rgba(125,211,252,0.55)" strokeWidth="2.5" strokeLinecap="round" />
+          <svg
+            className="r-kpi-spark"
+            viewBox="0 0 80 34"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M2 28 C12 26, 18 14, 28 20 C38 26, 46 18, 56 12 C66 6, 72 16, 78 6"
+              stroke="rgba(125,211,252,0.55)"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            />
           </svg>
         </div>
 
         <div className="r-kpi-card r-kpi-blue">
           <div className="r-kpi-icon">
-            <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1">
+            <svg
+              width="25"
+              height="25"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.1"
+            >
               <rect x="3" y="4" width="18" height="17" rx="3" />
               <path d="M16 2v4M8 2v4M3 10h18" strokeLinecap="round" />
               <circle cx="8" cy="14" r="1" fill="currentColor" />
@@ -263,14 +306,31 @@ export default function ReportsView({ relays = [], allStatuses = [] }) {
               <small className="r-kpi-trend">↑ +{kpiStats.pctSeteDias}%</small>
             </div>
           </div>
-          <svg className="r-kpi-spark" viewBox="0 0 80 34" fill="none" aria-hidden="true">
-            <path d="M2 28 C14 26, 20 18, 30 22 C40 26, 48 16, 58 14 C68 12, 72 8, 78 4" stroke="rgba(186,230,253,0.65)" strokeWidth="2.5" strokeLinecap="round" />
+          <svg
+            className="r-kpi-spark"
+            viewBox="0 0 80 34"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M2 28 C14 26, 20 18, 30 22 C40 26, 48 16, 58 14 C68 12, 72 8, 78 4"
+              stroke="rgba(186,230,253,0.65)"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            />
           </svg>
         </div>
 
         <div className="r-kpi-card r-kpi-teal">
           <div className="r-kpi-icon">
-            <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+            <svg
+              width="25"
+              height="25"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+            >
               <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" strokeLinejoin="round" />
             </svg>
           </div>
@@ -281,14 +341,31 @@ export default function ReportsView({ relays = [], allStatuses = [] }) {
               <small className="r-kpi-trend">↑ +{kpiStats.pctMes}%</small>
             </div>
           </div>
-          <svg className="r-kpi-spark" viewBox="0 0 80 34" fill="none" aria-hidden="true">
-            <path d="M2 26 C12 24, 22 14, 34 18 C46 22, 54 12, 66 10 C72 9, 75 6, 78 4" stroke="rgba(167,243,208,0.65)" strokeWidth="2.5" strokeLinecap="round" />
+          <svg
+            className="r-kpi-spark"
+            viewBox="0 0 80 34"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M2 26 C12 24, 22 14, 34 18 C46 22, 54 12, 66 10 C72 9, 75 6, 78 4"
+              stroke="rgba(167,243,208,0.65)"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            />
           </svg>
         </div>
 
         <div className="r-kpi-card r-kpi-dark">
           <div className="r-kpi-icon">
-            <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1">
+            <svg
+              width="25"
+              height="25"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.1"
+            >
               <rect x="4" y="3" width="16" height="6" rx="1.5" />
               <rect x="4" y="11" width="16" height="6" rx="1.5" />
               <path d="M8 21h8M12 17v4" strokeLinecap="round" />
@@ -302,12 +379,52 @@ export default function ReportsView({ relays = [], allStatuses = [] }) {
               <strong>{kpiStats.total}</strong>
             </div>
           </div>
-          <svg className="r-kpi-spark" viewBox="0 0 60 32" fill="none" aria-hidden="true">
-            <rect x="4" y="20" width="6" height="10" rx="2" fill="rgba(125,211,252,0.4)" />
-            <rect x="14" y="15" width="6" height="15" rx="2" fill="rgba(125,211,252,0.5)" />
-            <rect x="24" y="18" width="6" height="12" rx="2" fill="rgba(125,211,252,0.45)" />
-            <rect x="34" y="10" width="6" height="20" rx="2" fill="rgba(125,211,252,0.65)" />
-            <rect x="44" y="4" width="6" height="26" rx="2" fill="rgba(125,211,252,0.8)" />
+          <svg
+            className="r-kpi-spark"
+            viewBox="0 0 60 32"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect
+              x="4"
+              y="20"
+              width="6"
+              height="10"
+              rx="2"
+              fill="rgba(125,211,252,0.4)"
+            />
+            <rect
+              x="14"
+              y="15"
+              width="6"
+              height="15"
+              rx="2"
+              fill="rgba(125,211,252,0.5)"
+            />
+            <rect
+              x="24"
+              y="18"
+              width="6"
+              height="12"
+              rx="2"
+              fill="rgba(125,211,252,0.45)"
+            />
+            <rect
+              x="34"
+              y="10"
+              width="6"
+              height="20"
+              rx="2"
+              fill="rgba(125,211,252,0.65)"
+            />
+            <rect
+              x="44"
+              y="4"
+              width="6"
+              height="26"
+              rx="2"
+              fill="rgba(125,211,252,0.8)"
+            />
           </svg>
         </div>
       </section>
@@ -368,7 +485,8 @@ export default function ReportsView({ relays = [], allStatuses = [] }) {
                       <span className="legend-label">{item.label}</span>
                     </span>
                     <span className="legend-value">
-                      {item.count} ({item.percent.toFixed(1).replace(".", ",")}%)
+                      {item.count} ({item.percent.toFixed(1).replace(".", ",")}
+                      %)
                     </span>
                   </div>
                 ))
@@ -380,8 +498,18 @@ export default function ReportsView({ relays = [], allStatuses = [] }) {
         <div className="reports-panel">
           <div className="reports-panel-header between">
             <div className="panel-title-group">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" strokeWidth="2.3">
-                <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" strokeLinecap="round" />
+              <svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#1D4ED8"
+                strokeWidth="2.3"
+              >
+                <path
+                  d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"
+                  strokeLinecap="round"
+                />
               </svg>
               <h3>Relés por Subestação</h3>
             </div>
@@ -406,13 +534,26 @@ export default function ReportsView({ relays = [], allStatuses = [] }) {
 
           <div className="substation-list">
             {substationData.length === 0 ? (
-              <p className="reports-empty-inline">Nenhuma subestação encontrada.</p>
+              <p className="reports-empty-inline">
+                Nenhuma subestação encontrada.
+              </p>
             ) : (
               substationData.map((sub, idx) => (
                 <div key={sub.name} className="substation-row">
                   <div className="substation-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" strokeWidth="2">
-                      <path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6" strokeLinecap="round" strokeLinejoin="round" />
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#1E3A8A"
+                      strokeWidth="2"
+                    >
+                      <path
+                        d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
                     </svg>
                   </div>
 
@@ -444,9 +585,20 @@ export default function ReportsView({ relays = [], allStatuses = [] }) {
       <section className="reports-panel activities-panel">
         <div className="reports-panel-header between">
           <div className="panel-title-group">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0F294E" strokeWidth="2.2">
+            <svg
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#0F294E"
+              strokeWidth="2.2"
+            >
               <circle cx="12" cy="12" r="9" />
-              <path d="M12 7v5l3 2" strokeLinecap="round" strokeLinejoin="round" />
+              <path
+                d="M12 7v5l3 2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
             <h3>Últimas Atividades</h3>
           </div>
@@ -463,11 +615,47 @@ export default function ReportsView({ relays = [], allStatuses = [] }) {
         <div className="activities-body">
           <div className="activities-illustration" aria-hidden="true">
             <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
-              <rect x="14" y="10" width="32" height="44" rx="5" fill="#DBEAFE" stroke="#2563EB" strokeWidth="2.4" />
-              <rect x="23" y="6" width="14" height="8" rx="3" fill="#93C5FD" stroke="#2563EB" strokeWidth="2.2" />
-              <path d="M21 24h18M21 32h18M21 40h11" stroke="#2563EB" strokeWidth="2.6" strokeLinecap="round" />
-              <circle cx="44" cy="44" r="10" fill="#93C5FD" stroke="#1D4ED8" strokeWidth="2.4" />
-              <path d="M40 44l3 3 5-6" stroke="#1D4ED8" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+              <rect
+                x="14"
+                y="10"
+                width="32"
+                height="44"
+                rx="5"
+                fill="#DBEAFE"
+                stroke="#2563EB"
+                strokeWidth="2.4"
+              />
+              <rect
+                x="23"
+                y="6"
+                width="14"
+                height="8"
+                rx="3"
+                fill="#93C5FD"
+                stroke="#2563EB"
+                strokeWidth="2.2"
+              />
+              <path
+                d="M21 24h18M21 32h18M21 40h11"
+                stroke="#2563EB"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+              />
+              <circle
+                cx="44"
+                cy="44"
+                r="10"
+                fill="#93C5FD"
+                stroke="#1D4ED8"
+                strokeWidth="2.4"
+              />
+              <path
+                d="M40 44l3 3 5-6"
+                stroke="#1D4ED8"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
           </div>
 

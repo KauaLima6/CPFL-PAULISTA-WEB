@@ -31,7 +31,7 @@ export default function App() {
   const [relays, setRelays] = useState([]);
   const [loadingRelays, setLoadingRelays] = useState(false);
 
-  const [activeNav, setActiveNav] = useState("inicio"); // 'inicio' | 'relatorios' | 'configuracoes'
+  const [activeNav, setActiveNav] = useState("inicio"); // 'inicio' | 'reles' | 'relatorios' | 'configuracoes'
 
   const [search, setSearch] = useState("");
   const [obraFilter, setObraFilter] = useState("");
@@ -397,79 +397,89 @@ export default function App() {
         />
       ) : (
         <>
-        <div className="app-shell">
-  {/* Sidebar esquerda */}
-  <aside className="app-sidebar">
-    <div className="sidebar-brand">
-      <img
-        src="/img/background-removed.png"
-        alt="CPFL Paulista"
-        className="sidebar-logo-img"
-      />
-    </div>
+          <div className="app-shell">
+            {/* Sidebar esquerda */}
+            <aside className="app-sidebar">
+              <div className="sidebar-brand">
+                <img
+                  src="/img/background-removed.png"
+                  alt="CPFL Paulista"
+                  className="sidebar-logo-img"
+                />
+              </div>
 
-    <nav className="sidebar-nav">
-      <button
-        type="button"
-        className={`sidebar-item ${activeNav === "inicio" ? "active" : ""}`}
-        onClick={() => setActiveNav("inicio")}
-      >
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 3 3 10.5h2.5V20h5v-5.5h3V20h5v-9.5H21L12 3Z" />
-        </svg>
-        <span>Início</span>
-      </button>
+              <nav className="sidebar-nav">
+                <button
+                  type="button"
+                  className={`sidebar-item ${activeNav === "inicio" ? "active" : ""}`}
+                  onClick={() => setActiveNav("inicio")}
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path d="M12 3 3 10.5h2.5V20h5v-5.5h3V20h5v-9.5H21L12 3Z" />
+                  </svg>
+                  <span>Início</span>
+                </button>
 
-      <button
-        type="button"
-        className={`sidebar-item ${activeNav === "reles" ? "active" : ""}`}
-        onClick={() => setActiveNav("reles")}
-      >
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.1"
-        >
-          <rect x="4" y="3" width="16" height="18" rx="2.5" />
-          <path d="M8 8h8M8 12h8M8 16h5" strokeLinecap="round" />
-        </svg>
-        <span>Relés de Proteção</span>
-      </button>
+                <button
+                  type="button"
+                  className={`sidebar-item ${activeNav === "reles" ? "active" : ""}`}
+                  onClick={() => setActiveNav("reles")}
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.1"
+                  >
+                    <rect x="4" y="3" width="16" height="18" rx="2.5" />
+                    <path d="M8 8h8M8 12h8M8 16h5" strokeLinecap="round" />
+                  </svg>
+                  <span>Relés de Proteção</span>
+                </button>
 
-      <button
-        type="button"
-        className={`sidebar-item ${activeNav === "relatorios" ? "active" : ""}`}
-        onClick={() => setActiveNav("relatorios")}
-      >
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M4 19h4V9H4v10Zm6 0h4V5h-4v14Zm6 0h4v-7h-4v7Z" />
-        </svg>
-        <span>Relatórios</span>
-      </button>
+                <button
+                  type="button"
+                  className={`sidebar-item ${activeNav === "relatorios" ? "active" : ""}`}
+                  onClick={() => setActiveNav("relatorios")}
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path d="M4 19h4V9H4v10Zm6 0h4V5h-4v14Zm6 0h4v-7h-4v7Z" />
+                  </svg>
+                  <span>Relatórios</span>
+                </button>
 
-      <button
-        type="button"
-        className={`sidebar-item ${activeNav === "configuracoes" ? "active" : ""}`}
-        onClick={() => setActiveNav("configuracoes")}
-      >
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.1"
-        >
-          <circle cx="12" cy="12" r="3" />
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
-        </svg>
-        <span>Configurações</span>
-      </button>
-    </nav>
-  </aside>
+                <button
+                  type="button"
+                  className={`sidebar-item ${activeNav === "configuracoes" ? "active" : ""}`}
+                  onClick={() => setActiveNav("configuracoes")}
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.1"
+                  >
+                    <circle cx="12" cy="12" r="3" />
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+                  </svg>
+                  <span>Configurações</span>
+                </button>
+              </nav>
+            </aside>
 
             {/* Área principal à direita */}
             <div className="app-content-area">
@@ -489,6 +499,17 @@ export default function App() {
               )}
 
               {activeNav === "inicio" && (
+                <main className="main-container">
+                  <HomeView
+                    relays={relays}
+                    onNavigate={setActiveNav}
+                    onExportExcel={handleExportExcel}
+                    userName={session?.user?.name || "Técnico"}
+                  />
+                </main>
+              )}
+
+              {activeNav === "reles" && (
                 <>
                   <section className="hero-banner">
                     <img
@@ -797,196 +818,281 @@ export default function App() {
                           const totalPhotos = r.fotos?.length || 0;
 
                           return (
-                           <article key={r.id} className="relay-card relay-card-v2">
-  {/* Topo azul-marinho */}
-  <div className="relay-card-top">
-    <span className="obra-badge">
-      <span className="obra-dot" />
-      {r.subestacao || "SUBESTAÇÃO NÃO INFORMADA"}
-    </span>
-    <span className={`status-pill ${getStatusClass(r.status)}`}>
-      {r.status || "Em Estoque"}
-    </span>
-  </div>
+                            <article
+                              key={r.id}
+                              className="relay-card relay-card-v2"
+                            >
+                              {/* Topo azul-marinho */}
+                              <div className="relay-card-top">
+                                <span className="obra-badge">
+                                  <span className="obra-dot" />
+                                  {r.subestacao || "SUBESTAÇÃO NÃO INFORMADA"}
+                                </span>
+                                <span
+                                  className={`status-pill ${getStatusClass(r.status)}`}
+                                >
+                                  {r.status || "Em Estoque"}
+                                </span>
+                              </div>
 
-  {/* Foto ocupando toda a largura */}
-  <div className="relay-photo-banner" onClick={() => setViewingRelay(r)}>
-    <img
-      src={mainPhoto}
-      alt={`Foto ${r.subestacao}`}
-      loading="lazy"
-    />
-    <span className="zoom-hint">
-      {totalPhotos > 1 ? `Ver ${totalPhotos} fotos` : "Ampliar"}
-    </span>
-  </div>
+                              {/* Foto ocupando toda a largura */}
+                              <div
+                                className="relay-photo-banner"
+                                onClick={() => setViewingRelay(r)}
+                              >
+                                <img
+                                  src={mainPhoto}
+                                  alt={`Foto ${r.subestacao}`}
+                                  loading="lazy"
+                                />
+                                <span className="zoom-hint">
+                                  {totalPhotos > 1
+                                    ? `Ver ${totalPhotos} fotos`
+                                    : "Ampliar"}
+                                </span>
+                              </div>
 
-  {/* Corpo com specs + botões à direita */}
-  <div className="relay-info-section">
-    <div className="relay-info-list">
-      <div className="info-line">
-        <svg className="info-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M8 21l4-16 4 16" />
-          <path d="M6 10h12" />
-          <path d="M7.5 15h9" />
-          <path d="M9 10l6 5M15 10l-6 5" />
-          <path d="M9 5h6" />
-        </svg>
-        <span>
-          <strong>Bay:</strong> {r.bay || "—"}
-        </span>
-        <span className="info-sep">|</span>
-        <span>
-          <strong>Nº Op.:</strong> {r.numOp || "—"}
-        </span>
-      </div>
+                              {/* Corpo com specs + botões à direita */}
+                              <div className="relay-info-section">
+                                <div className="relay-info-list">
+                                  <div className="info-line">
+                                    <svg
+                                      className="info-icon"
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      strokeWidth="2.1"
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                    >
+                                      <path d="M8 21l4-16 4 16" />
+                                      <path d="M6 10h12" />
+                                      <path d="M7.5 15h9" />
+                                      <path d="M9 10l6 5M15 10l-6 5" />
+                                      <path d="M9 5h6" />
+                                    </svg>
+                                    <span>
+                                      <strong>Bay:</strong> {r.bay || "—"}
+                                    </span>
+                                    <span className="info-sep">|</span>
+                                    <span>
+                                      <strong>Nº Op.:</strong> {r.numOp || "—"}
+                                    </span>
+                                  </div>
 
-      <div className="info-line">
-        <svg className="info-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1.1 13.7-2.6-2.6 1.2-1.2 1.4 1.4 3.6-3.6 1.2 1.2-4.8 4.8z" />
-        </svg>
-        <span>
-          <strong>Equipamento:</strong> {r.equipamento || "—"}
-        </span>
-        <span className="info-sep">|</span>
-        <span>
-          <strong>Marca:</strong> {r.marca || "—"}
-        </span>
-      </div>
+                                  <div className="info-line">
+                                    <svg
+                                      className="info-icon"
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="currentColor"
+                                    >
+                                      <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1.1 13.7-2.6-2.6 1.2-1.2 1.4 1.4 3.6-3.6 1.2 1.2-4.8 4.8z" />
+                                    </svg>
+                                    <span>
+                                      <strong>Equipamento:</strong>{" "}
+                                      {r.equipamento || "—"}
+                                    </span>
+                                    <span className="info-sep">|</span>
+                                    <span>
+                                      <strong>Marca:</strong> {r.marca || "—"}
+                                    </span>
+                                  </div>
 
-      <div className="info-line">
-        <svg className="info-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.05 7.05 0 0 0-1.63-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54c-.58.23-1.12.54-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.7 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.39.3.6.22l2.39-.96c.5.4 1.05.72 1.63.94l.36 2.54c.05.24.25.42.5.42h3.84c.25 0 .45-.18.5-.42l.36-2.54c.58-.23 1.12-.54 1.63-.94l2.39.96c.22.08.47 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z" />
-        </svg>
-        <span>
-          <strong>Tipo:</strong> {r.tipo || "—"}
-        </span>
-      </div>
+                                  <div className="info-line">
+                                    <svg
+                                      className="info-icon"
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="currentColor"
+                                    >
+                                      <path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.05 7.05 0 0 0-1.63-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54c-.58.23-1.12.54-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.7 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.39.3.6.22l2.39-.96c.5.4 1.05.72 1.63.94l.36 2.54c.05.24.25.42.5.42h3.84c.25 0 .45-.18.5-.42l.36-2.54c.58-.23 1.12-.54 1.63-.94l2.39.96c.22.08.47 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z" />
+                                    </svg>
+                                    <span>
+                                      <strong>Tipo:</strong> {r.tipo || "—"}
+                                    </span>
+                                  </div>
 
-      <div className="info-line">
-        <svg className="info-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
-          <path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12" />
-        </svg>
-        <span>
-          <strong>Modelo:</strong> {r.modelo || "—"}
-        </span>
-        <span className="info-sep">|</span>
-        <span>
-          <strong>Nº série:</strong> {r.numSerie || "—"}
-        </span>
-      </div>
-    </div>
+                                  <div className="info-line">
+                                    <svg
+                                      className="info-icon"
+                                      width="16"
+                                      height="16"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      strokeWidth="2.1"
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                    >
+                                      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                                      <path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12" />
+                                    </svg>
+                                    <span>
+                                      <strong>Modelo:</strong> {r.modelo || "—"}
+                                    </span>
+                                    <span className="info-sep">|</span>
+                                    <span>
+                                      <strong>Nº série:</strong>{" "}
+                                      {r.numSerie || "—"}
+                                    </span>
+                                  </div>
+                                </div>
 
-    {canEdit && (
-      <div className="photo-side-actions-v2">
-        <button
-          type="button"
-          className="btn-v2 btn-v2-edit"
-          onClick={() => openEditRelayModal(r)}
-        >
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3">
-            <path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          <span>Editar</span>
-        </button>
+                                {canEdit && (
+                                  <div className="photo-side-actions-v2">
+                                    <button
+                                      type="button"
+                                      className="btn-v2 btn-v2-edit"
+                                      onClick={() => openEditRelayModal(r)}
+                                    >
+                                      <svg
+                                        width="14"
+                                        height="14"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="2.3"
+                                      >
+                                        <path
+                                          d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"
+                                          strokeLinecap="round"
+                                          strokeLinejoin="round"
+                                        />
+                                      </svg>
+                                      <span>Editar</span>
+                                    </button>
 
-        <button
-          type="button"
-          className="btn-v2 btn-v2-photos"
-          onClick={() => triggerAddMorePhotos(r)}
-        >
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-            <circle cx="12" cy="13" r="4" />
-          </svg>
-          <span>Fotos</span>
-        </button>
+                                    <button
+                                      type="button"
+                                      className="btn-v2 btn-v2-photos"
+                                      onClick={() => triggerAddMorePhotos(r)}
+                                    >
+                                      <svg
+                                        width="14"
+                                        height="14"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="2.2"
+                                      >
+                                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                                        <circle cx="12" cy="13" r="4" />
+                                      </svg>
+                                      <span>Fotos</span>
+                                    </button>
 
-        <button
-          type="button"
-          className="btn-v2 btn-v2-delete"
-          onClick={() => handleDeleteRelay(r)}
-        >
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-            <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          <span>Excluir</span>
-        </button>
-      </div>
-    )}
-  </div>
-{/* Barra inferior azul-clara */}
-  <div className={`relay-bottom-strip wave-${brand?.type || "default"}`}>
-    {/* Onda decorativa dinâmica conforme a cor da marca */}
-    <svg
-      className="relay-bottom-wave"
-      viewBox="0 0 180 64"
-      preserveAspectRatio="none"
-      aria-hidden="true"
-    >
-      <path d="M0,64 C48,60 88,42 124,20 C145,7 164,1 180,0 L180,64 Z" />
-    </svg>
+                                    <button
+                                      type="button"
+                                      className="btn-v2 btn-v2-delete"
+                                      onClick={() => handleDeleteRelay(r)}
+                                    >
+                                      <svg
+                                        width="14"
+                                        height="14"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="2.2"
+                                      >
+                                        <path
+                                          d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z"
+                                          strokeLinecap="round"
+                                          strokeLinejoin="round"
+                                        />
+                                      </svg>
+                                      <span>Excluir</span>
+                                    </button>
+                                  </div>
+                                )}
+                              </div>
+                              {/* Barra inferior azul-clara */}
+                              <div
+                                className={`relay-bottom-strip wave-${brand?.type || "default"}`}
+                              >
+                                {/* Onda decorativa dinâmica conforme a cor da marca */}
+                                <svg
+                                  className="relay-bottom-wave"
+                                  viewBox="0 0 180 64"
+                                  preserveAspectRatio="none"
+                                  aria-hidden="true"
+                                >
+                                  <path d="M0,64 C48,60 88,42 124,20 C145,7 164,1 180,0 L180,64 Z" />
+                                </svg>
 
-    <div className="relay-bottom-left">
-      <span className="bottom-numop">{r.numOp || "—"}</span>
-      <span className="bottom-sep" />
-      <div className="bottom-bay">
-        <small>BAY</small>
-        <strong>{r.bay || "—"}</strong>
-      </div>
-      <span className="bottom-sep" />
-      <span className="bottom-equip">{r.equipamento || "Equipamento"}</span>
-    </div>
+                                <div className="relay-bottom-left">
+                                  <span className="bottom-numop">
+                                    {r.numOp || "—"}
+                                  </span>
+                                  <span className="bottom-sep" />
+                                  <div className="bottom-bay">
+                                    <small>BAY</small>
+                                    <strong>{r.bay || "—"}</strong>
+                                  </div>
+                                  <span className="bottom-sep" />
+                                  <span className="bottom-equip">
+                                    {r.equipamento || "Equipamento"}
+                                  </span>
+                                </div>
 
-    <div className="relay-bottom-brand">
-      {brand &&
-        (brand.logo && brand.type !== "siemens" && brand.type !== "ge" ? (
-          <img
-            src={brand.logo}
-            alt={brand.label}
-            className={`brand-logo-img brand-logo-${brand.type}`}
-          />
-        ) : (
-          <span
-            className={`brand-mark brand-${brand.type}`}
-            style={
-              brand.type === "siemens"
-                ? {
-                    color: "#008B8B",
-                    fontFamily: "'Segoe UI', Arial, Helvetica, sans-serif",
-                    fontSize: "1.05rem",
-                    fontWeight: 900,
-                    letterSpacing: "-0.02em",
-                    textTransform: "uppercase",
-                    border: "none",
-                    background: "transparent",
-                    padding: 0,
-                    lineHeight: 1,
-                  }
-                : brand.type === "ge"
-                  ? {
-                      color: "#6D28D9",
-                      fontFamily: "'Segoe UI', Arial, Helvetica, sans-serif",
-                      fontSize: "0.95rem",
-                      fontWeight: 800,
-                      fontStyle: "italic",
-                      letterSpacing: "-0.03em",
-                      border: "none",
-                      borderRadius: 0,
-                      background: "transparent",
-                      padding: 0,
-                      lineHeight: 1,
-                    }
-                  : undefined
-            }
-          >
-            {brand.type === "ge" ? "General Electric" : brand.label}
-          </span>
-        ))}
-    </div>
-  </div>
-</article>
+                                <div className="relay-bottom-brand">
+                                  {brand &&
+                                    (brand.logo &&
+                                    brand.type !== "siemens" &&
+                                    brand.type !== "ge" ? (
+                                      <img
+                                        src={brand.logo}
+                                        alt={brand.label}
+                                        className={`brand-logo-img brand-logo-${brand.type}`}
+                                      />
+                                    ) : (
+                                      <span
+                                        className={`brand-mark brand-${brand.type}`}
+                                        style={
+                                          brand.type === "siemens"
+                                            ? {
+                                                color: "#008B8B",
+                                                fontFamily:
+                                                  "'Segoe UI', Arial, Helvetica, sans-serif",
+                                                fontSize: "1.05rem",
+                                                fontWeight: 900,
+                                                letterSpacing: "-0.02em",
+                                                textTransform: "uppercase",
+                                                border: "none",
+                                                background: "transparent",
+                                                padding: 0,
+                                                lineHeight: 1,
+                                              }
+                                            : brand.type === "ge"
+                                              ? {
+                                                  color: "#6D28D9",
+                                                  fontFamily:
+                                                    "'Segoe UI', Arial, Helvetica, sans-serif",
+                                                  fontSize: "0.95rem",
+                                                  fontWeight: 800,
+                                                  fontStyle: "italic",
+                                                  letterSpacing: "-0.03em",
+                                                  border: "none",
+                                                  borderRadius: 0,
+                                                  background: "transparent",
+                                                  padding: 0,
+                                                  lineHeight: 1,
+                                                }
+                                              : undefined
+                                        }
+                                      >
+                                        {brand.type === "ge"
+                                          ? "General Electric"
+                                          : brand.label}
+                                      </span>
+                                    ))}
+                                </div>
+                              </div>
+                            </article>
                           );
                         })
                       )}
