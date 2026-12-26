@@ -6471,7 +6471,7 @@ body {
 
 /* Na aba Relatórios, preenche o painel direito inteiro de #EDF3FA */
 .app-content-area:has(.reports-dashboard) {
-  background: #edf3fa !important;
+  background: linear-gradient(180deg, #061c3d 0%, #0a2a57 100%) !important;
 }
 
 .main-container-reports,
@@ -6480,17 +6480,21 @@ body {
   margin: 0 !important;
   max-width: none !important;
   width: 100% !important;
-  background: #edf3fa !important;
+  background: linear-gradient(180deg, #061c3d 0%, #0a2a57 100%) !important;
   flex: 1;
 }
 
 .reports-dashboard {
+  background: linear-gradient(180deg, #061c3d 0%, #0a2a57 100%) !important;
   border-radius: 0 !important;
   margin: 0 !important;
   width: 100% !important;
   min-height: 100% !important;
   box-sizing: border-box;
   padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 @media (max-width: 768px) {
