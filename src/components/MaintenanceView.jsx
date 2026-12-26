@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 const ACTION_TYPES = [
   "Em operação",
@@ -52,6 +52,19 @@ export default function MaintenanceView({
   const [saving, setSaving] = useState(false);
 
   const pageSize = 5;
+
+  useEffect(() => {
+    if (!viewingItem) return;
+
+    function handleKeyDown(e) {
+      if (e.key === "Escape") {
+        setViewingItem(null);
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [viewingItem]);
 
   const obraOptions = useMemo(() => {
     const fromRelays = relays
@@ -796,7 +809,11 @@ export default function MaintenanceView({
           <div className="mv-modal" onClick={(e) => e.stopPropagation()}>
             <div className="mv-modal-head">
               <h3>Detalhes da Manutenção</h3>
-              <button type="button" onClick={() => setViewingItem(null)}>
+              <button
+                type="button"
+                aria-label="Fechar modal"
+                onClick={() => setViewingItem(null)}
+              >
                 ✕
               </button>
             </div>
