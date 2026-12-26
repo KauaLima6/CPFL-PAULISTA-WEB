@@ -276,13 +276,15 @@ export default function MaintenanceView({
               </p>
             </div>
           </div>
-
-          <img
-            src="/img/background-removed.png"
-            alt="CPFL Paulista"
-            className="mv-hero-logo"
-          />
         </div>
+      </section>
+
+      {/* Imagem abaixo do header/banner */}
+      <section className="mv-banner-img">
+        <img
+          src="./img/live.jpeg"
+          alt="Programar Manutenção"
+        />
       </section>
 
       {/* Conteúdo principal: Esquerda (KPIs + Filtros + Tabela) | Direita (Formulário) */}
