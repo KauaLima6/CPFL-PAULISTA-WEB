@@ -8,14 +8,7 @@ const STATUS_COLORS = {
   "Em Estoque": "#7C3AED",
 };
 
-const BAR_COLORS = [
-  "#2563EB",
-  "#3B82F6",
-  "#F59E0B",
-  "#0EA5E9",
-  "#10B981",
-  "#8B5CF6",
-];
+const BAR_COLORS = ["#10B981"];
 
 function parseDateValue(value) {
   if (!value) return null;
