@@ -83,7 +83,7 @@ export default function AuthScreen({ onLoginSuccess, onDemoLogin, showToast }) {
   return (
     <section className="auth-page-bg">
       <div className="auth-split-card">
-        {/* Lado esquerdo: imagem com logo e frases institucionais */}
+        {/* Lado esquerdo (desktop) */}
         <div className="auth-side-visual">
           <img
             src="/img/modal.jpeg"
@@ -92,14 +92,28 @@ export default function AuthScreen({ onLoginSuccess, onDemoLogin, showToast }) {
           />
         </div>
 
-        {/* Lado direito: painel do formulário */}
+        {/* Painel do formulário */}
         <div className="auth-form-panel">
-          <div className="auth-brand-accent" />
+          {/* Ícone circular de usuários no topo */}
+          <div className="auth-top-badge" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+              <circle cx="9.5" cy="8.5" r="3.2" fill="#38bdf8" />
+              <path
+                d="M4.2 17.5c0-2.6 2.3-4.6 5.3-4.6s5.3 2 5.3 4.6v.5H4.2v-.5Z"
+                fill="#00aeef"
+              />
+              <circle cx="15.8" cy="9.5" r="2.5" fill="#7dd3fc" />
+              <path
+                d="M15.4 13.4c2.4 0 4.4 1.6 4.4 3.8v.8h-3.6v-.5c0-1.6-.6-3-1.6-4 .3-.1.5-.1.8-.1Z"
+                fill="#38bdf8"
+              />
+            </svg>
+          </div>
 
-          <h1 className="auth-panel-title">Acesso Técnico</h1>
+          <h1 className="auth-panel-title">Acesse o Sistema</h1>
           <p className="auth-panel-subtitle">
             {tab === "login"
-              ? "Faça login para acessar o sistema"
+              ? "Faça login ou cadastre-se para continuar"
               : "Preencha seus dados para liberar o acesso"}
           </p>
 
@@ -132,7 +146,7 @@ export default function AuthScreen({ onLoginSuccess, onDemoLogin, showToast }) {
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="2.2"
+                strokeWidth="2.1"
                 aria-hidden="true"
               >
                 <path
@@ -152,9 +166,6 @@ export default function AuthScreen({ onLoginSuccess, onDemoLogin, showToast }) {
               className="auth-split-form"
             >
               <div className="auth-field">
-                <label htmlFor="login-id">
-                  Matrícula ou E-mail Corporativo
-                </label>
                 <div className="auth-input-row">
                   <span className="auth-input-icon" aria-hidden="true">
                     <svg
@@ -177,7 +188,7 @@ export default function AuthScreen({ onLoginSuccess, onDemoLogin, showToast }) {
                     type="text"
                     id="login-id"
                     className="form-control"
-                    placeholder="Digite seu usuário"
+                    placeholder="Matrícula ou E-mail Corporativo"
                     value={loginId}
                     onChange={(e) => setLoginId(e.target.value)}
                     autoComplete="off"
@@ -186,8 +197,7 @@ export default function AuthScreen({ onLoginSuccess, onDemoLogin, showToast }) {
                 </div>
               </div>
 
-              <div className="form-group auth-field">
-                <label htmlFor="login-pass">Senha</label>
+              <div className="auth-field">
                 <div className="auth-input-row">
                   <span className="auth-input-icon" aria-hidden="true">
                     <svg
@@ -207,7 +217,7 @@ export default function AuthScreen({ onLoginSuccess, onDemoLogin, showToast }) {
                       type={showPass ? "text" : "password"}
                       id="login-pass"
                       className="form-control"
-                      placeholder="Digite sua senha"
+                      placeholder="Senha"
                       value={loginPass}
                       onChange={(e) => setLoginPass(e.target.value)}
                       autoComplete="new-password"
@@ -221,8 +231,8 @@ export default function AuthScreen({ onLoginSuccess, onDemoLogin, showToast }) {
                     >
                       {showPass ? (
                         <svg
-                          width="18"
-                          height="18"
+                          width="19"
+                          height="19"
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
@@ -233,8 +243,8 @@ export default function AuthScreen({ onLoginSuccess, onDemoLogin, showToast }) {
                         </svg>
                       ) : (
                         <svg
-                          width="18"
-                          height="18"
+                          width="19"
+                          height="19"
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
@@ -259,12 +269,12 @@ export default function AuthScreen({ onLoginSuccess, onDemoLogin, showToast }) {
                 disabled={loading}
               >
                 <svg
-                  width="18"
-                  height="18"
+                  width="19"
+                  height="19"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="2.2"
+                  strokeWidth="2.3"
                   aria-hidden="true"
                 >
                   <path
@@ -286,95 +296,103 @@ export default function AuthScreen({ onLoginSuccess, onDemoLogin, showToast }) {
                 onClick={onDemoLogin}
               >
                 <svg
-                  width="16"
-                  height="16"
+                  width="17"
+                  height="17"
                   viewBox="0 0 24 24"
                   fill="currentColor"
                   aria-hidden="true"
                 >
                   <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
                 </svg>
-                <span>Acesso Rápido (Somente Visualização)</span>
+                <span className="auth-demo-text">
+                  <strong>Acesso Rápido</strong>
+                  <small>(Somente Visualização)</small>
+                </span>
               </button>
             </form>
           ) : (
             <form onSubmit={handleRegister} className="auth-split-form">
-              <div className="form-group">
-                <label htmlFor="reg-name">Nome Completo</label>
-                <input
-                  type="text"
-                  id="reg-name"
-                  className="form-control"
-                  placeholder="Ex: Carlos Eduardo Silva"
-                  value={regForm.name}
-                  onChange={(e) =>
-                    setRegForm({ ...regForm, name: e.target.value })
-                  }
-                  required
-                />
+              <div className="auth-field">
+                <div className="auth-input-row">
+                  <input
+                    type="text"
+                    id="reg-name"
+                    className="form-control"
+                    placeholder="Nome Completo (Ex: Carlos Eduardo Silva)"
+                    value={regForm.name}
+                    onChange={(e) =>
+                      setRegForm({ ...regForm, name: e.target.value })
+                    }
+                    required
+                  />
+                </div>
               </div>
 
               <div className="form-grid-2">
-                <div className="form-group">
-                  <label htmlFor="reg-mat">Matrícula CPFL</label>
-                  <input
-                    type="text"
-                    id="reg-mat"
-                    className="form-control"
-                    placeholder="Ex: 109482"
-                    value={regForm.mat}
-                    onChange={(e) =>
-                      setRegForm({ ...regForm, mat: e.target.value })
-                    }
-                    required
-                  />
+                <div className="auth-field">
+                  <div className="auth-input-row">
+                    <input
+                      type="text"
+                      id="reg-mat"
+                      className="form-control"
+                      placeholder="Matrícula CPFL"
+                      value={regForm.mat}
+                      onChange={(e) =>
+                        setRegForm({ ...regForm, mat: e.target.value })
+                      }
+                      required
+                    />
+                  </div>
                 </div>
 
-                <div className="form-group">
-                  <label htmlFor="reg-base">Base / Regional</label>
+                <div className="auth-field">
+                  <div className="auth-input-row">
+                    <input
+                      type="text"
+                      id="reg-base"
+                      className="form-control"
+                      placeholder="Base / Regional"
+                      value={regForm.base}
+                      onChange={(e) =>
+                        setRegForm({ ...regForm, base: e.target.value })
+                      }
+                      required
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="auth-field">
+                <div className="auth-input-row">
                   <input
-                    type="text"
-                    id="reg-base"
+                    type="email"
+                    id="reg-email"
                     className="form-control"
-                    placeholder="Ex: Ribeirão Preto"
-                    value={regForm.base}
+                    placeholder="E-mail Corporativo (nome@cpfl.com.br)"
+                    value={regForm.email}
                     onChange={(e) =>
-                      setRegForm({ ...regForm, base: e.target.value })
+                      setRegForm({ ...regForm, email: e.target.value })
                     }
                     required
                   />
                 </div>
               </div>
 
-              <div className="form-group">
-                <label htmlFor="reg-email">E-mail Corporativo</label>
-                <input
-                  type="email"
-                  id="reg-email"
-                  className="form-control"
-                  placeholder="nome@cpfl.com.br"
-                  value={regForm.email}
-                  onChange={(e) =>
-                    setRegForm({ ...regForm, email: e.target.value })
-                  }
-                  required
-                />
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="reg-pass">Criar Senha</label>
-                <input
-                  type="password"
-                  id="reg-pass"
-                  className="form-control"
-                  placeholder="Mínimo 4 caracteres"
-                  minLength={4}
-                  value={regForm.pass}
-                  onChange={(e) =>
-                    setRegForm({ ...regForm, pass: e.target.value })
-                  }
-                  required
-                />
+              <div className="auth-field">
+                <div className="auth-input-row">
+                  <input
+                    type="password"
+                    id="reg-pass"
+                    className="form-control"
+                    placeholder="Criar Senha (mínimo 4 caracteres)"
+                    minLength={4}
+                    value={regForm.pass}
+                    onChange={(e) =>
+                      setRegForm({ ...regForm, pass: e.target.value })
+                    }
+                    required
+                  />
+                </div>
               </div>
 
               <button
