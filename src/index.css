@@ -366,9 +366,14 @@ body {
 .hero-banner {
   position: relative;
   width: 100%;
-  height: 155px;
+  height: auto;
+  min-height: 140px;
+  max-height: 190px;
+  background: #041c43;
+  border-radius: 16px;
   overflow: hidden;
-  background: linear-gradient(105deg, #002d72 0%, #005aa7 45%, #1e3a8a 100%);
+  border: 1px solid rgba(147, 197, 253, 0.25);
+  box-sizing: border-box;
 }
 
 .hero-banner-bg {
@@ -377,6 +382,7 @@ body {
   object-fit: cover;
   object-position: center;
   display: block;
+  border-radius: inherit;
 }
 
 .hero-banner-overlay {
@@ -387,8 +393,7 @@ body {
     rgba(0, 45, 114, 0.88) 0%,
     rgba(0, 65, 145, 0.62) 38%,
     rgba(0, 45, 114, 0.08) 72%,
-    transparent 100%
-  );
+    transparent 100%);
   display: flex;
   align-items: center;
 }
