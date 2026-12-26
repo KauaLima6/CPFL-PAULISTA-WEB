@@ -7,6 +7,7 @@ import Footer from "./components/Footer";
 import ConfirmModal from "./components/ConfirmModal";
 import ReportsView from "./components/ReportsView";
 import HomeView from "./components/HomeView";
+import MaintenanceView from "./components/MaintenanceView";
 
 import {
   apiRequest,
@@ -359,6 +360,90 @@ export default function App() {
       showToast("❌ " + error.message);
     }
   }
+  const [maintenances, setMaintenances] = useState(() => {
+    try {
+      const saved = localStorage.getItem("cpfl_maintenances");
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    localStorage.setItem("cpfl_maintenances", JSON.stringify(maintenances));
+  }, [maintenances]);
+
+  async function handleScheduleMaintenance(data) {
+    const {
+      relay,
+      origem,
+      destino,
+      tipo,
+      dataProgramada,
+      horario,
+      observacoes,
+      relayTag,
+      relayModelo,
+    } = data;
+
+    const newEntry = {
+      id: Date.now(),
+      relayId: relay.id,
+      relayTag,
+      relayModelo,
+      origem,
+      destino,
+      tipo,
+      dataProgramada,
+      horario,
+      observacoes,
+      status: tipo === "Comissionamento" ? "Agendada" : "Pendente",
+      createdAt: getAgoraBrasilia(),
+    };
+
+    setMaintenances((prev) => [newEntry, ...prev]);
+
+    const novoStatus =
+      tipo === "Transferência"
+        ? relay.status
+        : tipo === "Comissionamento"
+          ? "Em Comissionamento"
+          : "Em Manutenção";
+
+    const payload = serializeRelayPayload({
+      ...relay,
+      subestacao: destino,
+      status: novoStatus,
+      observacao: observacoes || relay.observacao,
+      updatedAt: getAgoraBrasilia(),
+    });
+
+    try {
+      await apiRequest(
+        `/relays/${relay.id}`,
+        { method: "PUT", body: JSON.stringify(payload) },
+        session.token,
+      );
+      await loadRelays();
+      showToast("✅ Manutenção agendada e relé atualizado!");
+    } catch (error) {
+      showToast(
+        "⚠️ Manutenção salva, mas erro ao atualizar o relé: " + error.message,
+      );
+    }
+  }
+
+  function handleUpdateMaintenanceStatus(id, newStatus) {
+    setMaintenances((prev) =>
+      prev.map((m) => (m.id === id ? { ...m, status: newStatus } : m)),
+    );
+    showToast("Status da manutenção atualizado!");
+  }
+
+  function handleDeleteMaintenance(id) {
+    setMaintenances((prev) => prev.filter((m) => m.id !== id));
+    showToast("🗑️ Manutenção removida.");
+  }
 
   function handleExportExcel() {
     if (filteredRelays.length === 0) {
@@ -459,25 +544,24 @@ export default function App() {
                   </svg>
                   <span>Relatórios</span>
                 </button>
-
                 <button
-                  type="button"
-                  className={`sidebar-item ${activeNav === "configuracoes" ? "active" : ""}`}
-                  onClick={() => setActiveNav("configuracoes")}
-                >
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.1"
-                  >
-                    <circle cx="12" cy="12" r="3" />
-                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
-                  </svg>
-                  <span>Configurações</span>
-                </button>
+            type="button"
+            className={`sidebar-item ${activeNav === "manutencao" ? "active" : ""}`}
+            onClick={() => setActiveNav("manutencao")}
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.1"
+            >
+              <rect x="3" y="4" width="18" height="17" rx="3" />
+              <path d="M8 2v4M16 2v4M3 9h18" strokeLinecap="round" />
+            </svg>
+            <span>Programar Manutenção</span>
+          </button>
               </nav>
             </aside>
 
@@ -500,15 +584,16 @@ export default function App() {
               )}
 
               {activeNav === "inicio" && (
-                <main className="main-container">
-                  <HomeView
-                    relays={relays}
-                    onNavigate={setActiveNav}
-                    onExportExcel={handleExportExcel}
-                    userName={session?.user?.name || "Técnico"}
-                  />
-                </main>
-              )}
+            <main className="main-container">
+              <HomeView
+                relays={relays}
+                maintenances={maintenances}
+                onNavigate={setActiveNav}
+                onExportExcel={handleExportExcel}
+                userName={session?.user?.name || "Técnico"}
+              />
+            </main>
+          )}
 
               {activeNav === "reles" && (
                 <>
@@ -1107,18 +1192,20 @@ export default function App() {
                   <ReportsView relays={relays} allStatuses={allStatuses} />
                 </main>
               )}
-
-              {activeNav === "configuracoes" && (
-                <main className="main-container">
-                  <div className="empty-state">
-                    <h3>Configurações</h3>
-                    <p>
-                      Em breve você poderá gerenciar preferências e usuários por
-                      aqui.
-                    </p>
-                  </div>
-                </main>
-              )}
+{activeNav === "manutencao" && (
+            <main className="main-container">
+              <MaintenanceView
+                relays={relays}
+                allObras={allObras}
+                maintenances={maintenances}
+                canEdit={canEdit}
+                onScheduleMaintenance={handleScheduleMaintenance}
+                onUpdateMaintenanceStatus={handleUpdateMaintenanceStatus}
+                onDeleteMaintenance={handleDeleteMaintenance}
+                showToast={showToast}
+              />
+            </main>
+          )}
             </div>
           </div>
 

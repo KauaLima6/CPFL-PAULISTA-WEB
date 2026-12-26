@@ -7546,3 +7546,65 @@ body {
   border: 1px solid rgba(125, 211, 252, 0.28);
   color: #FFFFFF;
 }
+/* ================= BOTÕES DO HEADER (RELÉS DE PROTEÇÃO) ================= */
+.home-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.hh-btn:hover {
+  transform: translateY(-1px);
+}
+
+.hh-btn-excel {
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #6EE7B7;
+}
+
+.hh-btn-excel:hover {
+  background: rgba(16, 185, 129, 0.26);
+}
+
+.hh-btn-obras {
+  background: rgba(14, 116, 214, 0.2);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #E0F2FE;
+}
+
+.hh-btn-obras:hover {
+  background: rgba(14, 116, 214, 0.36);
+}
+
+.hh-btn-new {
+  background: linear-gradient(90deg, #0284C7 0%, #22A7FF 100%);
+  border: 1px solid rgba(125, 211, 252, 0.55);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.32);
+}
+
+.hh-btn-new:hover {
+  filter: brightness(1.08);
+}
+/* ================= FUNDO AZUL PADRÃO EM TODAS AS PÁGINAS ================= */
+html,
+body,
+#root,
+.app-layout,
+.app-main,
+.main-container {
+  background: linear-gradient(180deg, #071e4c 0%, #041333 100%) !important;
+}

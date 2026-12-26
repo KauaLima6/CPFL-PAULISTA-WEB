@@ -2,6 +2,7 @@ import { useMemo } from "react";
 
 export default function HomeView({
   relays = [],
+  maintenances = [],
   onNavigate,
   onExportExcel,
   userName = "Técnico",
@@ -37,6 +38,27 @@ export default function HomeView({
       pctObras: pct(emObras),
     };
   }, [relays]);
+
+  const nextMaintenance = useMemo(() => {
+    const today = new Date().toISOString().slice(0, 10);
+    const ativas = maintenances
+      .filter(
+        (m) =>
+          m.status !== "Concluída" && (m.dataProgramada || "") >= today,
+      )
+      .sort((a, b) => {
+        const da = `${a.dataProgramada} ${a.horario || "23:59"}`;
+        const db = `${b.dataProgramada} ${b.horario || "23:59"}`;
+        return da.localeCompare(db);
+      });
+    return ativas[0] || null;
+  }, [maintenances]);
+
+  const formatDateBR = (dateStr) => {
+    if (!dateStr) return "";
+    const [y, m, d] = dateStr.split("-");
+    return y && m && d ? `${d}/${m}/${y}` : dateStr;
+  };
 
   const quickActions = [
     {
@@ -147,7 +169,7 @@ export default function HomeView({
           </div>
 
           <img
-            src="./img/background-removed.png"
+            src="/img/background-removed.png"
             alt="CPFL Paulista"
             className="hp-hero-logo"
           />
@@ -491,7 +513,7 @@ export default function HomeView({
             <button
               type="button"
               className="hp-link-btn"
-              onClick={() => onNavigate?.("relatorios")}
+              onClick={() => onNavigate?.("manutencao")}
             >
               Ver todos →
             </button>
@@ -503,11 +525,32 @@ export default function HomeView({
               className="hp-news-thumb"
             />
             <div>
-              <span className="hp-news-date">CPFL Paulista</span>
-              <strong>Manutenção Programada</strong>
+              <span className="hp-news-date">
+                {nextMaintenance
+                  ? `${formatDateBR(nextMaintenance.dataProgramada)}${
+                      nextMaintenance.horario
+                        ? ` às ${nextMaintenance.horario}`
+                        : ""
+                    }`
+                  : "CPFL Paulista"}
+              </span>
+              <strong>
+                {nextMaintenance
+                  ? `${nextMaintenance.tipo} — ${nextMaintenance.relayTag}`
+                  : "Manutenção Programada"}
+              </strong>
               <p>
-                Olá, {userName}. Acompanhe os relés em manutenção e os
-                comissionamentos ativos diretamente pela aba Relés de Proteção.
+                {nextMaintenance
+                  ? nextMaintenance.origem === nextMaintenance.destino
+                    ? `Subestação: ${nextMaintenance.origem}. ${
+                        nextMaintenance.observacoes ||
+                        "Sem observações adicionais."
+                      }`
+                    : `${nextMaintenance.origem} → ${nextMaintenance.destino}. ${
+                        nextMaintenance.observacoes ||
+                        "Sem observações adicionais."
+                      }`
+                  : `Olá, ${userName}. Nenhuma manutenção futura programada no momento.`}
               </p>
             </div>
           </div>
