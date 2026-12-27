@@ -26,10 +26,32 @@ import {
   resizeMultipleImageFiles,
 } from "./utils/helpers";
 
+function formatarDataSessao(data = new Date()) {
+  const dia = data.toLocaleDateString("pt-BR", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  });
+  const hora = data.toLocaleTimeString("pt-BR", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  });
+  return `${dia} às ${hora}`;
+}
+
 export default function App() {
   const [session, setSession] = useState(null);
   const [relays, setRelays] = useState([]);
   const [loadingRelays, setLoadingRelays] = useState(false);
+  const [ultimaSessao, setUltimaSessao] = useState(() => {
+  const salva = localStorage.getItem("cpfl_sessao_ativa");
+  if (salva) return salva;
+
+  const agora = formatarDataSessao();
+  localStorage.setItem("cpfl_sessao_ativa", agora);
+  return agora;
+});
 
   const [activeNav, setActiveNav] = useState("inicio"); // 'inicio' | 'reles' | 'relatorios' | 'manutencao'
 
@@ -77,18 +99,22 @@ export default function App() {
     }
   }, [session, loadRelays]);
 
-  function handleDemoLogin() {
-    setSession({
-      mode: "demo",
-      user: {
-        name: "Visitante — Modo Demonstração",
-        mat: "DEMO",
-        base: "Acesso para visualização",
-        email: "",
-      },
-    });
-    showToast("Modo demonstração: somente visualização.");
-  }
+function handleDemoLogin() {
+  const agora = formatarDataSessao();
+  localStorage.setItem("cpfl_sessao_ativa", agora);
+  setUltimaSessao(agora);
+
+  setSession({
+    mode: "demo",
+    user: {
+      name: "Visitante — Modo Demonstração",
+      mat: "DEMO",
+      base: "Acesso para visualização",
+      email: "",
+    },
+  });
+  showToast("Modo demonstração: somente visualização.");
+}
 
   function handleLogout() {
     setSession(null);

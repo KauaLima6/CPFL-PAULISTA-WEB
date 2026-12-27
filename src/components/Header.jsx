@@ -101,7 +101,7 @@ export default function Header({
               <strong>Sessão ativa</strong>
               <span className="home-session-dot" />
             </div>
-            <small>{lastUpdate || "Sistema online"}</small>
+            <small>{ultimaSessao || "Sistema online"}</small>
           </div>
         </div>
 
