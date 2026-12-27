@@ -4714,7 +4714,323 @@ body {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+/* ===== TABLET / TELAS MÉDIAS (500px até 810px) ===== */
+@media (min-width: 500px) and (max-width: 810px) {
+  .auth-page-bg {
+    min-height: 100dvh;
+    width: 100%;
+    margin: 0;
+    padding: 40px 28px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #04193b;
+    background-image: url("/img/celular.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
 
+  .auth-side-visual {
+    display: none !important;
+  }
+
+  .auth-split-card {
+    width: 100% !important;
+    max-width: 480px !important;
+    min-height: auto !important;
+    display: block !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  /* Card principal azul translúcido com borda brilhante */
+  .auth-form-panel {
+    width: 100% !important;
+    padding: 36px 32px 32px !important;
+    box-sizing: border-box;
+    border-radius: 26px !important;
+    background: radial-gradient(
+      circle at 18% 0%,
+      rgba(0, 114, 206, 0.42) 0%,
+      rgba(0, 34, 86, 0.84) 48%,
+      rgba(3, 21, 54, 0.92) 100%
+    ) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1.5px solid rgba(56, 189, 248, 0.55) !important;
+    box-shadow:
+      0 18px 44px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(186, 230, 253, 0.25) !important;
+  }
+
+  /* Círculo com ícone de usuários maior */
+  .auth-top-badge {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 46, 108, 0.65);
+    border: 1.5px solid rgba(56, 189, 248, 0.55);
+    box-shadow: 0 0 20px rgba(0, 174, 239, 0.28);
+  }
+
+  .auth-top-badge svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .auth-panel-title {
+    font-size: 2rem !important;
+    font-weight: 800 !important;
+    text-align: center;
+    color: #ffffff !important;
+    margin: 0 0 8px !important;
+    letter-spacing: -0.01em;
+  }
+
+  .auth-panel-subtitle {
+    font-size: 1.02rem !important;
+    text-align: center;
+    color: rgba(226, 232, 240, 0.88) !important;
+    margin: 0 0 26px !important;
+  }
+
+  /* Abas lado a lado maiores */
+  .auth-split-tabs {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 0 !important;
+    padding: 0 !important;
+    margin-bottom: 24px !important;
+    border-radius: 14px !important;
+    background: rgba(7, 29, 68, 0.72) !important;
+    border: 1px solid rgba(100, 165, 255, 0.35) !important;
+    overflow: hidden !important;
+  }
+
+  .auth-split-tab {
+    min-height: 52px !important;
+    padding: 10px 14px !important;
+    font-size: 0.98rem !important;
+    font-weight: 600 !important;
+    border-radius: 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+    white-space: nowrap;
+    background: transparent !important;
+    color: rgba(241, 245, 249, 0.9) !important;
+    border: none !important;
+    box-shadow: none !important;
+    transition: all 0.2s ease;
+  }
+
+  .auth-split-tab svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .auth-split-tab.active {
+    background: linear-gradient(180deg, #0077d8 0%, #0095f6 100%) !important;
+    color: #ffffff !important;
+    border-bottom: 3px solid #7dd3fc !important;
+    box-shadow: 0 4px 18px rgba(0, 174, 239, 0.5) !important;
+  }
+
+  /* Formulário */
+  .auth-split-form {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+  }
+
+  .auth-field {
+    margin: 0 !important;
+  }
+
+  /* Matrícula e Base lado a lado */
+  .form-grid-2 {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 14px !important;
+  }
+
+  .form-grid-2 .auth-field,
+  .form-grid-2 .auth-input-row {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  /* Inputs escuros translúcidos maiores */
+  .auth-input-row {
+    width: 100% !important;
+    height: 56px !important;
+    display: flex !important;
+    align-items: center !important;
+    padding: 0 18px !important;
+    gap: 12px !important;
+    border-radius: 16px !important;
+    background: rgba(11, 38, 82, 0.58) !important;
+    border: 1px solid rgba(115, 175, 255, 0.35) !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+  }
+
+  .auth-input-icon {
+    position: static !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    color: #e0f2fe !important;
+    display: flex !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+  }
+
+  .auth-input-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .auth-password-wrap {
+    flex: 1;
+    display: flex !important;
+    align-items: center !important;
+    background: transparent !important;
+  }
+
+  .auth-input-row .form-control,
+  .auth-input-row input {
+    flex: 1 !important;
+    width: 100% !important;
+    height: 52px !important;
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    color: #ffffff !important;
+    font-size: 1.04rem !important;
+    padding: 0 4px !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+
+  .auth-input-row .form-control::placeholder,
+  .auth-input-row input::placeholder {
+    color: rgba(226, 232, 240, 0.85) !important;
+    -webkit-text-fill-color: rgba(226, 232, 240, 0.85) !important;
+  }
+
+  .auth-input-row input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px rgba(11, 38, 82, 0.95) inset !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+
+  .auth-eye-btn {
+    background: transparent !important;
+    border: none !important;
+    color: #e2e8f0 !important;
+    padding: 0 2px !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  .auth-eye-btn svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  /* Botão principal maior */
+  .auth-submit-btn {
+    width: 100% !important;
+    height: 58px !important;
+    margin-top: 6px !important;
+    border-radius: 16px !important;
+    font-size: 1.12rem !important;
+    font-weight: 700 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    background: linear-gradient(90deg, #00c6ff 0%, #0072ff 100%) !important;
+    border: none !important;
+    color: #ffffff !important;
+    box-shadow: 0 10px 26px rgba(0, 162, 255, 0.42) !important;
+  }
+
+  .auth-submit-btn svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  /* Divisor "ou" */
+  .auth-or-divider {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    margin: 6px 0 !important;
+    color: rgba(226, 232, 240, 0.85) !important;
+    font-size: 0.95rem !important;
+  }
+
+  .auth-or-divider::before,
+  .auth-or-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgba(148, 197, 255, 0.28);
+  }
+
+  /* Botão Acesso Rápido maior em 2 linhas */
+  .auth-demo-btn {
+    width: 100% !important;
+    min-height: 64px !important;
+    padding: 10px 18px !important;
+    border-radius: 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 14px !important;
+    background: rgba(6, 26, 61, 0.55) !important;
+    border: 1px solid rgba(56, 189, 248, 0.55) !important;
+    color: #ffffff !important;
+    box-shadow: inset 0 0 14px rgba(0, 174, 239, 0.12) !important;
+  }
+
+  .auth-demo-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .auth-demo-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.25;
+    text-align: left;
+  }
+
+  .auth-demo-text strong {
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .auth-demo-text small {
+    font-size: 0.88rem;
+    font-weight: 400;
+    color: rgba(226, 232, 240, 0.85);
+  }
+}
 
 @media (max-width: 500px) {
   .auth-page-bg {
