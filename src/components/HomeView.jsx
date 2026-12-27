@@ -129,8 +129,8 @@ export default function HomeView({
     },
     {
       id: "configuracoes",
-      title: "Configurações",
-      desc: "Personalize suas preferências",
+      title: "Programar manutenção",
+      desc: "Deixe suas manutenções/edições programadas",
       color: "#22A7FF",
       onClick: () => onNavigate?.("configuracoes"),
       icon: (
