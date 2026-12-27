@@ -8,7 +8,6 @@ import ConfirmModal from "./components/ConfirmModal";
 import ReportsView from "./components/ReportsView";
 import HomeView from "./components/HomeView";
 import MaintenanceView from "./components/MaintenanceView";
-import Sidebar from "./components/Sidebar";
 
 import {
   apiRequest,
@@ -656,96 +655,118 @@ function handleDemoLogin() {
         />
       ) : (
         <>
-          <div className="app-shell">
-            {/* Sidebar esquerda */}
-            <aside className="app-sidebar">
-              <div className="sidebar-brand">
-                <img
-                  src="/img/background-removed.png"
-                  alt="CPFL Paulista"
-                  className="sidebar-logo-img"
-                />
-              </div>
+         <div className="app-shell">
+  {/* Fundo escuro atrás da sidebar quando aberta no celular */}
+  <div
+    className={`sidebar-backdrop ${sidebarOpen ? "open" : ""}`}
+    onClick={() => setSidebarOpen(false)}
+  />
 
-              <nav className="sidebar-nav">
-                <button
-                  type="button"
-                  className={`sidebar-item ${activeNav === "inicio" ? "active" : ""}`}
-                  onClick={() => setActiveNav("inicio")}
-                >
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
-                    <path d="M12 3 3 10.5h2.5V20h5v-5.5h3V20h5v-9.5H21L12 3Z" />
-                  </svg>
-                  <span>Início</span>
-                </button>
+  {/* Sidebar esquerda */}
+  <aside className={`app-sidebar ${sidebarOpen ? "open" : ""}`}>
+    {/* Botão X para fechar no celular */}
+    <button
+      type="button"
+      className="sidebar-close-btn"
+      onClick={() => setSidebarOpen(false)}
+      aria-label="Fechar menu"
+    >
+      ×
+    </button>
 
-                <button
-                  type="button"
-                  className={`sidebar-item ${activeNav === "reles" ? "active" : ""}`}
-                  onClick={() => setActiveNav("reles")}
-                >
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.1"
-                  >
-                    <rect x="4" y="3" width="16" height="18" rx="2.5" />
-                    <path d="M8 8h8M8 12h8M8 16h5" strokeLinecap="round" />
-                  </svg>
-                  <span>Relés de Proteção</span>
-                </button>
+    <div className="sidebar-brand">
+      <img
+        src="/img/background-removed.png"
+        alt="CPFL Paulista"
+        className="sidebar-logo-img"
+      />
+    </div>
 
-                <button
-                  type="button"
-                  className={`sidebar-item ${activeNav === "relatorios" ? "active" : ""}`}
-                  onClick={() => setActiveNav("relatorios")}
-                >
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
-                    <path d="M4 19h4V9H4v10Zm6 0h4V5h-4v14Zm6 0h4v-7h-4v7Z" />
-                  </svg>
-                  <span>Relatórios</span>
-                </button>
+    <nav className="sidebar-nav">
+      <button
+        type="button"
+        className={`sidebar-item ${activeNav === "inicio" ? "active" : ""}`}
+        onClick={() => {
+          setActiveNav("inicio");
+          setSidebarOpen(false);
+        }}
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+        >
+          <path d="M12 3 3 10.5h2.5V20h5v-5.5h3V20h5v-9.5H21L12 3Z" />
+        </svg>
+        <span>Início</span>
+      </button>
 
-                <button
-                  type="button"
-                  className={`sidebar-item ${activeNav === "manutencao" ? "active" : ""}`}
-                  onClick={() => setActiveNav("manutencao")}
-                >
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.1"
-                  >
-                    <rect x="3" y="4" width="18" height="17" rx="3" />
-                    <path d="M8 2v4M16 2v4M3 9h18" strokeLinecap="round" />
-                  </svg>
-                  <span>Programar Manutenção</span>
-                </button>
-              </nav>
-            </aside>
+      <button
+        type="button"
+        className={`sidebar-item ${activeNav === "reles" ? "active" : ""}`}
+        onClick={() => {
+          setActiveNav("reles");
+          setSidebarOpen(false);
+        }}
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.1"
+        >
+          <rect x="4" y="3" width="16" height="18" rx="2.5" />
+          <path d="M8 8h8M8 12h8M8 16h5" strokeLinecap="round" />
+        </svg>
+        <span>Relés de Proteção</span>
+      </button>
 
-<Sidebar
-  isOpen={sidebarOpen}
-  onClose={() => setSidebarOpen(false)}
-  activeNav={activeNav}
-  onSelectNav={setActiveNav}
-/>
+      <button
+        type="button"
+        className={`sidebar-item ${activeNav === "relatorios" ? "active" : ""}`}
+        onClick={() => {
+          setActiveNav("relatorios");
+          setSidebarOpen(false);
+        }}
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+        >
+          <path d="M4 19h4V9H4v10Zm6 0h4V5h-4v14Zm6 0h4v-7h-4v7Z" />
+        </svg>
+        <span>Relatórios</span>
+      </button>
+
+      <button
+        type="button"
+        className={`sidebar-item ${activeNav === "manutencao" ? "active" : ""}`}
+        onClick={() => {
+          setActiveNav("manutencao");
+          setSidebarOpen(false);
+        }}
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.1"
+        >
+          <rect x="3" y="4" width="18" height="17" rx="3" />
+          <path d="M8 2v4M16 2v4M3 9h18" strokeLinecap="round" />
+        </svg>
+        <span>Programar Manutenção</span>
+      </button>
+    </nav>
+  </aside>
+
             {/* Área principal à direita */}
             <div className="app-content-area">
               <Header
