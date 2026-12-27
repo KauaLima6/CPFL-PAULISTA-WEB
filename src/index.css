@@ -10781,7 +10781,7 @@ body,
     flex-shrink: 0;
   }
 
-  /* ===== Footer mobile: somente a logo da CPFL ===== */
+  /* ===== Footer mobile: logo + divisória + texto (sem a frase) ===== */
   .cpfl-footer-dark {
     display: flex !important;
     align-items: center !important;
@@ -10793,18 +10793,40 @@ body,
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
+    gap: 12px !important;
     width: 100%;
   }
 
-  .footer-divider,
-  .footer-brand-info,
   .cpfl-footer-safe-pill {
     display: none !important;
   }
 
   .footer-logo-img {
-    height: 44px;
+    height: 36px;
     width: auto;
     object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .footer-divider {
+    display: block !important;
+    flex-shrink: 0;
+  }
+
+  .footer-brand-info {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0;
+  }
+
+  .footer-brand-info strong {
+    font-size: 13px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .footer-brand-info span {
+    font-size: 11px;
+    line-height: 1.2;
   }
 }
