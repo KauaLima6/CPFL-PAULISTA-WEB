@@ -94,10 +94,10 @@ export default function App() {
   }, [session?.token, showToast]);
 
   useEffect(() => {
-    if (session) {
-      loadRelays();
-    }
-  }, [session, loadRelays]);
+  if (session) {
+    loadRelays();
+  }
+}, [session, loadRelays]);
 
 function handleDemoLogin() {
   const agora = formatarDataSessao();
