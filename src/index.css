@@ -4715,7 +4715,7 @@ body {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 450px) {
   .auth-page-bg {
     min-height: 100dvh;
     width: 100%;
