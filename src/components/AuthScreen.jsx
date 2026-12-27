@@ -306,7 +306,7 @@ export default function AuthScreen({ onLoginSuccess, onDemoLogin, showToast }) {
                 </svg>
                 <span className="auth-demo-text">
                   <strong>Acesso Rápido</strong>
-                  <small>(Somente Visualização)</small>
+                  <small> (Somente Visualização)</small>
                 </span>
               </button>
             </form>
