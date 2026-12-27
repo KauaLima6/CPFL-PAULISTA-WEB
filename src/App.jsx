@@ -8,6 +8,7 @@ import ConfirmModal from "./components/ConfirmModal";
 import ReportsView from "./components/ReportsView";
 import HomeView from "./components/HomeView";
 import MaintenanceView from "./components/MaintenanceView";
+import Sidebar from "./Sidebar";
 
 import {
   apiRequest,
@@ -50,6 +51,7 @@ export default function App() {
   return agora;
 });
 
+const [sidebarOpen, setSidebarOpen] = useState(false);
   const [activeNav, setActiveNav] = useState("inicio"); // 'inicio' | 'reles' | 'relatorios' | 'manutencao'
 
   const [search, setSearch] = useState("");
@@ -126,6 +128,19 @@ function handleDemoLogin() {
     setViewingRelay(null);
     setRelayParaExcluir(null);
   }
+  const totalReles = relays.length;
+  const emOperacao = relays.filter((r) =>
+    String(r.status || "").toLowerCase().includes("opera")
+  ).length;
+  const emManutencao = relays.filter((r) =>
+    String(r.status || "").toLowerCase().includes("manut")
+  ).length;
+  const emComissionamento = relays.filter((r) =>
+    String(r.status || "").toLowerCase().includes("comiss")
+  ).length;
+
+  const pct = (val) => (totalReles > 0 ? Math.round((val / totalReles) * 100) : 0);
+  const firstName = (session?.user?.name || "").trim().split(/\s+/)[0] || "Técnico";
 
   const allObras = useMemo(() => {
     const fromRelays = relays
@@ -725,6 +740,12 @@ function handleDemoLogin() {
               </nav>
             </aside>
 
+<Sidebar
+  isOpen={sidebarOpen}
+  onClose={() => setSidebarOpen(false)}
+  activeNav={activeNav}
+  onSelectNav={setActiveNav}
+/>
             {/* Área principal à direita */}
             <div className="app-content-area">
               <Header
@@ -735,6 +756,7 @@ function handleDemoLogin() {
                 onNewRelay={triggerNewRelayCamera}
                 onLogout={handleLogout}
                 ultimaSessao={ultimaSessao}
+                onOpenMenu={() => setSidebarOpen(true)}
               />
 
               {isDemo && (

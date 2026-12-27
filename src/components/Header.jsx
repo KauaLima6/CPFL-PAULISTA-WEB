@@ -6,6 +6,7 @@ export default function Header({
   onNewRelay,
   onLogout,
   ultimaSessao,
+  onOpenMenu,
 }) {
   const firstName = (session?.user?.name || "").trim().split(/\s+/)[0];
   const greetingText =
@@ -13,17 +14,33 @@ export default function Header({
       ? "Modo Demonstração"
       : `Olá, ${firstName || "Técnico"}`;
 
-  const lastUpdate =
-    typeof __LAST_UPDATE__ !== "undefined" ? __LAST_UPDATE__ : "";
-
   return (
     <header className="home-header">
       <div className="home-header-left">
+        <button
+          type="button"
+          className="topbar-menu-btn"
+          onClick={onOpenMenu}
+          aria-label="Abrir menu"
+        >
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.4"
+          >
+            <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
+          </svg>
+        </button>
+
         <div className="home-header-avatar">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z" />
           </svg>
         </div>
+
         <div className="home-header-greeting">
           <strong>{greetingText}!</strong>
           <span>Bem-vindo(a) ao sistema da CPFL Paulista</span>
