@@ -4714,8 +4714,294 @@ body {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+/* ===== DESKTOP (500px ou mais) ===== */
+.auth-page-bg {
+  min-height: 100dvh;
+  width: 100%;
+  margin: 0;
+  padding: 24px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #04193b;
+  background-image: url("/img/fundo.jpeg"); /* troque pelo nome da sua imagem de fundo desktop */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
 
-@media (max-width: 768px) {
+.auth-split-card {
+  width: 100%;
+  max-width: 960px;
+  min-height: 580px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* Lado esquerdo com a arte */
+.auth-side-visual {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #04193b;
+}
+
+.auth-side-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Lado direito branco */
+.auth-form-panel {
+  width: 100%;
+  padding: 44px 40px;
+  box-sizing: border-box;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Ícone azul pequeno acima do título */
+.auth-top-badge {
+  width: auto;
+  height: auto;
+  margin: 0 0 8px 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.auth-panel-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #04193b;
+  margin: 0 0 6px;
+  text-align: left;
+  letter-spacing: -0.02em;
+}
+
+.auth-panel-subtitle {
+  font-size: 0.92rem;
+  color: #64748b;
+  margin: 0 0 24px;
+  text-align: left;
+}
+
+/* Abas */
+.auth-split-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  margin-bottom: 22px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+}
+
+.auth-split-tab {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #475569;
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.auth-split-tab.active {
+  background: #0047a5;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 71, 165, 0.25);
+}
+
+/* Formulário */
+.auth-split-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.auth-field {
+  margin: 0;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.auth-input-row {
+  width: 100%;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-input-row:focus-within {
+  border-color: #0056b3;
+  box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.12);
+}
+
+.auth-input-icon {
+  color: #0047a5;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.auth-password-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.auth-input-row .form-control,
+.auth-input-row input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #0f172a;
+  font-size: 0.92rem;
+  padding: 0;
+}
+
+.auth-input-row .form-control::placeholder,
+.auth-input-row input::placeholder {
+  color: #94a3b8;
+}
+
+.auth-eye-btn {
+  background: transparent;
+  border: none;
+  color: #475569;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 0 2px;
+}
+
+/* Botão principal azul-escuro */
+.auth-submit-btn {
+  width: 100%;
+  height: 46px;
+  margin-top: 6px;
+  border: none;
+  border-radius: 10px;
+  background: #0047a5;
+  color: #ffffff;
+  font-size: 0.96rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.auth-submit-btn:hover {
+  background: #003a88;
+}
+
+/* Divisor "ou" */
+.auth-or-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0;
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.auth-or-divider::before,
+.auth-or-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e2e8f0;
+}
+
+/* Botão Acesso Rápido (fundo verde claro) */
+.auth-demo-btn {
+  width: 100%;
+  height: 46px;
+  border-radius: 10px;
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+  color: #064e3b;
+  font-size: 0.92rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.auth-demo-btn:hover {
+  background: #dcfce7;
+}
+
+.auth-demo-text {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+}
+
+.auth-demo-text strong {
+  font-weight: 700;
+}
+
+.auth-demo-text small {
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+/* Ajuste opcional para telas médias (500px a 768px) não espremerem o card */
+@media (max-width: 768px) and (min-width: 500px) {
+  .auth-split-card {
+    grid-template-columns: 0.9fr 1.1fr;
+    min-height: 520px;
+  }
+
+  .auth-form-panel {
+    padding: 28px 24px;
+  }
+}
+
+@media (max-width: 502px) {
   .auth-page-bg {
     min-height: 100dvh;
     width: 100%;
