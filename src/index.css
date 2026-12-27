@@ -10429,11 +10429,18 @@ body,
   display: none;
 }
 
+/* ===== DESKTOP (acima de 600px): esconde os controles mobile ===== */
+.topbar-menu-btn,
+.sidebar-close-btn,
+.sidebar-backdrop {
+  display: none;
+}
+
 /* ===== CELULAR (600px ou menos) ===== */
 @media (max-width: 600px) {
   .topbar-menu-btn {
-    width: 42px;
-    height: 42px;
+    width: 36px;
+    height: 36px;
     border-radius: 10px;
     border: 1px solid rgba(96, 165, 250, 0.25);
     background: rgba(15, 42, 86, 0.7);
@@ -10527,5 +10534,61 @@ body,
   .sidebar-close-btn:active {
     color: #38bdf8;
     transform: scale(1.1);
+  }
+
+  /* Header mobile: esconde subtítulo, sessão ativa e divisória */
+  .home-header-greeting span,
+  .home-header-session,
+  .home-header-divider {
+    display: none !important;
+  }
+
+  .home-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .home-header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .home-header-right {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .home-header-avatar {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+
+  .home-header-avatar svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .home-header-greeting strong {
+    font-size: 15px;
+    white-space: nowrap;
+  }
+
+  .home-header-logout {
+    padding: 7px 12px;
+    font-size: 13px;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .home-header-logout svg {
+    width: 15px;
+    height: 15px;
   }
 }
