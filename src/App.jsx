@@ -714,11 +714,13 @@ export default function App() {
               />
 
               {isDemo && (
-                <div className="readonly-banner">
-                  👁️ Modo Demonstração ativo — visualização liberada, cadastro e
-                  edição bloqueados.
-                </div>
-              )}
+  <div className="readonly-banner">
+    <span className="readonly-dot" />
+    <span className="readonly-text">
+      <strong>Modo Demonstração ativo</strong> — visualização liberada, cadastro e edição bloqueados.
+    </span>
+  </div>
+)}
 
               {activeNav === "inicio" && (
                 <main className="main-container">
