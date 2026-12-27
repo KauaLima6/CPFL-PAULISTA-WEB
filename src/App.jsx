@@ -8,7 +8,7 @@ import ConfirmModal from "./components/ConfirmModal";
 import ReportsView from "./components/ReportsView";
 import HomeView from "./components/HomeView";
 import MaintenanceView from "./components/MaintenanceView";
-import Sidebar from "./Sidebar";
+import Sidebar from "./components/Sidebar";
 
 import {
   apiRequest,
