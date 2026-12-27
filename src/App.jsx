@@ -45,9 +45,6 @@ export default function App() {
   const [relays, setRelays] = useState([]);
   const [loadingRelays, setLoadingRelays] = useState(false);
   const [ultimaSessao, setUltimaSessao] = useState(() => {
-  const salva = localStorage.getItem("cpfl_sessao_ativa");
-  if (salva) return salva;
-
   const agora = formatarDataSessao();
   localStorage.setItem("cpfl_sessao_ativa", agora);
   return agora;
