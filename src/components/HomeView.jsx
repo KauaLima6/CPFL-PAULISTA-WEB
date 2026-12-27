@@ -575,19 +575,22 @@ export default function HomeView({
           </button>
         </div>
 
-        <div className="hp-info-card hp-status-card">
-          <div className="hp-info-header">
-            <div className="hp-info-title">
-              <span className="hp-status-dot" />
-              <h4>Status do Sistema</h4>
+       <div className="hp-info-card hp-status-card">
+          <div className="hp-status-main">
+            <div className="hp-info-header">
+              <div className="hp-info-title">
+                <span className="hp-status-dot" />
+                <h4>Status do Sistema</h4>
+              </div>
             </div>
+            <strong className="hp-status-ok">
+              Todos os sistemas operacionais
+            </strong>
+            <span className="hp-status-date">
+              Última atualização: {lastUpdate}
+            </span>
           </div>
-          <strong className="hp-status-ok">
-            Todos os sistemas operacionais
-          </strong>
-          <span className="hp-status-date">
-            Última atualização: {lastUpdate}
-          </span>
+
           <svg className="hp-status-wave" viewBox="0 0 280 42" fill="none">
             <path
               d="M0 34 C40 30, 70 18, 110 24 C150 30, 180 12, 220 18 C245 22, 265 14, 280 8"
@@ -595,6 +598,22 @@ export default function HomeView({
               strokeWidth="2.5"
             />
           </svg>
+
+          <div className="hp-status-shield" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 2 4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3Z"
+                fill="#22E568"
+              />
+              <path
+                d="m9 12 2 2 4-4"
+                stroke="#062223"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
         </div>
       </section>
     </div>

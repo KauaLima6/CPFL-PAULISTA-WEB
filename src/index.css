@@ -10436,6 +10436,10 @@ body,
   display: none;
 }
 
+.hp-status-shield {
+  display: none;
+}
+
 /* ===== CELULAR (600px ou menos) ===== */
 @media (max-width: 600px) {
   .topbar-menu-btn {
@@ -10666,6 +10670,114 @@ body,
     width: 26px;
     height: 26px;
     font-size: 13px;
+    flex-shrink: 0;
+  }
+  .hp-kpi-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  /* ===== Acesso Rápido em 2 colunas (sem sobrepor o texto) ===== */
+  .hp-quick-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .hp-quick-card {
+    position: relative;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+    padding: 12px 8px !important;
+    min-width: 0;
+  }
+
+  .hp-quick-icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  .hp-quick-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .hp-quick-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .hp-quick-text span {
+    display: none !important;
+  }
+
+  .hp-quick-text strong {
+    display: block;
+    font-size: 12px;
+    line-height: 1.2;
+    text-align: left;
+  }
+
+  /* Setinha presa no fluxo, estilizada e sem encostar nas letras */
+  .hp-quick-arrow {
+    position: static !important;
+    transform: none !important;
+    flex-shrink: 0 !important;
+    margin-left: auto !important;
+    width: 22px !important;
+    height: 22px !important;
+    border-radius: 50%;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    background: rgba(15, 42, 86, 0.55);
+    color: #bae6fd;
+    font-size: 12px !important;
+    line-height: 1;
+    display: grid !important;
+    place-items: center !important;
+  }
+
+  /* ===== Card Status do Sistema (somente abaixo de 600px) ===== */
+  .hp-status-card {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px;
+    padding: 16px 18px !important;
+    border-radius: 14px;
+    background: linear-gradient(90deg, rgba(6, 40, 42, 0.92), rgba(7, 48, 45, 0.85)) !important;
+    border: 1px solid rgba(34, 229, 104, 0.28) !important;
+  }
+
+  .hp-status-main {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .hp-status-card .hp-info-header {
+    margin: 0 !important;
+  }
+
+  .hp-status-card .hp-status-ok {
+    font-size: 13px;
+    font-weight: 600;
+    color: #22e568 !important;
+    line-height: 1.2;
+    margin-left: 21px; /* alinha logo abaixo do texto "Status do Sistema" */
+  }
+
+  .hp-status-date,
+  .hp-status-wave {
+    display: none !important;
+  }
+
+  .hp-status-shield {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
     flex-shrink: 0;
   }
 }
