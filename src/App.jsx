@@ -737,6 +737,7 @@ function handleDemoLogin() {
                 onExportExcel={handleExportExcel}
                 onNewRelay={triggerNewRelayCamera}
                 onLogout={handleLogout}
+                ultimaSessao={ultimaSessao}
               />
 
               {isDemo && (

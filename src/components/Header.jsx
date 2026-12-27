@@ -5,6 +5,7 @@ export default function Header({
   onExportExcel,
   onNewRelay,
   onLogout,
+  ultimaSessao,
 }) {
   const firstName = (session?.user?.name || "").trim().split(/\s+/)[0];
   const greetingText =
