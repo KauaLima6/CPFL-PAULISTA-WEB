@@ -4715,7 +4715,7 @@ body {
   }
 }
 /* ===== TABLET / TELAS MÉDIAS (500px até 810px) ===== */
-@media (min-width: 500px) and (max-width: 810px) {
+@media (min-width: 550px) and (max-width: 810px) {
   .auth-page-bg {
     min-height: 100dvh;
     width: 100%;
