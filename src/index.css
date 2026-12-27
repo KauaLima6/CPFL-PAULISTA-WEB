@@ -10780,4 +10780,31 @@ body,
     justify-content: center;
     flex-shrink: 0;
   }
+
+  /* ===== Footer mobile: somente a logo da CPFL ===== */
+  .cpfl-footer-dark {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 16px 12px !important;
+  }
+
+  .cpfl-footer-left {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100%;
+  }
+
+  .footer-divider,
+  .footer-brand-info,
+  .cpfl-footer-safe-pill {
+    display: none !important;
+  }
+
+  .footer-logo-img {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
+  }
 }
