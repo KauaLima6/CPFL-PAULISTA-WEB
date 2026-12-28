@@ -11191,3 +11191,7 @@ body,
     min-width: 18px !important;
   }
 }
+
+.kpi-grid {
+  display: none !important;
+}
