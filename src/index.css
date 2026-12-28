@@ -11169,29 +11169,16 @@ body,
   }
 }
 
-@media (max-width: 420px) {
-  .kpi-icon {
-    width: 28px !important;
-    height: 28px !important;
-    min-width: 28px !important;
-  }
-
-  .kpi-icon svg {
-    width: 14px !important;
-    height: 14px !important;
-  }
-
-  .kpi-label {
-    font-size: 10px !important;
-  }
-
-  .kpi-arrow {
-    width: 18px !important;
-    height: 18px !important;
-    min-width: 18px !important;
-  }
-}
-
 .kpi-grid {
   display: none !important;
+}
+.hp-status-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hp-status-ok,
+.hp-status-date {
+  display: block;
 }
