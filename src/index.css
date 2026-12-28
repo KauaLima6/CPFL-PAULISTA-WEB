@@ -10830,3 +10830,151 @@ body,
     line-height: 1.2;
   }
 }
+
+@media (max-width: 750px) {
+  /* Esconde o que não entra no header mobile */
+  .home-header-greeting span,
+  .home-header-session,
+  .home-header-divider,
+  .hh-btn-new {
+    display: none !important;
+  }
+
+  /* Barra principal: 1 linha fixa, sem vazar nem sobrepor */
+  .home-header {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 10px 12px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+  /* Lado esquerdo: menu + avatar + "Olá, Kauã!" */
+  .home-header-left {
+    position: static !important;
+    transform: none !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Lado direito: Exportar Excel + Sair */
+  .home-header-right,
+  .home-header-actions {
+    position: static !important;
+    transform: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 6px !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+  }
+
+  .topbar-menu-btn {
+    position: static !important;
+    transform: none !important;
+    width: 34px !important;
+    height: 34px !important;
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+  }
+
+  .home-header-avatar {
+    position: static !important;
+    transform: none !important;
+    width: 32px !important;
+    height: 32px !important;
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+  }
+
+  .home-header-avatar svg {
+    width: 17px !important;
+    height: 17px !important;
+  }
+
+  .home-header-greeting {
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+
+  .home-header-greeting strong {
+    display: block !important;
+    font-size: 13.5px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  /* Botão Exportar Excel preso no fluxo, sem invadir a esquerda */
+  .hh-btn-excel {
+    position: static !important;
+    transform: none !important;
+    margin: 0 !important;
+    padding: 7px 10px !important;
+    font-size: 11px !important;
+    line-height: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+  }
+
+  .hh-btn-excel svg {
+    width: 14px !important;
+    height: 14px !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Botão Sair preso no fluxo, sem cortar na direita */
+  .home-header-logout {
+    position: static !important;
+    transform: none !important;
+    margin: 0 !important;
+    padding: 7px 10px !important;
+    font-size: 12px !important;
+    line-height: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+
+  .home-header-logout svg {
+    width: 14px !important;
+    height: 14px !important;
+    flex-shrink: 0 !important;
+  }
+}
+
+/* Telas bem estreitas (celular): deixa o botão Excel só com o ícone para sobrar espaço */
+@media (max-width: 480px) {
+  .hh-btn-excel {
+    width: 34px !important;
+    height: 34px !important;
+    padding: 0 !important;
+    font-size: 0 !important;
+    gap: 0 !important;
+  }
+
+  .hh-btn-excel svg {
+    width: 16px !important;
+    height: 16px !important;
+  }
+}
