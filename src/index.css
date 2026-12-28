@@ -11231,3 +11231,40 @@ body,
     box-sizing: border-box !important;
   }
 }
+@media (max-width: 900px) {
+  .home-header-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Mantém os dois botões visíveis como quadradinhos compactos */
+  .home-header-actions .hh-btn.hh-btn-excel,
+  .home-header-actions .hh-btn.hh-btn-new {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    padding: 0 !important;
+    font-size: 0 !important; /* esconde o texto e deixa só o ícone */
+    gap: 0 !important;
+    border-radius: 10px !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Garante que o ícone SVG continue visível e no tamanho certo */
+  .home-header-actions .hh-btn svg {
+    width: 17px !important;
+    height: 17px !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Se a barrinha divisória atrapalhar no mobile */
+  .home-header-divider {
+    display: none !important;
+  }
+}
