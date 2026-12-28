@@ -809,6 +809,11 @@ function handleDemoLogin() {
                       alt="CPFL Paulista - Energia que conecta você a um futuro melhor"
                       className="hero-banner-bg"
                     />
+                    <img
+    src="./img/background-removed.png"
+    alt="CPFL Paulista"
+    className="hero-banner-logo"
+  />
                   </section>
 
                   <main className="main-container">
