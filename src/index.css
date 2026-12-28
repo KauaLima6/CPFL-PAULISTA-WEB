@@ -10441,7 +10441,7 @@ body,
 }
 
 /* ===== CELULAR (600px ou menos) ===== */
-@media (max-width: 600px) {
+@media (max-width: 750px) {
   .topbar-menu-btn {
     width: 36px;
     height: 36px;
