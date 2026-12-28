@@ -10979,6 +10979,12 @@ body,
   }
 }
 
+/* Desktop (acima de 900px): logo escondida, não altera nada */
+.hero-banner-logo {
+  display: none;
+}
+
+/* Celular/tablet (abaixo de 900px): banner preenchido + logo por cima */
 @media (max-width: 900px) {
   .hero-banner {
     position: relative !important;
@@ -11010,14 +11016,7 @@ body,
     object-position: center !important;
     border-radius: 0 !important;
   }
-}
-/* Acima de 900px (notebook/desktop): fica escondida, não altera nada */
-.hero-banner-logo {
-  display: none;
-}
 
-/* Abaixo de 900px (celular/tablet): aparece por cima da imagem */
-@media (max-width: 900px) {
   .hero-banner-logo {
     display: block !important;
     position: absolute !important;
