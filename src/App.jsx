@@ -195,7 +195,7 @@ const [currentPage, setCurrentPage] = useState(1);
 
 useEffect(() => {
   setCurrentPage(1);
-}, [searchTerm, obraFilter, statusFilter]);
+}, [filteredRelays.length]);
 
 const totalPages = Math.ceil(filteredRelays.length / ITEMS_PER_PAGE);
 const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
