@@ -72,7 +72,6 @@ body {
   align-items: center;
   justify-content: center;
   padding: 20px 16px;
-  background-image: url("/img/Energia que Conecta o Futuro.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -369,9 +368,7 @@ body {
   width: auto !important;
   max-width: none !important;
   margin: 18px 20px 16px !important; /* topo | esquerda e direita | baixo */
-  height: auto;
-  min-height: 140px;
-  max-height: 190px;
+  height: clamp(140px, 28vw, 190px);
   background: transparent !important;
   border-radius: 16px !important;
   overflow: hidden !important;
