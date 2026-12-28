@@ -190,6 +190,28 @@ function handleDemoLogin() {
         r.numSerie.toLowerCase().includes(q) ||
         r.observacao.toLowerCase().includes(q);
 
+        const ITEMS_PER_PAGE = 6;
+const [currentPage, setCurrentPage] = useState(1);
+
+useEffect(() => {
+  setCurrentPage(1);
+}, [searchTerm, obraFilter, statusFilter]);
+
+const totalPages = Math.ceil(filteredRelays.length / ITEMS_PER_PAGE);
+const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+const paginatedRelays = filteredRelays.slice(
+  startIndex,
+  startIndex + ITEMS_PER_PAGE
+);
+
+const goToPage = (page) => {
+  setCurrentPage(page);
+  document.querySelector(".relays-grid")?.scrollIntoView({
+    behavior: "smooth",
+    block: "start",
+  });
+};
+
       const matchObra =
         !obraFilter || r.subestacao.toUpperCase() === obraFilter;
 
@@ -1090,27 +1112,27 @@ function handleDemoLogin() {
                       </div>
                     </section>
 
-                    <section className="relays-grid">
-                      {loadingRelays ? (
-                        <div className="empty-state">
-                          <h3>Carregando equipamentos...</h3>
-                        </div>
-                      ) : filteredRelays.length === 0 ? (
-                        <div className="empty-state">
-                          <h3>Nenhum equipamento encontrado</h3>
-                          <p>
-                            Clique em "+ Novo Relé" para fotografar a plaqueta e
-                            cadastrar.
-                          </p>
-                        </div>
-                      ) : (
-                        filteredRelays.map((r) => {
-                          const mainPhoto =
-                            r.fotos?.[0] ||
-                            createPlaceholderRelayImage(
-                              r.numOp || r.equipamento,
-                              r.subestacao,
-                            );
+                   <section className="relays-grid">
+  {loadingRelays ? (
+    <div className="empty-state">
+      <h3>Carregando equipamentos...</h3>
+    </div>
+  ) : filteredRelays.length === 0 ? (
+    <div className="empty-state">
+      <h3>Nenhum equipamento encontrado</h3>
+      <p>
+        Clique em "+ Novo Relé" para fotografar a plaqueta e
+        cadastrar.
+      </p>
+    </div>
+  ) : (
+    paginatedRelays.map((r) => {
+      const mainPhoto =
+        r.fotos?.[0] ||
+        createPlaceholderRelayImage(
+          r.numOp || r.equipamento,
+          r.subestacao,
+        );
                           const brand = detectBrandBadge(r.marca, r.modelo);
                           const totalPhotos = r.fotos?.length || 0;
 
@@ -1395,6 +1417,42 @@ function handleDemoLogin() {
                         })
                       )}
                     </section>
+  {/* 👇 COLA O CÓDIGO DO PASSO 3.2 AQUI 👇 */}
+  {totalPages > 1 && (
+    <nav className="pagination-bar" aria-label="Paginação de relés">
+      <button
+        type="button"
+        className="page-btn"
+        onClick={() => goToPage(Math.max(1, currentPage - 1))}
+        disabled={currentPage === 1}
+      >
+        &lt;
+      </button>
+
+      {Array.from({ length: totalPages }, (_, index) => {
+        const page = index + 1;
+        return (
+          <button
+            key={page}
+            type="button"
+            className={`page-btn ${currentPage === page ? "active" : ""}`}
+            onClick={() => goToPage(page)}
+          >
+            {page}
+          </button>
+        );
+      })}
+
+      <button
+        type="button"
+        className="page-btn"
+        onClick={() => goToPage(Math.min(totalPages, currentPage + 1))}
+        disabled={currentPage === totalPages}
+      >
+        &gt;
+      </button>
+    </nav>
+  )}
                   </main>
                 </>
               )}
