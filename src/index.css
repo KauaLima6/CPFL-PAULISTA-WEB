@@ -11020,10 +11020,11 @@ body,
   .hero-banner-logo {
     display: block !important;
     position: absolute !important;
-    top: 50% !important;
-    left: 20px !important;
-    transform: translateY(-50%) !important;
-    width: clamp(90px, 22vw, 140px) !important;
+    top: 12px !important;
+    right: 16px !important;
+    left: auto !important;
+    transform: none !important;
+    width: clamp(80px, 20vw, 125px) !important;
     height: auto !important;
     object-fit: contain !important;
     z-index: 2 !important;
