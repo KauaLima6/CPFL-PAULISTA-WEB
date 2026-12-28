@@ -11184,25 +11184,31 @@ body,
 }
 
 @media (max-width: 900px) {
-  /* Container pai que envolve os dois .filter-select-wrapper */
-  .filters-row {
+  .filters-bar {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 8px !important;
+    gap: 10px !important;
     width: 100% !important;
     box-sizing: border-box !important;
   }
 
-  /* Caixa de cada filtro ocupando 50% sem espremer */
-  .filter-select-wrapper {
+  /* Busca ocupando a linha inteira de cima */
+  .filters-bar .search-input-wrapper {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Cada filtro ocupando exatamente metade da linha de baixo */
+  .filters-bar .filter-select-wrapper {
     position: relative !important;
     width: 100% !important;
     min-width: 0 !important;
     box-sizing: border-box !important;
   }
 
-  /* Ícone da esquerda mais compacto */
-  .filter-left-icon {
+  .filters-bar .filter-left-icon {
     position: absolute !important;
     left: 10px !important;
     top: 50% !important;
@@ -11212,8 +11218,7 @@ body,
     pointer-events: none !important;
   }
 
-  /* Select preenchendo o wrapper, com padding ajustado pro ícone */
-  .filter-select-wrapper .form-control.filter-select {
+  .filters-bar .filter-select-wrapper .form-control.filter-select {
     width: 100% !important;
     min-width: 0 !important;
     height: 40px !important;
