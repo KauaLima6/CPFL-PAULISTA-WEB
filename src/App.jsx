@@ -190,7 +190,17 @@ function handleDemoLogin() {
         r.numSerie.toLowerCase().includes(q) ||
         r.observacao.toLowerCase().includes(q);
 
-        const ITEMS_PER_PAGE = 6;
+      const matchObra =
+        !obraFilter || r.subestacao.toUpperCase() === obraFilter;
+
+      const matchStatus =
+        !statusFilter || r.status.toLowerCase() === statusFilter.toLowerCase();
+
+      return matchSearch && matchObra && matchStatus;
+    });
+  }, [relays, search, obraFilter, statusFilter]);
+
+   const ITEMS_PER_PAGE = 6;
 const [currentPage, setCurrentPage] = useState(1);
 
 useEffect(() => {
@@ -210,17 +220,7 @@ const goToPage = (page) => {
     behavior: "smooth",
     block: "start",
   });
-};
-
-      const matchObra =
-        !obraFilter || r.subestacao.toUpperCase() === obraFilter;
-
-      const matchStatus =
-        !statusFilter || r.status.toLowerCase() === statusFilter.toLowerCase();
-
-      return matchSearch && matchObra && matchStatus;
-    });
-  }, [relays, search, obraFilter, statusFilter]);
+}
 
   function triggerNewRelayCamera() {
     if (!canEdit) {
