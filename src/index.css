@@ -11719,21 +11719,29 @@ body,
   }
 }
 
-/* Botão no Header (Desktop) */
+/* Container do lado direito do Header */
+.header-right-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* Botão Imprimir / PDF no Desktop */
 .header-print-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 15px;
+  gap: 7px;
+  padding: 8px 14px;
   border: none;
-  border-radius: 10px;
+  border-radius: 999px;
   background: linear-gradient(135deg, #0284c7, #2563eb);
   color: #ffffff;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.28);
   transition: filter 0.2s, transform 0.15s;
 }
 
@@ -11742,27 +11750,53 @@ body,
   transform: translateY(-1px);
 }
 
-/* Esconde o botão no mobile (já que você pediu só no desktop) */
+/* Mobile (<= 900px): compacto, só ícone + "PDF" ou só ícone em telas muito estreitas */
 @media (max-width: 900px) {
+  .header-right-actions {
+    gap: 6px;
+  }
+
   .header-print-btn {
+    padding: 7px 10px;
+    font-size: 12px;
+    border-radius: 10px;
+  }
+
+  /* Em telas pequenas esconde o texto longo para não espremer o título nem o "Sessão ativa" */
+  .header-print-text {
+    display: none;
+  }
+
+  .header-print-btn::after {
+    content: "PDF";
+    font-size: 12px;
+    font-weight: 600;
+  }
+}
+
+/* Telas bem estreitas (<= 420px): deixa só o ícone da impressora */
+@media (max-width: 420px) {
+  .header-print-btn {
+    padding: 8px;
+  }
+
+  .header-print-btn::after {
     display: none;
   }
 }
 
-/* ===== ESTILO DE IMPRESSÃO / PDF ===== */
+/* Impressão / PDF */
 @media print {
   @page {
     size: A4 portrait;
     margin: 12mm;
   }
 
-  /* Mantém cores dos gráficos, cards e badges na impressão */
   * {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
 
-  /* Esconde header, sidebar, footer e botões na folha impressa */
   header,
   footer,
   aside,
@@ -11784,23 +11818,10 @@ body,
     margin: 0 !important;
   }
 
-  /* Evita cortar cards e tabelas no meio da página */
   .reports-hero-banner,
   .reports-kpi-grid,
   .reports-panel {
     break-inside: avoid;
     page-break-inside: avoid;
-  }
-}
-
-.reports-top-actions {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 12px;
-}
-
-@media (max-width: 900px), print {
-  .reports-top-actions {
-    display: none !important;
   }
 }
