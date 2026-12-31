@@ -207,8 +207,38 @@ export default function ReportsView({ relays = [], allStatuses = [] }) {
     return showAllActivities ? list : list.slice(0, 4);
   }, [relays, showAllActivities]);
 
+  function handlePrintReport() {
+    window.print();
+  }
+
   return (
     <div className="reports-dashboard">
+      {/* Barra superior (Desktop) com botão de Imprimir / PDF */}
+      <div className="reports-top-actions">
+        <button
+          type="button"
+          className="header-print-btn"
+          onClick={handlePrintReport}
+          title="Imprimir / Gerar PDF do Relatório"
+        >
+          <svg
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.1"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <polyline points="6 9 6 2 18 2 18 9" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect x="6" y="14" width="12" height="8" />
+          </svg>
+          <span>Imprimir / PDF</span>
+        </button>
+      </div>
+
       {/* Banner superior */}
       <section className="reports-hero-banner">
         <img
